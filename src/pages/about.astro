@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author} 以及软件发布说明`}>
+  <section class="section">
+    <div class="container about-layout">
+      <div class="about-header">
+        <span class="badge badge-accent">关于我</span>
+        <h1>你好，我是 {SITE.author}</h1>
+        <p class="lead">
+          这里是我用来整理、分享和持续维护个人软件工具的静态主页。你可以在这里浏览所有软件的介绍、更新日志，并获取官方安装包下载链接。
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="card">
+          <h2>关注方向</h2>
+          <p class="card-text">
+            日常偏向桌面端效率工具、命令行脚本、工程与科研辅助软件的开发，追求低干扰、轻量可靠、开箱即用的体验。
+          </p>
+          <div class="skill-list">
+            {SITE.skills.map((skill) => (
+              <span class="badge">{skill}</span>
+            ))}
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>下载与更新机制</h2>
+          <p class="card-text">
+            所有软件的正式安装包统一托管在对应的 <strong>GitHub Releases</strong>，避免第三方网盘限速或二次打包风险；重要版本会同时提供 SHA-256 校验值以便核验文件完整性。
+          </p>
+        </article>
+
+        <article class="card">
+          <h2>问题反馈与联系</h2>
+          <p class="card-text">
+            使用过程中如果遇到 Bug、兼容性问题，或者有新功能建议，欢迎直接在对应项目的 GitHub Issues 提交，或通过邮件联系我：
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+              访问 GitHub
+            </a>
+            <a class="btn btn-secondary" href={`mailto:${SITE.email}`}>
+              发送邮件
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-layout {
+    max-width: 860px;
+  }
+
+  .about-header {
+    margin-bottom: 36px;
+  }
+
+  .about-header h1 {
+    margin: 14px 0 12px;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 680px;
+  }
+
+  .about-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .about-grid h2 {
+    margin: 0 0 10px;
+    font-size: 1.18rem;
+    font-weight: 680;
+  }
+
+  .card-text {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+</style>

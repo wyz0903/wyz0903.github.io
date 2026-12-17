@@ -1,7 +1,7 @@
 ---
-title: "山页（ReadingMaster）"
+title: "ReadingMaster"
 tagline: "纯净无广告的本地 TXT 阅读器，无需联网与全盘存储权限，专注离线长文本阅读体验。"
-description: "山页（ReadingMaster）是一款面向 Android 8.0+ 的轻量本地 TXT 电子书阅读器，支持多编码识别、自动分章、自定义字体与五种护眼纸色。"
+description: "ReadingMaster 是一款面向 Android 8.0+ 的轻量本地 TXT 电子书阅读器，支持多编码识别、自动分章、自定义字体与五种护眼纸色。"
 version: "v1.0.0"
 updatedAt: 2026-12-17
 category: "移动阅读"
@@ -9,8 +9,7 @@ platforms: ["Android"]
 license: "自研工具"
 status: "stable"
 featured: true
-order: 5
-icon: "📖"
+order: 4
 githubRepo: ""
 downloads:
   - label: "Android 安装包 (.apk)"
@@ -28,7 +27,7 @@ highlights:
 
 ## 软件简介
 
-**山页（ReadingMaster）** 是一款为纯粹阅读而设计的 Android 本地 TXT 阅读应用。应用通过系统文件选择器导入用户选中的 TXT 文件并保存本地副本，无需联网权限，也不会索取不必要的存储权限，打开即读。
+**ReadingMaster** 是一款为纯粹阅读而设计的 Android 本地 TXT 阅读应用。应用通过系统文件选择器导入用户选中的 TXT 文件并保存本地副本，无需联网权限，也不会索取不必要的存储权限，打开即读。
 
 ## 主要功能体验
 

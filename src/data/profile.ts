@@ -9,18 +9,6 @@ export interface TimelineAffiliation {
   advisorUrl: string;
 }
 
-export interface EducationItem {
-  period: string;
-  institution: string;
-  college: string;
-  major: string;
-  degree: string;
-  advisor?: {
-    name: string;
-    url?: string;
-  };
-}
-
 export interface PublicationItem {
   id: string;
   authors: string[];
@@ -32,10 +20,10 @@ export interface PublicationItem {
 }
 
 export interface ProjectItem {
-  kind: string;
+  year: string;
   title: string;
-  program: string;
-  role: string;
+  detail: string;
+  level: string;
 }
 
 export interface HonorItem {
@@ -56,18 +44,25 @@ export interface ResearchInterestItem {
   desc: string;
 }
 
-export interface EnToolSummary {
+export interface EnToolDetail {
   slug: string;
   title: string;
-  subtitle: string;
   tagline: string;
   category: string;
   platforms: string[];
   version: string;
   status: string;
   updatedAt: string;
-  filename: string;
-  size: string;
+  downloads: {
+    label: string;
+    platform: string;
+    filename: string;
+    size?: string;
+    sha256?: string;
+    url?: string;
+  }[];
+  highlights: string[];
+  overview: string;
 }
 
 export const PROFILE_ZH = {
@@ -113,37 +108,6 @@ export const PROFILE_ZH = {
       desc: '跨场景散景迁移、图像合成与增量式多模态三维语义感知研究。',
     },
   ] as ResearchInterestItem[],
-  education: [
-    {
-      period: '2027 –',
-      institution: '华东理工大学',
-      college: '信息科学与工程学院',
-      major: '控制科学与工程',
-      degree: '硕士（推免，2027 年入学）',
-      advisor: {
-        name: '唐漾教授',
-        url: 'http://www.ytangecust.com/index.html',
-      },
-    },
-    {
-      period: '2026',
-      institution: '西湖大学',
-      college: '工学院',
-      major: '科研访问',
-      degree: '访问学生',
-    },
-    {
-      period: '2023 – 2027',
-      institution: '浙江工业大学',
-      college: '信息工程学院 / 健行学院',
-      major: '智能科学与技术',
-      degree: '学士',
-      advisor: {
-        name: '张丹教授',
-        url: 'https://homepage.zjut.edu.cn/danzhang',
-      },
-    },
-  ] as EducationItem[],
   publications: [
     {
       id: 'fsen-uad',
@@ -192,49 +156,38 @@ export const PROFILE_ZH = {
   ] as PublicationItem[],
   projects: [
     {
-      kind: '国家级大创',
+      year: '2026',
       title: '《扩散策略驱动的多无人机无线供能边缘计算网络轨迹与资源联合优化研究》',
-      program: '2026 国家级大学生创新创业训练计划立项',
-      role: '核心负责人（第 2 负责人）',
+      detail: '大学生创新创业训练计划立项 · 第 2 负责人',
+      level: '国家级',
     },
     {
-      kind: '校“运河杯”',
-      title: '《面向智能目标跟踪装备的物理域伪装兼容对抗攻击技术研究》',
-      program: '校“运河杯”课外学术科技项目',
-      role: '核心负责人（第 2 负责人）',
-    },
-    {
-      kind: '发明专利',
+      year: '2025',
       title: '《一种用于网联车的未知传感器攻击检测方法》',
-      program: '国家发明专利申请',
-      role: '第 2 申请人',
+      detail: '第 2 申请人',
+      level: '发明专利',
     },
   ] as ProjectItem[],
   honors: [
     {
-      year: '2025',
+      year: '2026',
       title: '浙江省政府奖学金',
       level: '省级',
     },
     {
-      year: '2025.02',
+      year: '2025',
       title: '美国大学生数学建模竞赛二等奖（H 奖，队长）',
       level: '国际级',
     },
     {
-      year: '2024.09',
-      title: '全国大学生数学建模竞赛全国二等奖（队长）',
-      level: '国家级',
-    },
-    {
-      year: '2023 – 2027',
-      title: '校优秀团干、校优秀团员',
+      year: '2025',
+      title: '校优秀团干',
       level: '校级',
     },
     {
-      year: '2023 – 2027',
-      title: '智能机器人、数学建模、服务外包等学科竞赛奖项多项',
-      level: '省 / 校级',
+      year: '2024',
+      title: '全国大学生数学建模竞赛全国二等奖（队长）',
+      level: '国家级',
     },
   ] as HonorItem[],
   exchanges: [
@@ -299,37 +252,6 @@ export const PROFILE_EN = {
       desc: 'Cross-scene bokeh transfer, image synthesis, and incremental multimodal 3D semantic perception.',
     },
   ] as ResearchInterestItem[],
-  education: [
-    {
-      period: '2027 –',
-      institution: 'East China University of Science and Technology (ECUST)',
-      college: 'School of Information Science and Engineering',
-      major: 'Control Science and Engineering',
-      degree: 'M.Eng. (Incoming, 2027)',
-      advisor: {
-        name: 'Prof. Yang Tang',
-        url: 'http://www.ytangecust.com/index.html',
-      },
-    },
-    {
-      period: '2026',
-      institution: 'Westlake University',
-      college: 'School of Engineering',
-      major: 'Academic Visit',
-      degree: 'Visiting Student',
-    },
-    {
-      period: '2023 – 2027',
-      institution: 'Zhejiang University of Technology (ZJUT)',
-      college: 'College of Information Engineering / Jianxing Honors College',
-      major: 'Intelligence Science and Technology',
-      degree: 'B.Eng.',
-      advisor: {
-        name: 'Prof. Dan Zhang',
-        url: 'https://homepage.zjut.edu.cn/danzhang',
-      },
-    },
-  ] as EducationItem[],
   publications: [
     {
       id: 'fsen-uad',
@@ -378,49 +300,38 @@ export const PROFILE_EN = {
   ] as PublicationItem[],
   projects: [
     {
-      kind: 'National Project',
+      year: '2026',
       title: 'Diffusion-Policy-Driven Joint Trajectory and Resource Optimization for Multi-UAV Wireless-Powered Edge Computing Networks',
-      program: '2026 National Undergraduate Innovation & Entrepreneurship Training Program',
-      role: 'Co-Lead (2nd Investigator)',
+      detail: 'Undergraduate Innovation & Entrepreneurship Training Program · 2nd Investigator',
+      level: 'National',
     },
     {
-      kind: 'University Project',
-      title: 'Physical-Domain Camouflage-Compatible Adversarial Attack Research for Intelligent Target Tracking Systems',
-      program: 'ZJUT "Yunhe Cup" Extracurricular Academic Science & Technology Program',
-      role: 'Co-Lead (2nd Investigator)',
-    },
-    {
-      kind: 'Patent',
+      year: '2025',
       title: 'An Unknown Sensor Attack Detection Method for Connected Autonomous Vehicles',
-      program: 'Chinese Invention Patent Application',
-      role: '2nd Inventor',
+      detail: '2nd Inventor',
+      level: 'Patent',
     },
   ] as ProjectItem[],
   honors: [
     {
-      year: '2025',
+      year: '2026',
       title: 'Zhejiang Provincial Government Scholarship',
       level: 'Provincial',
     },
     {
-      year: '2025.02',
+      year: '2025',
       title: "COMAP's Mathematical Contest in Modeling (MCM/ICM), Honorable Mention (Team Leader)",
       level: 'International',
     },
     {
-      year: '2024.09',
-      title: 'China Undergraduate Mathematical Contest in Modeling (CUMCM), Second Prize (Team Leader)',
-      level: 'National',
-    },
-    {
-      year: '2023 – 2027',
-      title: 'Outstanding Student Cadre & Outstanding League Member',
+      year: '2025',
+      title: 'Outstanding Student Cadre',
       level: 'University',
     },
     {
-      year: '2023 – 2027',
-      title: 'Multiple Awards in Intelligent Robotics, Mathematical Modeling, and Software Engineering',
-      level: 'Provincial / University',
+      year: '2024',
+      title: 'China Undergraduate Mathematical Contest in Modeling (CUMCM), Second Prize (Team Leader)',
+      level: 'National',
     },
   ] as HonorItem[],
   exchanges: [
@@ -444,67 +355,117 @@ export const PROFILE_EN = {
     {
       slug: 'papermaster',
       title: 'PaperMaster',
-      subtitle: '',
       tagline: 'Local literature database for PDF physical-page search, analysis notes, and research agent skills.',
       category: 'Literature',
       platforms: ['Windows'],
       version: 'v0.9.1',
       status: 'Stable',
       updatedAt: '2026-12-03',
-      filename: 'PaperMaster-0.9.1-win32-x64.zip',
-      size: '189.92 MB',
+      downloads: [
+        {
+          label: 'Windows x64 Distribution (.zip)',
+          platform: 'Windows',
+          filename: 'PaperMaster-0.9.1-win32-x64.zip',
+          size: '189.92 MB',
+        },
+        {
+          label: 'Research Agent Skill (.skill)',
+          platform: 'Windows',
+          filename: 'papermaster.skill',
+        },
+      ],
+      highlights: [
+        'Authoritative local SQLite database with immutable PDF storage shared across research projects.',
+        'Supports phrase matching, field filtering, and physical-page evidence ranking across desktop UI and CLI.',
+        'Ships with a bundled skill for Codex and Claude Code covering prior-work search and citation verification.',
+        'Includes built-in doctor diagnostics and snapshot backup/restore utilities.',
+      ],
+      overview:
+        'PaperMaster keeps original PDFs, extracted page text, bibliographic metadata, and authored paper analyses in a single local library, combining a clean desktop application with CLI access for research agents.',
     },
     {
       slug: 'revisemaster',
       title: 'ReviseMaster',
-      subtitle: '',
       tagline: 'Local LaTeX authoring and compiled PDF review workbench with built-in Git tracking and agent skills.',
       category: 'Writing',
       platforms: ['Windows'],
       version: 'v1.0.2',
       status: 'Stable',
       updatedAt: '2026-12-12',
-      filename: 'ReviseMaster 1.0.2.exe',
-      size: '109.71 MB',
-    },
-    {
-      slug: 'pptmaster',
-      title: 'PPTMaster',
-      subtitle: '',
-      tagline: 'Agent-first PowerPoint native figure toolchain with auto-layout, manual-edit sync, and 600 dpi export.',
-      category: 'Figures',
-      platforms: ['Windows'],
-      version: 'v0.1.0',
-      status: 'Beta',
-      updatedAt: '2026-12-07',
-      filename: 'pptm.exe',
-      size: '67.49 MB',
+      downloads: [
+        {
+          label: 'Windows x64 Portable Executable (.exe)',
+          platform: 'Windows',
+          filename: 'ReviseMaster 1.0.2.exe',
+          size: '109.71 MB',
+        },
+        {
+          label: 'Agent Connector Skill (.skill)',
+          platform: 'Windows',
+          filename: 'revisemaster.skill',
+        },
+      ],
+      highlights: [
+        'Side-by-side local LaTeX source editing and compiled PDF review tailored for manuscript revision.',
+        'Bundles a portable Git runtime to track every revision round and inspect diffs locally.',
+        'Detects or provisions local TeX installations and integrates optionally with PaperMaster.',
+        'Includes an Agent panel to install connector skills for Codex and Claude Code.',
+      ],
+      overview:
+        'ReviseMaster is a local Windows x64 workbench built for LaTeX paper writing and multi-round peer-review revision, pairing CodeMirror 6 and PDF.js with Git history and agent collaboration.',
     },
     {
       slug: 'promptmaster',
       title: 'PromptMaster',
-      subtitle: '',
       tagline: 'Floating prompt organizer triggered by Alt+P with diff comparison and 222 built-in research templates.',
       category: 'Utility',
       platforms: ['Windows'],
       version: 'v0.9.0',
       status: 'Stable',
       updatedAt: '2026-12-13',
-      filename: 'PromptMaster-0.9.0.exe',
-      size: '98.07 MB',
+      downloads: [
+        {
+          label: 'Windows x64 Portable Executable (.exe)',
+          platform: 'Windows',
+          filename: 'PromptMaster-0.9.0.exe',
+          size: '98.07 MB',
+          sha256: '8c8b741f32713e3b199436959bb31585affad73390795b626d3138aa0a0d67b5',
+        },
+      ],
+      highlights: [
+        'Summon or dismiss instantly via Alt+P or floating orb, then copy polished prompts with Ctrl+Enter.',
+        'Includes 222 built-in templates (86 research, 80 engineering, 56 writing) searchable inline via /keywords.',
+        'Supports line-by-line draft comparison, single-step undo, and fast/deep reasoning modes.',
+        'Stores API keys locally with OS-level encryption and supports DeepSeek and OpenAI-compatible endpoints.',
+      ],
+      overview:
+        'PromptMaster is a lightweight floating Windows workbench that helps refine rough notes into structured prompts without switching windows.',
     },
     {
       slug: 'readingmaster',
-      title: 'ShanYe (ReadingMaster)',
-      subtitle: '',
+      title: 'ReadingMaster',
       tagline: 'Minimal offline TXT reader (~72 KB) with no ads, no network permission, and multi-encoding support.',
       category: 'Reading',
       platforms: ['Android'],
       version: 'v1.0.0',
       status: 'Stable',
       updatedAt: '2026-12-17',
-      filename: 'ShanYe-1.0.0.apk',
-      size: '72 KB',
+      downloads: [
+        {
+          label: 'Android Package (.apk)',
+          platform: 'Android',
+          filename: 'ShanYe-1.0.0.apk',
+          size: '72 KB',
+        },
+      ],
+      highlights: [
+        'Compact ~72 KB APK with zero ads, zero network permission, and no broad storage access.',
+        'Supports UTF-8, GB18030 (GBK), Big5, and UTF-16 with automatic Chinese and English chapter parsing.',
+        'Includes full-text search with highlight navigation, bookmarks, jump-back history, and volume-key paging.',
+        'Provides five paper backgrounds, day/night themes, fine typography controls, and custom TTF/OTF/TTC fonts.',
+      ],
+      overview:
+        'ReadingMaster is a clean offline TXT reader for Android 8.0+ focused on distraction-free long-form reading.',
     },
-  ] as EnToolSummary[],
+  ] as EnToolDetail[],
 };

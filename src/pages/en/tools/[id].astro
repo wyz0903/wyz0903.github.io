@@ -1,0 +1,371 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { PROFILE_EN, type EnToolDetail } from '../../../data/profile';
+
+export function getStaticPaths() {
+  return PROFILE_EN.tools.map((tool) => ({
+    params: { id: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: EnToolDetail;
+}
+
+const { tool } = Astro.props;
+---
+
+<BaseLayout lang="en" title={tool.title} description={tool.tagline}>
+  <article>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="/en/" class="text-link">Home</a>
+      <span>/</span>
+      <a href="/en/#tools" class="text-link">Software</a>
+      <span>/</span>
+      <span class="crumb-cur">{tool.title}</span>
+    </nav>
+
+    <header class="tool-head">
+      <div class="tool-title-line">
+        <h1>{tool.title}</h1>
+        {tool.platforms.map((platform) => (
+          <span class="tag">{platform}</span>
+        ))}
+      </div>
+      <p class="tool-lead">{tool.tagline}</p>
+
+      <dl class="spec-strip">
+        <div>
+          <dt>Version</dt>
+          <dd class="mono">{tool.version} ({tool.status})</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>{tool.platforms.join(' / ')}</dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd>{tool.category}</dd>
+        </div>
+        <div>
+          <dt>Updated</dt>
+          <dd class="mono">{tool.updatedAt}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="sec" aria-labelledby="dl-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="dl-heading">
+          <span class="sec-index">01</span>
+          <span>Distribution</span>
+        </h2>
+      </div>
+
+      <ul class="dl-list">
+        {tool.downloads.map((item) => (
+          <li class="dl-row">
+            <div class="dl-info">
+              <div class="dl-top">
+                <span class="dl-label">{item.label}</span>
+                <span class="tag">{item.platform}</span>
+                {item.size && <span class="dl-size mono">{item.size}</span>}
+              </div>
+              <div class="dl-file mono">{item.filename}</div>
+              {item.sha256 && (
+                <div class="dl-sha">
+                  <span class="sha-key mono">SHA-256</span>
+                  <code class="sha-val mono">{item.sha256}</code>
+                  <button
+                    type="button"
+                    class="copy-btn mono"
+                    data-copy={item.sha256}
+                    aria-label="Copy SHA-256"
+                  >
+                    Copy
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div class="dl-action">
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-btn action-btn-primary"
+                >
+                  Download ↓
+                </a>
+              ) : (
+                <span class="pending-note mono">Pending Release</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">02</span>
+          <span>Highlights</span>
+        </h2>
+      </div>
+
+      <ul class="feat-list">
+        {tool.highlights.map((point, idx) => (
+          <li>
+            <span class="feat-num mono">{String(idx + 1).padStart(2, '0')}</span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">03</span>
+          <span>Overview</span>
+        </h2>
+      </div>
+      <p class="overview-text">{tool.overview}</p>
+    </section>
+
+    <div class="back-bar">
+      <a class="sec-more" href="/en/#tools">
+        <span class="arrow">←</span>
+        <span>Back to Software</span>
+      </a>
+    </div>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1500);
+        } catch (_) {}
+      });
+    });
+  })();
+</script>
+
+<style>
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .crumb-cur {
+    color: var(--ink-muted);
+  }
+
+  .tool-head {
+    padding-bottom: 32px;
+  }
+
+  .tool-title-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .tool-title-line h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.8vw, 2.3rem);
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  .tool-lead {
+    margin: 0 0 24px;
+    font-size: 0.98rem;
+    color: var(--ink-muted);
+    max-width: 64ch;
+    line-height: 1.75;
+  }
+
+  .spec-strip {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spec-strip dt {
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
+  .spec-strip dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  .dl-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .dl-row:first-child {
+    padding-top: 4px;
+  }
+
+  .dl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .dl-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dl-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .dl-size,
+  .dl-file {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  .dl-sha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .sha-key {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+  }
+
+  .sha-val {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .copy-btn {
+    padding: 2px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pending-note {
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    padding: 6px 10px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+  }
+
+  .feat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .feat-list li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+  }
+
+  .feat-list li:last-child {
+    border-bottom: 0;
+  }
+
+  .feat-num {
+    font-size: 0.76rem;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .overview-text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    line-height: 1.82;
+    text-align: justify;
+  }
+
+  .back-bar {
+    padding-top: 12px;
+  }
+
+  @media (max-width: 640px) {
+    .spec-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sha-val {
+      max-width: 190px;
+    }
+  }
+</style>

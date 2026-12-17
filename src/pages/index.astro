@@ -20,7 +20,7 @@ function isAccentTag(tag: string): boolean {
 ---
 
 <BaseLayout lang="zh" title={SITE.zh.title} description={SITE.zh.tagline}>
-  <!-- Masthead: Full-width name, 2 education rows paired cleanly with portrait, full-width 3-col contact strip below -->
+  <!-- Masthead: Full-width name, portrait left + education center + left-aligned years right, 3-col contact strip below -->
   <header class="masthead">
     <div class="name-row">
       <h1>{PROFILE_ZH.name}</h1>
@@ -71,8 +71,10 @@ function isAccentTag(tag: string): boolean {
     <dl class="contact-strip">
       <div class="contact-cell">
         <dt>电子邮箱</dt>
-        <dd>
-          <a href={`mailto:${SITE.email}`} class="text-link">{SITE.email}</a>
+        <dd class="email-stack">
+          {SITE.emails.map((email) => (
+            <a href={`mailto:${email}`} class="text-link">{email}</a>
+          ))}
         </dd>
       </div>
       <div class="contact-cell">
@@ -144,13 +146,9 @@ function isAccentTag(tag: string): boolean {
         <span class="sec-index">03</span>
         <span>论文成果</span>
       </h2>
-      <a class="sec-more" href="/publications/">
-        <span>完整列表</span>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
-    <div class="pub-subhead">已发表论文</div>
+    <div class="pub-subhead">发表论文</div>
     <ol class="bib-list">
       {PROFILE_ZH.publications.map((pub, idx) => (
         <li class="bib-row">
@@ -238,24 +236,17 @@ function isAccentTag(tag: string): boolean {
         <span class="sec-index">04</span>
         <span>项目与专利</span>
       </h2>
-      <a class="sec-more" href="/research/">
-        <span>科研档案</span>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
-    <ul class="index-table">
+    <ul class="proj-list">
       {PROFILE_ZH.projects.map((proj) => (
-        <li class="index-row">
-          <span class="index-key">{proj.kind}</span>
-          <div class="index-val">
-            <div class="index-title">{proj.title}</div>
-            <div class="index-sub">
-              <span>{proj.program}</span>
-              <span class="sub-dot">·</span>
-              <span class="role-text">{proj.role}</span>
-            </div>
+        <li class="proj-row">
+          <span class="ledger-year mono">{proj.year}</span>
+          <div class="proj-main">
+            <div class="proj-title">{proj.title}</div>
+            <div class="proj-sub">{proj.detail}</div>
           </div>
+          <span class="row-level">{proj.level}</span>
         </li>
       ))}
     </ul>
@@ -275,7 +266,7 @@ function isAccentTag(tag: string): boolean {
         <li class="honor-row">
           <span class="ledger-year mono">{item.year}</span>
           <span class="honor-title">{item.title}</span>
-          <span class="honor-level">{item.level}</span>
+          <span class="row-level">{item.level}</span>
         </li>
       ))}
     </ul>
@@ -310,10 +301,6 @@ function isAccentTag(tag: string): boolean {
         <span class="sec-index">07</span>
         <span>软件工具</span>
       </h2>
-      <a class="sec-more" href="/tools/">
-        <span>全部 {sortedTools.length} 款工具</span>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
     <p class="tools-lead">
@@ -379,7 +366,7 @@ function isAccentTag(tag: string): boolean {
 
   .edu-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 98px;
     gap: 16px;
     align-items: baseline;
   }
@@ -411,12 +398,13 @@ function isAccentTag(tag: string): boolean {
     color: var(--ink-faint);
   }
 
+  /* Fixed right column, left-aligned so 2027 aligns directly above 2023 */
   .edu-years {
     font-size: 0.8rem;
     color: var(--accent);
     font-weight: 500;
     white-space: nowrap;
-    text-align: right;
+    text-align: left;
   }
 
   .portrait-frame {
@@ -444,7 +432,7 @@ function isAccentTag(tag: string): boolean {
     filter: brightness(0.9) contrast(1.03);
   }
 
-  /* Full-width 3-column contact strip under education + portrait */
+  /* Full-width 3-column contact strip */
   .contact-strip {
     margin: 22px 0 0;
     padding-top: 16px;
@@ -452,18 +440,26 @@ function isAccentTag(tag: string): boolean {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    align-items: start;
   }
 
   .contact-cell dt {
     font-size: 0.74rem;
     color: var(--ink-faint);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
 
   .contact-cell dd {
     margin: 0;
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .email-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
   /* Biography */
@@ -577,6 +573,7 @@ function isAccentTag(tag: string): boolean {
     font-size: 0.94rem;
     line-height: 1.72;
     color: var(--ink-muted);
+    text-align: justify;
   }
 
   .author-self {
@@ -612,81 +609,57 @@ function isAccentTag(tag: string): boolean {
     color: var(--accent);
   }
 
-  /* Projects */
-  .index-table {
+  /* Projects & Patents (year left, title + sub center, level right) */
+  .proj-list,
+  .honor-list,
+  .ledger-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .index-row {
+  .proj-row {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr) auto;
     gap: 16px;
     align-items: baseline;
     padding: 14px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .index-row:first-child {
+  .proj-row:first-child,
+  .honor-row:first-child,
+  .ledger-list li:first-child {
     padding-top: 2px;
   }
 
-  .index-row:last-child {
+  .proj-row:last-child,
+  .honor-row:last-child,
+  .ledger-list li:last-child {
     border-bottom: 0;
   }
 
-  .index-key {
-    font-size: 0.8rem;
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  .index-title {
+  .proj-title {
     font-size: 0.95rem;
     font-weight: 550;
     color: var(--ink);
     line-height: 1.55;
   }
 
-  .index-sub {
+  .proj-sub {
     margin-top: 3px;
     font-size: 0.84rem;
     color: var(--ink-faint);
   }
 
-  .sub-dot {
-    margin: 0 6px;
-    color: var(--line-strong);
-  }
-
-  .role-text {
-    color: var(--ink-muted);
-  }
-
-  /* Honors with right-aligned short level label */
-  .honor-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
   .honor-row {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr) auto;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
     gap: 16px;
     align-items: baseline;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
     font-size: 0.93rem;
-  }
-
-  .honor-row:first-child {
-    padding-top: 2px;
-  }
-
-  .honor-row:last-child {
-    border-bottom: 0;
   }
 
   .honor-title {
@@ -694,7 +667,7 @@ function isAccentTag(tag: string): boolean {
     font-weight: 500;
   }
 
-  .honor-level {
+  .row-level {
     font-size: 0.8rem;
     color: var(--ink-faint);
     text-align: right;
@@ -702,28 +675,14 @@ function isAccentTag(tag: string): boolean {
   }
 
   /* Exchange */
-  .ledger-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
   .ledger-list li {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr);
     gap: 16px;
     align-items: baseline;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
     font-size: 0.93rem;
-  }
-
-  .ledger-list li:first-child {
-    padding-top: 2px;
-  }
-
-  .ledger-list li:last-child {
-    border-bottom: 0;
   }
 
   .ledger-year {
@@ -773,13 +732,9 @@ function isAccentTag(tag: string): boolean {
   }
 
   .tr-num {
-    font-size: 0.76rem;
-    color: var(--ink-faint);
-    transition: color 180ms var(--ease);
-  }
-
-  .tool-row:hover .tr-num {
+    font-size: 0.78rem;
     color: var(--accent);
+    font-weight: 500;
   }
 
   .tr-title-line {
@@ -844,7 +799,6 @@ function isAccentTag(tag: string): boolean {
     }
 
     .edu-years {
-      text-align: left;
       order: -1;
     }
 
@@ -854,17 +808,18 @@ function isAccentTag(tag: string): boolean {
     }
 
     .bib-row,
-    .index-row,
     .ledger-list li {
       grid-template-columns: 1fr;
       gap: 4px;
     }
 
+    .proj-row,
     .honor-row {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 6px 12px;
     }
 
+    .proj-row .ledger-year,
     .honor-row .ledger-year {
       grid-column: 1 / -1;
     }

@@ -13,7 +13,7 @@ function isAccentTag(tag: string): boolean {
 ---
 
 <BaseLayout lang="en" title={SITE.en.title} description={SITE.en.tagline}>
-  <!-- Masthead: Full-width name, 2 education rows paired cleanly with portrait, full-width 3-col contact strip below -->
+  <!-- Masthead -->
   <header class="masthead">
     <div class="name-row">
       <h1>{PROFILE_EN.name}</h1>
@@ -61,8 +61,10 @@ function isAccentTag(tag: string): boolean {
     <dl class="contact-strip">
       <div class="contact-cell">
         <dt>Email</dt>
-        <dd>
-          <a href={`mailto:${SITE.email}`} class="text-link">{SITE.email}</a>
+        <dd class="email-stack">
+          {SITE.emails.map((email) => (
+            <a href={`mailto:${email}`} class="text-link">{email}</a>
+          ))}
         </dd>
       </div>
       <div class="contact-cell">
@@ -134,10 +136,6 @@ function isAccentTag(tag: string): boolean {
         <span class="sec-index">03</span>
         <span>Publications</span>
       </h2>
-      <a class="sec-more" href="/en/publications/">
-        <span>Full List</span>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
     <div class="pub-subhead">Published</div>
@@ -228,24 +226,17 @@ function isAccentTag(tag: string): boolean {
         <span class="sec-index">04</span>
         <span>Projects &amp; Patent</span>
       </h2>
-      <a class="sec-more" href="/en/research/">
-        <span>Archive</span>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
-    <ul class="index-table">
+    <ul class="proj-list">
       {PROFILE_EN.projects.map((proj) => (
-        <li class="index-row">
-          <span class="index-key mono">{proj.kind}</span>
-          <div class="index-val">
-            <div class="index-title">{proj.title}</div>
-            <div class="index-sub">
-              <span>{proj.program}</span>
-              <span class="sub-dot">·</span>
-              <span class="role-text">{proj.role}</span>
-            </div>
+        <li class="proj-row">
+          <span class="ledger-year mono">{proj.year}</span>
+          <div class="proj-main">
+            <div class="proj-title">{proj.title}</div>
+            <div class="proj-sub">{proj.detail}</div>
           </div>
+          <span class="row-level">{proj.level}</span>
         </li>
       ))}
     </ul>
@@ -265,7 +256,7 @@ function isAccentTag(tag: string): boolean {
         <li class="honor-row">
           <span class="ledger-year mono">{item.year}</span>
           <span class="honor-title">{item.title}</span>
-          <span class="honor-level">{item.level}</span>
+          <span class="row-level">{item.level}</span>
         </li>
       ))}
     </ul>
@@ -300,20 +291,16 @@ function isAccentTag(tag: string): boolean {
         <span class="sec-index">07</span>
         <span>Software · Master Series</span>
       </h2>
-      <a class="sec-more" href="/en/tools/">
-        <span>All {PROFILE_EN.tools.length} Tools</span>
-        <span class="arrow">→</span>
-      </a>
     </div>
 
     <p class="tools-lead">
-      Local-first desktop, CLI, and mobile software built for research workflows and everyday productivity.
+      Local-first desktop and mobile software built for research workflows and everyday productivity.
     </p>
 
     <ul class="tool-index">
       {PROFILE_EN.tools.map((tool, i) => (
         <li>
-          <a href="/en/tools/" class="tool-row">
+          <a href={`/en/tools/${tool.slug}/`} class="tool-row">
             <span class="tr-num mono">{String(i + 1).padStart(2, '0')}</span>
             <div class="tr-main">
               <div class="tr-title-line">
@@ -368,18 +355,9 @@ function isAccentTag(tag: string): boolean {
 
   .edu-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 98px;
     gap: 16px;
     align-items: start;
-  }
-
-  .edu-years {
-    font-size: 0.78rem;
-    color: var(--accent);
-    font-weight: 500;
-    padding-top: 2px;
-    white-space: nowrap;
-    text-align: right;
   }
 
   .edu-block {
@@ -399,6 +377,15 @@ function isAccentTag(tag: string): boolean {
     font-size: 0.84rem;
     color: var(--ink-faint);
     line-height: 1.5;
+  }
+
+  .edu-years {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    padding-top: 2px;
+    white-space: nowrap;
+    text-align: left;
   }
 
   .portrait-frame {
@@ -433,18 +420,26 @@ function isAccentTag(tag: string): boolean {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    align-items: start;
   }
 
   .contact-cell dt {
     font-size: 0.74rem;
     color: var(--ink-faint);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
 
   .contact-cell dd {
     margin: 0;
     font-size: 0.86rem;
     color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .email-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .bio-paragraph {
@@ -555,6 +550,7 @@ function isAccentTag(tag: string): boolean {
     font-size: 0.94rem;
     line-height: 1.72;
     color: var(--ink-muted);
+    text-align: justify;
   }
 
   .author-self {
@@ -590,79 +586,56 @@ function isAccentTag(tag: string): boolean {
     color: var(--accent);
   }
 
-  .index-table {
+  .proj-list,
+  .honor-list,
+  .ledger-list {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .index-row {
+  .proj-row {
     display: grid;
-    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr) auto;
     gap: 16px;
     align-items: baseline;
     padding: 14px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .index-row:first-child {
+  .proj-row:first-child,
+  .honor-row:first-child,
+  .ledger-list li:first-child {
     padding-top: 2px;
   }
 
-  .index-row:last-child {
+  .proj-row:last-child,
+  .honor-row:last-child,
+  .ledger-list li:last-child {
     border-bottom: 0;
   }
 
-  .index-key {
-    font-size: 0.76rem;
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  .index-title {
+  .proj-title {
     font-size: 0.94rem;
     font-weight: 550;
     color: var(--ink);
     line-height: 1.55;
   }
 
-  .index-sub {
+  .proj-sub {
     margin-top: 3px;
     font-size: 0.84rem;
     color: var(--ink-faint);
   }
 
-  .sub-dot {
-    margin: 0 6px;
-    color: var(--line-strong);
-  }
-
-  .role-text {
-    color: var(--ink-muted);
-  }
-
-  .honor-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
   .honor-row {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr) auto;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
     gap: 16px;
     align-items: baseline;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
     font-size: 0.92rem;
-  }
-
-  .honor-row:first-child {
-    padding-top: 2px;
-  }
-
-  .honor-row:last-child {
-    border-bottom: 0;
   }
 
   .honor-title {
@@ -670,35 +643,21 @@ function isAccentTag(tag: string): boolean {
     font-weight: 500;
   }
 
-  .honor-level {
+  .row-level {
     font-size: 0.8rem;
     color: var(--ink-faint);
     text-align: right;
     white-space: nowrap;
   }
 
-  .ledger-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
   .ledger-list li {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr);
     gap: 16px;
     align-items: baseline;
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
     font-size: 0.92rem;
-  }
-
-  .ledger-list li:first-child {
-    padding-top: 2px;
-  }
-
-  .ledger-list li:last-child {
-    border-bottom: 0;
   }
 
   .ledger-year {
@@ -747,13 +706,9 @@ function isAccentTag(tag: string): boolean {
   }
 
   .tr-num {
-    font-size: 0.76rem;
-    color: var(--ink-faint);
-    transition: color 180ms var(--ease);
-  }
-
-  .tool-row:hover .tr-num {
+    font-size: 0.78rem;
     color: var(--accent);
+    font-weight: 500;
   }
 
   .tr-title-line {
@@ -818,7 +773,6 @@ function isAccentTag(tag: string): boolean {
     }
 
     .edu-years {
-      text-align: left;
       order: -1;
     }
 
@@ -828,17 +782,18 @@ function isAccentTag(tag: string): boolean {
     }
 
     .bib-row,
-    .index-row,
     .ledger-list li {
       grid-template-columns: 1fr;
       gap: 4px;
     }
 
+    .proj-row,
     .honor-row {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 6px 12px;
     }
 
+    .proj-row .ledger-year,
     .honor-row .ledger-year {
       grid-column: 1 / -1;
     }

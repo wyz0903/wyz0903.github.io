@@ -11,12 +11,8 @@ const cfg = SITE[lang];
 const homeHref = lang === 'en' ? '/en/' : '/';
 const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
 const isHome = normalizedPath === homeHref;
+const isToolDetail = normalizedPath.includes('/tools/');
 const switchLangHref = getSwitchLangHref(currentPath, lang);
-
-function isActive(href: string): boolean {
-  if (href === homeHref) return normalizedPath === homeHref;
-  return normalizedPath.startsWith(href);
-}
 ---
 
 <aside class="sidebar" aria-label={lang === 'en' ? 'Site Navigation' : '站点导航'}>
@@ -25,9 +21,14 @@ function isActive(href: string): boolean {
       <a class="side-brand" href={homeHref}>
         <span class="side-name">{cfg.author}</span>
       </a>
-      <div class="side-meta mono">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>{cfg.shortTag}</span>
+
+      <div class="side-meta-list mono">
+        {cfg.affLines.map((line, i) => (
+          <div class="side-meta-row">
+            <span class:list={['status-dot', { muted: i > 0 }]} aria-hidden="true"></span>
+            <span>{line}</span>
+          </div>
+        ))}
       </div>
 
       <button
@@ -44,30 +45,23 @@ function isActive(href: string): boolean {
     </div>
 
     <div class="side-nav-wrap" id="side-nav-wrap">
-      <nav class="side-nav" aria-label={lang === 'en' ? 'Primary Navigation' : '主栏目'}>
+      <nav class="side-nav" aria-label={lang === 'en' ? 'Sections' : '栏目目录'}>
         <div class="nav-caption">{cfg.dirCaption}</div>
         <ul>
-          {cfg.nav.map((item) => {
-            const active = isActive(item.href);
+          {cfg.sections.map((item) => {
+            const href = isHome ? `#${item.id}` : `${homeHref}#${item.id}`;
+            const active = isToolDetail && item.id === 'tools';
             return (
               <li>
-                <a href={item.href} class:list={['nav-item', { active }]}>
+                <a
+                  href={href}
+                  class:list={['nav-item', { active }]}
+                  data-section-id={item.id}
+                >
                   <span class="nav-rule" aria-hidden="true"></span>
                   <span class="nav-code mono">{item.code}</span>
                   <span class="nav-label">{item.label}</span>
                 </a>
-
-                {item.href === homeHref && isHome && (
-                  <ul class="sub-anchors" aria-label={lang === 'en' ? 'On this page' : '本页目录'}>
-                    {cfg.homeAnchors.map((anc) => (
-                      <li>
-                        <a class="anchor-link" href={`#${anc.id}`} data-anchor={anc.id}>
-                          {anc.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             );
           })}
@@ -127,15 +121,16 @@ function isActive(href: string): boolean {
       });
     }
 
-    const anchorLinks = Array.from(document.querySelectorAll('.anchor-link'));
-    if (anchorLinks.length > 0 && 'IntersectionObserver' in window) {
-      const sections = anchorLinks
-        .map((el) => document.getElementById(el.getAttribute('data-anchor') || ''))
-        .filter(Boolean);
+    // Single-level scroll-spy on homepage
+    const navLinks = Array.from(document.querySelectorAll('.side-nav .nav-item'));
+    const sections = navLinks
+      .map((el) => document.getElementById(el.getAttribute('data-section-id') || ''))
+      .filter(Boolean);
 
+    if (sections.length > 0 && 'IntersectionObserver' in window) {
       const setActive = (id) => {
-        anchorLinks.forEach((a) => {
-          a.classList.toggle('is-current', a.getAttribute('data-anchor') === id);
+        navLinks.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('data-section-id') === id);
         });
       };
 
@@ -148,7 +143,7 @@ function isActive(href: string): boolean {
             setActive(visible[0].target.id);
           }
         },
-        { rootMargin: '-14% 0px -65% 0px', threshold: 0 }
+        { rootMargin: '-12% 0px -68% 0px', threshold: 0 }
       );
 
       sections.forEach((sec) => observer.observe(sec));
@@ -173,7 +168,7 @@ function isActive(href: string): boolean {
   }
 
   .side-head {
-    margin-bottom: 36px;
+    margin-bottom: 34px;
   }
 
   .side-brand {
@@ -188,14 +183,20 @@ function isActive(href: string): boolean {
     line-height: 1.25;
   }
 
-  .side-meta {
-    margin-top: 10px;
+  .side-meta-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.01em;
+  }
+
+  .side-meta-row {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.74rem;
-    color: var(--ink-faint);
-    letter-spacing: 0.02em;
   }
 
   .status-dot {
@@ -204,6 +205,10 @@ function isActive(href: string): boolean {
     border-radius: 50%;
     background: var(--accent);
     flex-shrink: 0;
+  }
+
+  .status-dot.muted {
+    background: var(--line-strong);
   }
 
   .mobile-menu-btn {
@@ -228,9 +233,6 @@ function isActive(href: string): boolean {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  .side-nav > ul {
     display: grid;
     gap: 2px;
   }
@@ -239,8 +241,8 @@ function isActive(href: string): boolean {
     display: flex;
     align-items: baseline;
     gap: 9px;
-    padding: 8px 0;
-    font-size: 0.93rem;
+    padding: 7px 0;
+    font-size: 0.91rem;
     color: var(--ink-muted);
     transition: color 180ms var(--ease);
   }
@@ -284,33 +286,7 @@ function isActive(href: string): boolean {
   }
 
   .nav-item.active .nav-label {
-    font-weight: 650;
-  }
-
-  .sub-anchors {
-    margin: 2px 0 12px 26px !important;
-    padding-left: 12px !important;
-    border-left: 1px solid var(--line);
-    display: grid;
-    gap: 2px;
-  }
-
-  .anchor-link {
-    display: block;
-    padding: 3px 0;
-    font-size: 0.81rem;
-    color: var(--ink-faint);
-    transition: color 160ms var(--ease), transform 160ms var(--ease);
-  }
-
-  .anchor-link:hover {
-    color: var(--ink);
-    transform: translateX(2px);
-  }
-
-  .anchor-link.is-current {
-    color: var(--accent);
-    font-weight: 550;
+    font-weight: 600;
   }
 
   .side-footer {
@@ -366,7 +342,7 @@ function isActive(href: string): boolean {
       gap: 12px;
     }
 
-    .side-meta {
+    .side-meta-list {
       display: none;
     }
 
@@ -393,10 +369,6 @@ function isActive(href: string): boolean {
     .side-nav-wrap.open {
       display: flex;
       gap: 18px;
-    }
-
-    .sub-anchors {
-      display: none;
     }
   }
 </style>

@@ -9,7 +9,7 @@ platforms: ["Windows"]
 license: "自研工具"
 status: "stable"
 featured: true
-order: 4
+order: 3
 icon: "⚡"
 githubRepo: ""
 downloads:

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { PROFILE_EN, type EnToolDetail } from '../../../data/profile';
+import releases from '../../../data/releases.json';
 
 export function getStaticPaths() {
   return PROFILE_EN.tools.map((tool) => ({
@@ -14,6 +15,10 @@ interface Props {
 }
 
 const { tool } = Astro.props;
+const rel = releases[tool.slug];
+const repoUrl = rel?.repo ? `https://github.com/${rel.repo}` : '';
+const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
+const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
 ---
 
 <BaseLayout lang="en" title={tool.title} description={tool.tagline}>
@@ -38,7 +43,7 @@ const { tool } = Astro.props;
       <dl class="spec-strip">
         <div>
           <dt>Version</dt>
-          <dd class="mono">{tool.version} ({tool.status})</dd>
+          <dd class="mono" id="live-version-badge">{rel.version} ({rel.statusEn})</dd>
         </div>
         <div>
           <dt>Platform</dt>
@@ -50,29 +55,44 @@ const { tool } = Astro.props;
         </div>
         <div>
           <dt>Updated</dt>
-          <dd class="mono">{tool.updatedAt}</dd>
+          <dd class="mono">{rel.updatedAt}</dd>
         </div>
       </dl>
+
+      {repoUrl && (
+        <div class="repo-row">
+          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="accent-link">Repository ↗</a>
+          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">Releases ↗</a>
+          <a href={issuesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">Issues ↗</a>
+        </div>
+      )}
     </header>
 
+    <!-- 01 Distribution -->
     <section class="sec" aria-labelledby="dl-heading">
       <div class="sec-head">
         <h2 class="sec-title" id="dl-heading">
           <span class="sec-index">01</span>
           <span>Distribution</span>
         </h2>
+        {releasesUrl && (
+          <a class="sec-more" href={releasesUrl} target="_blank" rel="noopener noreferrer">
+            <span>GitHub Releases</span>
+            <span class="arrow">↗</span>
+          </a>
+        )}
       </div>
 
       <ul class="dl-list">
-        {tool.downloads.map((item) => (
+        {rel.downloads.map((item) => (
           <li class="dl-row">
             <div class="dl-info">
               <div class="dl-top">
-                <span class="dl-label">{item.label}</span>
+                <span class="dl-label">{item.labelEn}</span>
                 <span class="tag">{item.platform}</span>
                 {item.size && <span class="dl-size mono">{item.size}</span>}
               </div>
-              <div class="dl-file mono">{item.filename}</div>
+              {item.filename && <div class="dl-file mono">{item.filename}</div>}
               {item.sha256 && (
                 <div class="dl-sha">
                   <span class="sha-key mono">SHA-256</span>
@@ -95,7 +115,7 @@ const { tool } = Astro.props;
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="action-btn action-btn-primary"
+                  class:list={['action-btn', item.primary ? 'action-btn-primary' : '']}
                 >
                   Download ↓
                 </a>
@@ -108,6 +128,7 @@ const { tool } = Astro.props;
       </ul>
     </section>
 
+    <!-- 02 Overview -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
@@ -115,7 +136,62 @@ const { tool } = Astro.props;
           <span>Overview</span>
         </h2>
       </div>
-      <p class="overview-text">{tool.overview}</p>
+      <p class="body-paragraph">{tool.overview}</p>
+    </section>
+
+    <!-- 03 Capabilities -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">03</span>
+          <span>Capabilities</span>
+        </h2>
+      </div>
+      <ul class="uniform-list">
+        {tool.capabilities.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 04 Usage & Updates -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">04</span>
+          <span>Usage &amp; Updates</span>
+        </h2>
+      </div>
+      <ul class="uniform-list">
+        {tool.usage.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 05 Changelog -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">05</span>
+          <span>Changelog</span>
+        </h2>
+      </div>
+      <div class="changelog-list">
+        {tool.changelog.map((entry) => (
+          <div class="cl-entry">
+            <div class="cl-head">
+              <span class="cl-ver mono">{entry.version}</span>
+              <span class="cl-date mono">{entry.date}</span>
+            </div>
+            <ul class="uniform-list">
+              {entry.notes.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
 
     <div class="back-bar">
@@ -127,7 +203,7 @@ const { tool } = Astro.props;
   </article>
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ githubRepo: rel.repo, statusLabel: rel.statusEn }}>
   (function () {
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -142,6 +218,20 @@ const { tool } = Astro.props;
         } catch (_) {}
       });
     });
+
+    if (githubRepo) {
+      fetch(`https://api.github.com/repos/${githubRepo}/releases/latest`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((release) => {
+          if (release && release.tag_name) {
+            const badge = document.getElementById('live-version-badge');
+            if (badge) {
+              badge.textContent = `${release.tag_name} (${statusLabel})`;
+            }
+          }
+        })
+        .catch(() => {});
+    }
   })();
 </script>
 
@@ -181,10 +271,10 @@ const { tool } = Astro.props;
 
   .tool-lead {
     margin: 0 0 24px;
-    font-size: 0.98rem;
+    font-size: 0.97rem;
     color: var(--ink-muted);
-    max-width: 64ch;
-    line-height: 1.75;
+    line-height: 1.78;
+    text-align: justify;
   }
 
   .spec-strip {
@@ -210,6 +300,14 @@ const { tool } = Astro.props;
     font-weight: 550;
   }
 
+  .repo-row {
+    margin-top: 16px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+  }
+
   .dl-list {
     list-style: none;
     margin: 0;
@@ -221,13 +319,17 @@ const { tool } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
   }
 
   .dl-row:first-child {
-    padding-top: 4px;
+    padding-top: 2px;
+  }
+
+  .dl-row:last-child {
+    border-bottom: 0;
   }
 
   .dl-info {
@@ -303,12 +405,46 @@ const { tool } = Astro.props;
     border-radius: var(--radius);
   }
 
-  .overview-text {
+  .body-paragraph {
     margin: 0;
     font-size: 0.95rem;
     color: var(--ink-muted);
-    line-height: 1.82;
+    line-height: 1.85;
     text-align: justify;
+  }
+
+  .uniform-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 10px;
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+    line-height: 1.78;
+    text-align: justify;
+  }
+
+  .changelog-list {
+    display: grid;
+    gap: 18px;
+  }
+
+  .cl-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cl-ver {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cl-date {
+    font-size: 0.78rem;
+    color: var(--year-ink);
   }
 
   .back-bar {

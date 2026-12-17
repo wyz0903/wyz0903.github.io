@@ -45,24 +45,19 @@ export interface ResearchInterestItem {
 }
 
 export interface EnToolDetail {
-  slug: string;
+  slug: 'papermaster' | 'revisemaster' | 'promptmaster' | 'readingmaster';
   title: string;
   tagline: string;
   category: string;
   platforms: string[];
-  version: string;
-  status: string;
-  updatedAt: string;
-  downloads: {
-    label: string;
-    platform: string;
-    filename: string;
-    size?: string;
-    sha256?: string;
-    url?: string;
-  }[];
-  highlights: string[];
   overview: string;
+  capabilities: string[];
+  usage: string[];
+  changelog: {
+    version: string;
+    date: string;
+    notes: string[];
+  }[];
 }
 
 export const PROFILE_ZH = {
@@ -358,30 +353,30 @@ export const PROFILE_EN = {
       tagline: 'Local literature database for PDF physical-page search, analysis notes, and research agent skills.',
       category: 'Literature',
       platforms: ['Windows'],
-      version: 'v0.9.1',
-      status: 'Stable',
-      updatedAt: '2026-12-03',
-      downloads: [
-        {
-          label: 'Windows x64 Distribution (.zip)',
-          platform: 'Windows',
-          filename: 'PaperMaster-0.9.1-win32-x64.zip',
-          size: '189.92 MB',
-        },
-        {
-          label: 'Research Agent Skill (.skill)',
-          platform: 'Windows',
-          filename: 'papermaster.skill',
-        },
-      ],
-      highlights: [
-        'Authoritative local SQLite database with immutable PDF storage shared across research projects.',
-        'Supports phrase matching, field filtering, and physical-page evidence ranking across desktop UI and CLI.',
-        'Ships with a bundled skill for Codex and Claude Code covering prior-work search and citation verification.',
-        'Includes built-in doctor diagnostics and snapshot backup/restore utilities.',
-      ],
       overview:
-        'PaperMaster keeps original PDFs, extracted page text, bibliographic metadata, and authored paper analyses in a single local library, combining a clean desktop application with CLI access for research agents.',
+        'PaperMaster is a local-first literature library and evidence store built for research agent collaboration. It keeps original PDFs, extracted physical-page text, bibliographic metadata, and personal reading analyses in one local directory, serving both a clean desktop interface and cross-project CLI workflows.',
+      capabilities: [
+        'Authoritative local SQLite database paired with immutable PDF storage shared across multiple research projects.',
+        'Supports phrase search, bibliographic field filtering, and physical-page evidence ranking across desktop UI and CLI.',
+        'Bundles a research agent skill for literature reviews, related work checks, novelty verification, and citation auditing.',
+        'Includes built-in library diagnostics, consistent snapshot backups, and restore commands for long-term maintenance.',
+      ],
+      usage: [
+        'Environment: Windows 10 / 11 (64-bit). Extract the release archive and run PaperMaster.exe directly.',
+        'In-App Updates: Choose "Check for Updates" in the desktop menu to query GitHub Releases and download verified packages.',
+        'Agent Update Discovery: Run `papermaster check-update` from the CLI for structured version status, enabling AI agents to detect desktop and skill updates automatically.',
+      ],
+      changelog: [
+        {
+          version: 'v0.9.2',
+          date: '2026-12-17',
+          notes: [
+            'Open-sourced on GitHub with standardized release naming and SHA-256 verification.',
+            'Added in-app update detection and verified package download in the desktop app.',
+            'Added CLI `check-update` command and skill guidance for AI agent update discovery.',
+          ],
+        },
+      ],
     },
     {
       slug: 'revisemaster',
@@ -389,83 +384,89 @@ export const PROFILE_EN = {
       tagline: 'Local LaTeX authoring and compiled PDF review workbench with built-in Git tracking and agent skills.',
       category: 'Writing',
       platforms: ['Windows'],
-      version: 'v1.0.2',
-      status: 'Stable',
-      updatedAt: '2026-12-12',
-      downloads: [
-        {
-          label: 'Windows x64 Portable Executable (.exe)',
-          platform: 'Windows',
-          filename: 'ReviseMaster 1.0.2.exe',
-          size: '109.71 MB',
-        },
-        {
-          label: 'Agent Connector Skill (.skill)',
-          platform: 'Windows',
-          filename: 'revisemaster.skill',
-        },
-      ],
-      highlights: [
-        'Side-by-side local LaTeX source editing and compiled PDF review tailored for manuscript revision.',
-        'Bundles a portable Git runtime to track every revision round and inspect diffs locally.',
-        'Detects or provisions local TeX installations and integrates optionally with PaperMaster.',
-        'Includes an Agent panel to install connector skills for Codex and Claude Code.',
-      ],
       overview:
-        'ReviseMaster is a local Windows x64 workbench built for LaTeX paper writing and multi-round peer-review revision, pairing CodeMirror 6 and PDF.js with Git history and agent collaboration.',
+        'ReviseMaster is a local Windows workbench designed for academic LaTeX authoring and multi-round peer-review revision. It combines source editing, compiled PDF inspection, and local Git revision history in one workspace, while exposing a structured collaboration protocol for coding and writing agents.',
+      capabilities: [
+        'Side-by-side local LaTeX source editing and compiled PDF review with outline jump and diff inspection.',
+        'Bundles a portable Git runtime to track every revision round and compare manuscript edits locally.',
+        'Provides TeX environment detection and setup, plus optional integration with a local PaperMaster library.',
+        'Includes an Agent panel to install the connector skill so AI agents can collaborate cleanly on revisions.',
+      ],
+      usage: [
+        'Environment: Windows 10 / 11 (64-bit). Run the portable executable directly and select or configure a local TeX distribution on first launch.',
+        'In-App Updates: Click "Check for Updates" in the workbench or system tray to check GitHub Releases and download verified updates.',
+        'Agent Update Discovery: Exposes an update-check endpoint in the agent protocol and skill guide so connected AI agents can detect new releases.',
+      ],
+      changelog: [
+        {
+          version: 'v1.0.3',
+          date: '2026-12-17',
+          notes: [
+            'Open-sourced on GitHub with standardized portable packaging and SHA-256 checksums.',
+            'Added workbench and tray update checks with verified release package downloads.',
+            'Added agent-accessible update discovery in the connector protocol and skill documentation.',
+          ],
+        },
+      ],
     },
     {
       slug: 'promptmaster',
       title: 'PromptMaster',
-      tagline: 'Floating prompt organizer triggered by Alt+P with diff comparison and 222 built-in research templates.',
+      tagline: 'Floating prompt organizer triggered by Alt+P with diff comparison and built-in research templates.',
       category: 'Utility',
       platforms: ['Windows'],
-      version: 'v0.9.0',
-      status: 'Stable',
-      updatedAt: '2026-12-13',
-      downloads: [
+      overview:
+        'PromptMaster is a lightweight floating Windows prompt organizer designed to stay out of the way until needed. Summon it from any window via a global hotkey, turn rough notes into structured prompts, inspect line-by-line edits, and copy back with a single shortcut.',
+      capabilities: [
+        'Instant global hotkey (Alt+P) and floating orb access with one-key copy and dismiss.',
+        'Built-in prompt library covering research, engineering, and writing workflows, with slash-command lookup and personal favorites.',
+        'Supports line-by-line draft diff review, single-step undo, and fast or deep reasoning mode switching.',
+        'Keeps templates and history strictly local with OS-encrypted API key storage for DeepSeek and OpenAI-compatible endpoints.',
+      ],
+      usage: [
+        'Environment: Windows 10 / 11 (64-bit). Launch the portable executable and configure your model API key in Settings.',
+        'In-App Updates: Use "Check for Updates" in Settings or the system tray menu to check GitHub Releases and download verified updates.',
+        'Local Data: Settings and personal templates persist in the local user profile directory across portable upgrades.',
+      ],
+      changelog: [
         {
-          label: 'Windows x64 Portable Executable (.exe)',
-          platform: 'Windows',
-          filename: 'PromptMaster-0.9.0.exe',
-          size: '98.07 MB',
-          sha256: '8c8b741f32713e3b199436959bb31585affad73390795b626d3138aa0a0d67b5',
+          version: 'v0.9.1',
+          date: '2026-12-17',
+          notes: [
+            'Open-sourced on GitHub with standardized release naming and SHA-256 checksums.',
+            'Added in-app and system tray update checking with verified package download.',
+          ],
         },
       ],
-      highlights: [
-        'Summon or dismiss instantly via Alt+P or floating orb, then copy polished prompts with Ctrl+Enter.',
-        'Includes 222 built-in templates (86 research, 80 engineering, 56 writing) searchable inline via /keywords.',
-        'Supports line-by-line draft comparison, single-step undo, and fast/deep reasoning modes.',
-        'Stores API keys locally with OS-level encryption and supports DeepSeek and OpenAI-compatible endpoints.',
-      ],
-      overview:
-        'PromptMaster is a lightweight floating Windows workbench that helps refine rough notes into structured prompts without switching windows.',
     },
     {
       slug: 'readingmaster',
       title: 'ReadingMaster',
-      tagline: 'Minimal offline TXT reader (~72 KB) with no ads, no network permission, and multi-encoding support.',
+      tagline: 'Minimal offline TXT reader with zero ads, multi-encoding support, and customizable typography.',
       category: 'Reading',
       platforms: ['Android'],
-      version: 'v1.0.0',
-      status: 'Stable',
-      updatedAt: '2026-12-17',
-      downloads: [
+      overview:
+        'ReadingMaster is a clean local TXT reader for Android designed for distraction-free long-form reading. It imports user-selected text files through the system picker into private local storage with no ads, no broad storage permissions, and fully offline reading.',
+      capabilities: [
+        'Automatically handles common Chinese and Unicode encodings with manual override and intelligent chapter detection.',
+        'Includes exact full-text search with match navigation, bookmarks, jump-back history, and volume-key paging.',
+        'Offers multiple eye-friendly paper palettes, day and night themes, fine typography controls, and external font imports.',
+        'Lightweight footprint with minimal permissions and zero bundled advertisements.',
+      ],
+      usage: [
+        'Environment: Android 8.0 and above. Install the signed APK and import local TXT files from the bookshelf.',
+        'In-App Updates: Everyday reading makes zero network requests; manually tapping "Check for Updates" in Settings checks GitHub Releases and guides downloading the signed update APK.',
+      ],
+      changelog: [
         {
-          label: 'Android Package (.apk)',
-          platform: 'Android',
-          filename: 'ShanYe-1.0.0.apk',
-          size: '72 KB',
+          version: 'v1.1.1',
+          date: '2026-12-17',
+          notes: [
+            'Open-sourced on GitHub with standardized signed APK releases and SHA-256 checksums.',
+            'Added manual "Check for Updates" in Settings to detect new GitHub Releases and launch updates.',
+          ],
         },
       ],
-      highlights: [
-        'Compact ~72 KB APK with zero ads, zero network permission, and no broad storage access.',
-        'Supports UTF-8, GB18030 (GBK), Big5, and UTF-16 with automatic Chinese and English chapter parsing.',
-        'Includes full-text search with highlight navigation, bookmarks, jump-back history, and volume-key paging.',
-        'Provides five paper backgrounds, day/night themes, fine typography controls, and custom TTF/OTF/TTC fonts.',
-      ],
-      overview:
-        'ReadingMaster is a clean offline TXT reader for Android 8.0+ focused on distraction-free long-form reading.',
     },
   ] as EnToolDetail[],
 };

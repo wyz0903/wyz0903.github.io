@@ -1,6 +1,9 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import releases from '../../data/releases.json';
+
+type ReleaseKey = keyof typeof releases;
 
 export async function getStaticPaths() {
   const tools = await getCollection('tools');
@@ -11,19 +14,11 @@ export async function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
-const { data } = tool;
-const { Content } = await render(tool);
-
-const statusMap = {
-  stable: '正式版',
-  beta: '测试版',
-  preview: '预览版',
-} as const;
-
-const dateStr = data.updatedAt.toISOString().slice(0, 10);
-const repoUrl = data.githubRepo ? `https://github.com/${data.githubRepo}` : '';
-const releasesUrl = data.githubRepo ? `${repoUrl}/releases` : '';
-const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
+const { data, id } = tool;
+const rel = releases[id as ReleaseKey];
+const repoUrl = rel?.repo ? `https://github.com/${rel.repo}` : '';
+const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
+const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
 ---
 
 <BaseLayout lang="zh" title={data.title} description={data.description}>
@@ -48,7 +43,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
       <dl class="spec-strip">
         <div>
           <dt>版本</dt>
-          <dd class="mono" id="live-version-badge">{data.version}（{statusMap[data.status]}）</dd>
+          <dd class="mono" id="live-version-badge">{rel.version}（{rel.statusZh}）</dd>
         </div>
         <div>
           <dt>平台</dt>
@@ -60,92 +55,142 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
         </div>
         <div>
           <dt>更新日期</dt>
-          <dd class="mono">{dateStr}</dd>
+          <dd class="mono">{rel.updatedAt}</dd>
         </div>
       </dl>
 
       {repoUrl && (
         <div class="repo-row">
           <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="accent-link">源码仓库 ↗</a>
-          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">历史版本 ↗</a>
+          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">全部版本 ↗</a>
           <a href={issuesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">问题反馈 ↗</a>
         </div>
       )}
     </header>
 
-    {data.downloads.length > 0 && (
-      <section class="sec" aria-labelledby="dl-heading">
-        <div class="sec-head">
-          <h2 class="sec-title" id="dl-heading">
-            <span class="sec-index">01</span>
-            <span>发行包与下载</span>
-          </h2>
-          {releasesUrl && (
-            <a class="sec-more" href={releasesUrl} target="_blank" rel="noopener noreferrer">
-              <span>发布仓库</span>
-              <span class="arrow">↗</span>
-            </a>
-          )}
-        </div>
+    <!-- 01 发行包与下载 -->
+    <section class="sec" aria-labelledby="dl-heading">
+      <div class="sec-head">
+        <h2 class="sec-title" id="dl-heading">
+          <span class="sec-index">01</span>
+          <span>发行包与下载</span>
+        </h2>
+        {releasesUrl && (
+          <a class="sec-more" href={releasesUrl} target="_blank" rel="noopener noreferrer">
+            <span>GitHub Releases</span>
+            <span class="arrow">↗</span>
+          </a>
+        )}
+      </div>
 
-        <ul class="dl-list">
-          {data.downloads.map((item) => (
-            <li class="dl-row">
-              <div class="dl-info">
-                <div class="dl-top">
-                  <span class="dl-label">{item.label}</span>
-                  <span class="tag">{item.platform}</span>
-                  {item.size && <span class="dl-size mono">{item.size}</span>}
-                </div>
-                {item.filename && (
-                  <div class="dl-file mono">{item.filename}</div>
-                )}
-                {item.sha256 && (
-                  <div class="dl-sha">
-                    <span class="sha-key">校验值</span>
-                    <code class="sha-val mono">{item.sha256}</code>
-                    <button
-                      type="button"
-                      class="copy-btn"
-                      data-copy={item.sha256}
-                      aria-label="复制校验值"
-                    >
-                      复制
-                    </button>
-                  </div>
-                )}
+      <ul class="dl-list">
+        {rel.downloads.map((item) => (
+          <li class="dl-row">
+            <div class="dl-info">
+              <div class="dl-top">
+                <span class="dl-label">{item.labelZh}</span>
+                <span class="tag">{item.platform}</span>
+                {item.size && <span class="dl-size mono">{item.size}</span>}
               </div>
-
-              <div class="dl-action">
-                {item.url ? (
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class:list={['action-btn', item.primary ? 'action-btn-primary' : '']}
+              {item.filename && <div class="dl-file mono">{item.filename}</div>}
+              {item.sha256 && (
+                <div class="dl-sha">
+                  <span class="sha-key">SHA-256</span>
+                  <code class="sha-val mono">{item.sha256}</code>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy={item.sha256}
+                    aria-label="复制校验值"
                   >
-                    下载 ↓
-                  </a>
-                ) : (
-                  <span class="pending-note">待上传发行包</span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+                    复制
+                  </button>
+                </div>
+              )}
+            </div>
 
+            <div class="dl-action">
+              {item.url ? (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={['action-btn', item.primary ? 'action-btn-primary' : '']}
+                >
+                  下载 ↓
+                </a>
+              ) : (
+                <span class="pending-note">待上传发行包</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 02 软件简介 -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
           <span class="sec-index">02</span>
-          <span>说明文档</span>
+          <span>软件简介</span>
         </h2>
       </div>
+      <p class="body-paragraph">{data.overview}</p>
+    </section>
 
-      <div class="prose">
-        <Content />
+    <!-- 03 主要功能 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">03</span>
+          <span>主要功能</span>
+        </h2>
+      </div>
+      <ul class="uniform-list">
+        {data.capabilities.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 04 使用与更新 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">04</span>
+          <span>使用与更新</span>
+        </h2>
+      </div>
+      <ul class="uniform-list">
+        {data.usage.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 05 更新日志 -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">05</span>
+          <span>更新日志</span>
+        </h2>
+      </div>
+      <div class="changelog-list">
+        {data.changelog.map((entry) => (
+          <div class="cl-entry">
+            <div class="cl-head">
+              <span class="cl-ver mono">{entry.version}</span>
+              <span class="cl-date mono">{entry.date}</span>
+            </div>
+            <ul class="uniform-list">
+              {entry.notes.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -158,7 +203,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   </article>
 </BaseLayout>
 
-<script is:inline define:vars={{ githubRepo: data.githubRepo }}>
+<script is:inline define:vars={{ githubRepo: rel.repo, statusLabel: rel.statusZh }}>
   (function () {
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -181,7 +226,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
           if (release && release.tag_name) {
             const badge = document.getElementById('live-version-badge');
             if (badge) {
-              badge.textContent = release.tag_name;
+              badge.textContent = `${release.tag_name}（${statusLabel}）`;
             }
           }
         })
@@ -211,8 +256,8 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 
   .tool-title-line {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 10px;
   }
@@ -224,17 +269,13 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     line-height: 1.18;
   }
 
-  .tool-subtitle {
-    font-size: 1rem;
-    color: var(--ink-faint);
-  }
-
   .tool-lead {
     margin: 0 0 24px;
-    font-size: 0.98rem;
+    font-size: 0.97rem;
     color: var(--ink-muted);
-    max-width: 64ch;
-    line-height: 1.75;
+    line-height: 1.8;
+    text-align: justify;
+    text-justify: inter-ideograph;
   }
 
   .spec-strip {
@@ -279,13 +320,17 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
   }
 
   .dl-row:first-child {
-    padding-top: 4px;
+    padding-top: 2px;
+  }
+
+  .dl-row:last-child {
+    border-bottom: 0;
   }
 
   .dl-info {
@@ -309,11 +354,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     color: var(--ink);
   }
 
-  .dl-size {
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-  }
-
+  .dl-size,
   .dl-file {
     font-size: 0.78rem;
     color: var(--ink-faint);
@@ -328,8 +369,9 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   }
 
   .sha-key {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--ink-faint);
+    font-family: var(--font-mono);
   }
 
   .sha-val {
@@ -364,6 +406,50 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     padding: 6px 10px;
     border: 1px dashed var(--line-strong);
     border-radius: var(--radius);
+  }
+
+  .body-paragraph {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    line-height: 1.88;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+
+  .uniform-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 10px;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+
+  .changelog-list {
+    display: grid;
+    gap: 18px;
+  }
+
+  .cl-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cl-ver {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cl-date {
+    font-size: 0.78rem;
+    color: var(--year-ink);
   }
 
   .back-bar {

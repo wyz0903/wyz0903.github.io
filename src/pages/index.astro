@@ -3,12 +3,12 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 import { PROFILE_ZH } from '../data/profile';
+import releases from '../data/releases.json';
+
+type ReleaseKey = keyof typeof releases;
 
 const allTools = await getCollection('tools');
-const sortedTools = [...allTools].sort((a, b) => {
-  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
-  return b.data.updatedAt.getTime() - a.data.updatedAt.getTime();
-});
+const sortedTools = [...allTools].sort((a, b) => a.data.order - b.data.order);
 
 function isSelfAuthor(author: string): boolean {
   return author.startsWith('Y. Wang') || author.startsWith('Yanze Wang');
@@ -307,23 +307,28 @@ function tagClass(tag: string): string {
     </p>
 
     <ul class="tool-index">
-      {sortedTools.map((tool) => (
-        <li>
-          <a href={`/tools/${tool.id}/`} class="tool-row">
-            <div class="tr-main">
-              <div class="tr-title-line">
-                <span class="tr-name">{tool.data.title}</span>
-                {tool.data.platforms.map((platform) => (
-                  <span class="tag">{platform}</span>
-                ))}
+      {sortedTools.map((tool) => {
+        const rel = releases[tool.id as ReleaseKey];
+        return (
+          <li>
+            <a href={`/tools/${tool.id}/`} class="tool-row">
+              <div class="tr-main">
+                <div class="tr-title-line">
+                  <span class="tr-name">{tool.data.title}</span>
+                  <span class="tr-platforms">
+                    {tool.data.platforms.map((platform) => (
+                      <span class="tag">{platform}</span>
+                    ))}
+                  </span>
+                </div>
+                <p class="tr-desc">{tool.data.tagline}</p>
               </div>
-              <p class="tr-desc">{tool.data.tagline}</p>
-            </div>
-            <span class="tr-ver mono">{tool.data.version}</span>
-            <span class="tr-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-      ))}
+              <span class="tr-ver mono">{rel.version}</span>
+              <span class="tr-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </section>
 </BaseLayout>
@@ -720,11 +725,18 @@ function tagClass(tag: string): string {
   }
 
   .tr-title-line {
-    display: flex;
+    display: grid;
+    grid-template-columns: 146px auto;
+    justify-content: start;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 5px;
+  }
+
+  .tr-platforms {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .tr-name {
@@ -809,6 +821,10 @@ function tagClass(tag: string): string {
     .tool-row {
       grid-template-columns: minmax(0, 1fr) 18px;
       gap: 10px;
+    }
+
+    .tr-title-line {
+      grid-template-columns: auto auto;
     }
 
     .tr-ver {

@@ -1,0 +1,98 @@
+{
+  "papermaster": {
+    "repo": "wyz0903/PaperMaster",
+    "version": "v0.9.2",
+    "statusZh": "正式版",
+    "statusEn": "Stable",
+    "updatedAt": "2026-12-17",
+    "downloads": [
+      {
+        "labelZh": "Windows 64 位完整发行包 (.zip)",
+        "labelEn": "Windows x64 Distribution (.zip)",
+        "platform": "Windows",
+        "filename": "PaperMaster-0.9.2-win-x64.zip",
+        "size": "190.04 MB",
+        "sha256": "9cb7975245851dd6051ce50611d8f6310c5aabe14ab1852fda9971134f7efdf7",
+        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v0.9.2/PaperMaster-0.9.2-win-x64.zip",
+        "primary": true
+      },
+      {
+        "labelZh": "科研智能体技能包 (.skill)",
+        "labelEn": "Research Agent Skill (.skill)",
+        "platform": "Windows",
+        "filename": "papermaster.skill",
+        "size": "6 KB",
+        "sha256": "9340d2d6c88342335e5522bfc62200816eacb2db5f8d3e761d8792aec8a358cd",
+        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v0.9.2/papermaster.skill",
+        "primary": false
+      }
+    ]
+  },
+  "revisemaster": {
+    "repo": "wyz0903/ReviseMaster",
+    "version": "v1.0.3",
+    "statusZh": "正式版",
+    "statusEn": "Stable",
+    "updatedAt": "2026-12-17",
+    "downloads": [
+      {
+        "labelZh": "Windows 64 位便携可执行文件 (.exe)",
+        "labelEn": "Windows x64 Portable Executable (.exe)",
+        "platform": "Windows",
+        "filename": "ReviseMaster-1.0.3-win-x64.exe",
+        "size": "109.71 MB",
+        "sha256": "6d064fe4e92ec4ac77e88d6877628bc703d6e2d6b1cb29c8d4385f1b3dfa3ad9",
+        "url": "https://github.com/wyz0903/ReviseMaster/releases/download/v1.0.3/ReviseMaster-1.0.3-win-x64.exe",
+        "primary": true
+      },
+      {
+        "labelZh": "智能体协作技能包 (.skill)",
+        "labelEn": "Agent Connector Skill (.skill)",
+        "platform": "Windows",
+        "filename": "revisemaster.skill",
+        "size": "8 KB",
+        "sha256": "754dc8bb2320b9e1e8c0a89b8f954a285231066ba88938c2134c05ea99e0bfe3",
+        "url": "https://github.com/wyz0903/ReviseMaster/releases/download/v1.0.3/revisemaster.skill",
+        "primary": false
+      }
+    ]
+  },
+  "promptmaster": {
+    "repo": "wyz0903/PromptMaster",
+    "version": "v0.9.1",
+    "statusZh": "正式版",
+    "statusEn": "Stable",
+    "updatedAt": "2026-12-17",
+    "downloads": [
+      {
+        "labelZh": "Windows 64 位便携可执行文件 (.exe)",
+        "labelEn": "Windows x64 Portable Executable (.exe)",
+        "platform": "Windows",
+        "filename": "PromptMaster-0.9.1-win-x64.exe",
+        "size": "98.07 MB",
+        "sha256": "8e77e4de161422bfb3d6ec8f88cc0f04f5f5d2bdfefb6319265830b435866bd2",
+        "url": "https://github.com/wyz0903/PromptMaster/releases/download/v0.9.1/PromptMaster-0.9.1-win-x64.exe",
+        "primary": true
+      }
+    ]
+  },
+  "readingmaster": {
+    "repo": "wyz0903/ReadingMaster",
+    "version": "v1.1.1",
+    "statusZh": "正式版",
+    "statusEn": "Stable",
+    "updatedAt": "2026-12-17",
+    "downloads": [
+      {
+        "labelZh": "Android 安装包 (.apk)",
+        "labelEn": "Android Package (.apk)",
+        "platform": "Android",
+        "filename": "ReadingMaster-1.1.1-android.apk",
+        "size": "93 KB",
+        "sha256": "055dd057fea440471adca8776829403964831e589afe341419b3f3b6d65c10c0",
+        "url": "https://github.com/wyz0903/ReadingMaster/releases/download/v1.1.1/ReadingMaster-1.1.1-android.apk",
+        "primary": true
+      }
+    ]
+  }
+}

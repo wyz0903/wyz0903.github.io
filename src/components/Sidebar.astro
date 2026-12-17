@@ -1,30 +1,33 @@
 ---
-import { SITE } from '../config/site';
-import { PROFILE } from '../data/profile';
+import { SITE, getSwitchLangHref, type Lang } from '../config/site';
 
 interface Props {
   currentPath: string;
+  lang: Lang;
 }
 
-const { currentPath } = Astro.props;
-const isHome = currentPath === '/' || currentPath === '';
+const { currentPath, lang } = Astro.props;
+const cfg = SITE[lang];
+const homeHref = lang === 'en' ? '/en/' : '/';
+const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const isHome = normalizedPath === homeHref;
+const switchLangHref = getSwitchLangHref(currentPath, lang);
 
-function isActive(href: string, current: string): boolean {
-  if (href === '/') return current === '/' || current === '';
-  return current.startsWith(href);
+function isActive(href: string): boolean {
+  if (href === homeHref) return normalizedPath === homeHref;
+  return normalizedPath.startsWith(href);
 }
 ---
 
-<aside class="sidebar" aria-label="站点导航">
+<aside class="sidebar" aria-label={lang === 'en' ? 'Site Navigation' : '站点导航'}>
   <div class="sidebar-inner">
     <div class="side-head">
-      <a class="side-brand" href="/">
-        <span class="side-name">{SITE.author}</span>
-        <span class="side-en serif">{SITE.authorEn}</span>
+      <a class="side-brand" href={homeHref}>
+        <span class:list={['side-name', { serif: lang === 'en' }]}>{cfg.author}</span>
       </a>
       <div class="side-meta mono">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>{PROFILE.shortTag}</span>
+        <span>{cfg.shortTag}</span>
       </div>
 
       <button
@@ -33,29 +36,30 @@ function isActive(href: string, current: string): boolean {
         id="mobile-menu-btn"
         aria-expanded="false"
         aria-controls="side-nav-wrap"
+        data-open={cfg.menuOpen}
+        data-close={cfg.menuClose}
       >
-        目录
+        {cfg.menuOpen}
       </button>
     </div>
 
     <div class="side-nav-wrap" id="side-nav-wrap">
-      <nav class="side-nav" aria-label="主栏目">
-        <div class="nav-caption mono">DIRECTORY</div>
+      <nav class="side-nav" aria-label={lang === 'en' ? 'Primary Navigation' : '主栏目'}>
+        <div class="nav-caption">{cfg.dirCaption}</div>
         <ul>
-          {SITE.nav.map((item) => {
-            const active = isActive(item.href, currentPath);
+          {cfg.nav.map((item) => {
+            const active = isActive(item.href);
             return (
               <li>
                 <a href={item.href} class:list={['nav-item', { active }]}>
                   <span class="nav-rule" aria-hidden="true"></span>
                   <span class="nav-code mono">{item.code}</span>
                   <span class="nav-label">{item.label}</span>
-                  <span class="nav-en serif">{item.labelEn}</span>
                 </a>
 
-                {item.href === '/' && isHome && (
-                  <ul class="sub-anchors" aria-label="本页目录">
-                    {SITE.homeAnchors.map((anc) => (
+                {item.href === homeHref && isHome && (
+                  <ul class="sub-anchors" aria-label={lang === 'en' ? 'On this page' : '本页目录'}>
+                    {cfg.homeAnchors.map((anc) => (
                       <li>
                         <a class="anchor-link" href={`#${anc.id}`} data-anchor={anc.id}>
                           {anc.label}
@@ -71,28 +75,20 @@ function isActive(href: string, current: string): boolean {
       </nav>
 
       <div class="side-footer">
-        <div class="side-links">
-          <a href={`mailto:${SITE.email}`} class="side-util-link">Email</a>
-          <span class="dot">·</span>
-          <a
-            href={SITE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="side-util-link"
-          >
-            GitHub
+        <div class="side-controls">
+          <a href={switchLangHref} class="ctrl-btn">
+            {cfg.langSwitchLabel}
           </a>
+          <button
+            type="button"
+            class="ctrl-btn"
+            id="theme-toggle"
+            aria-label={lang === 'en' ? 'Toggle theme' : '切换主题'}
+          >
+            <span class="theme-label-light">{cfg.themeDark}</span>
+            <span class="theme-label-dark">{cfg.themeLight}</span>
+          </button>
         </div>
-
-        <button
-          type="button"
-          class="theme-switch mono"
-          id="theme-toggle"
-          aria-label="切换浅色或深色主题"
-        >
-          <span class="theme-label-light">DARK</span>
-          <span class="theme-label-dark">LIGHT</span>
-        </button>
       </div>
     </div>
   </div>
@@ -115,21 +111,22 @@ function isActive(href: string, current: string): boolean {
     const menuBtn = document.getElementById('mobile-menu-btn');
     const navWrap = document.getElementById('side-nav-wrap');
     if (menuBtn && navWrap) {
+      const openText = menuBtn.getAttribute('data-open') || '目录';
+      const closeText = menuBtn.getAttribute('data-close') || '收起';
       menuBtn.addEventListener('click', () => {
         const open = navWrap.classList.toggle('open');
         menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuBtn.textContent = open ? '收起' : '目录';
+        menuBtn.textContent = open ? closeText : openText;
       });
       navWrap.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
           navWrap.classList.remove('open');
           menuBtn.setAttribute('aria-expanded', 'false');
-          menuBtn.textContent = '目录';
+          menuBtn.textContent = openText;
         });
       });
     }
 
-    // Subtle scroll-spy for homepage section anchors
     const anchorLinks = Array.from(document.querySelectorAll('.anchor-link'));
     if (anchorLinks.length > 0 && 'IntersectionObserver' in window) {
       const sections = anchorLinks
@@ -180,34 +177,25 @@ function isActive(href: string, current: string): boolean {
   }
 
   .side-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    display: inline-block;
   }
 
   .side-name {
-    font-size: 1.28rem;
+    font-size: 1.32rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
     line-height: 1.25;
   }
 
-  .side-en {
-    font-size: 0.96rem;
-    font-style: italic;
-    color: var(--ink-muted);
-    line-height: 1.2;
-  }
-
   .side-meta {
-    margin-top: 12px;
-    display: inline-flex;
+    margin-top: 10px;
+    display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: var(--ink-faint);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
 
   .status-dot {
@@ -215,6 +203,7 @@ function isActive(href: string, current: string): boolean {
     height: 6px;
     border-radius: 50%;
     background: var(--accent);
+    flex-shrink: 0;
   }
 
   .mobile-menu-btn {
@@ -229,8 +218,8 @@ function isActive(href: string, current: string): boolean {
   }
 
   .nav-caption {
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
     color: var(--ink-faint);
     margin-bottom: 12px;
   }
@@ -249,9 +238,9 @@ function isActive(href: string, current: string): boolean {
   .nav-item {
     display: flex;
     align-items: baseline;
-    gap: 8px;
+    gap: 9px;
     padding: 8px 0;
-    font-size: 0.92rem;
+    font-size: 0.93rem;
     color: var(--ink-muted);
     transition: color 180ms var(--ease);
   }
@@ -274,15 +263,6 @@ function isActive(href: string, current: string): boolean {
     font-weight: 500;
   }
 
-  .nav-en {
-    margin-left: auto;
-    font-size: 0.82rem;
-    font-style: italic;
-    color: var(--ink-faint);
-    opacity: 0.75;
-    transition: opacity 180ms var(--ease), color 180ms var(--ease);
-  }
-
   .nav-item:hover {
     color: var(--ink);
   }
@@ -299,10 +279,8 @@ function isActive(href: string, current: string): boolean {
     width: 16px;
   }
 
-  .nav-item.active .nav-code,
-  .nav-item.active .nav-en {
+  .nav-item.active .nav-code {
     color: var(--accent);
-    opacity: 1;
   }
 
   .nav-item.active .nav-label {
@@ -338,45 +316,27 @@ function isActive(href: string, current: string): boolean {
   .side-footer {
     padding-top: 20px;
     border-top: 1px solid var(--line);
+  }
+
+  .side-controls {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 0.8rem;
+    gap: 8px;
   }
 
-  .side-links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--ink-muted);
-  }
-
-  .side-util-link {
-    transition: color 160ms var(--ease);
-  }
-
-  .side-util-link:hover {
-    color: var(--accent);
-  }
-
-  .dot {
-    color: var(--line-strong);
-  }
-
-  .theme-switch {
-    padding: 3px 8px;
+  .ctrl-btn {
+    padding: 4px 10px;
     border-radius: 2px;
     border: 1px solid var(--line);
     background: transparent;
     color: var(--ink-muted);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+    font-family: inherit;
     cursor: pointer;
     transition: border-color 160ms var(--ease), color 160ms var(--ease);
   }
 
-  .theme-switch:hover {
+  .ctrl-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -404,12 +364,6 @@ function isActive(href: string, current: string): boolean {
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .side-brand {
-      flex-direction: row;
-      align-items: baseline;
-      gap: 8px;
     }
 
     .side-meta {

@@ -1,25 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
-import { PROFILE } from '../data/profile';
+import { PROFILE_ZH } from '../data/profile';
 ---
 
-<BaseLayout title="联系与说明" description={`联系 ${PROFILE.nameZh}（${PROFILE.nameEn}）`}>
+<BaseLayout lang="zh" title="联系与说明" description={`联系${PROFILE_ZH.name}`}>
   <header class="page-head">
-    <div class="page-kicker mono">CONTACT</div>
-    <h1>联系与说明</h1>
+    <div class="page-kicker">联系与说明</div>
+    <h1>联系方式</h1>
   </header>
 
   <section class="sec">
-    <p class="bio-paragraph">{PROFILE.bioText}</p>
+    <p class="bio-paragraph">{PROFILE_ZH.bioText}</p>
 
     <dl class="contact-table">
       <div class="c-row">
-        <dt class="mono">Email</dt>
+        <dt>电子邮箱</dt>
         <dd><a class="accent-link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
       </div>
       <div class="c-row">
-        <dt class="mono">GitHub</dt>
+        <dt>代码主页</dt>
         <dd>
           <a class="accent-link mono" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
             github.com/{SITE.githubUsername}
@@ -27,7 +27,15 @@ import { PROFILE } from '../data/profile';
         </dd>
       </div>
       <div class="c-row">
-        <dt class="mono">华东理工大学导师</dt>
+        <dt>学术主页</dt>
+        <dd>
+          <a class="accent-link" href={SITE.openreviewUrl} target="_blank" rel="noopener noreferrer">
+            OpenReview（{SITE.openreviewLabel}）
+          </a>
+        </dd>
+      </div>
+      <div class="c-row">
+        <dt>硕士导师</dt>
         <dd>
           <a class="accent-link" href={SITE.tangUrl} target="_blank" rel="noopener noreferrer">
             唐漾教授主页
@@ -35,7 +43,7 @@ import { PROFILE } from '../data/profile';
         </dd>
       </div>
       <div class="c-row">
-        <dt class="mono">本科指导教师</dt>
+        <dt>本科导师</dt>
         <dd>
           <a class="accent-link" href={SITE.zhangUrl} target="_blank" rel="noopener noreferrer">
             张丹教授主页
@@ -52,8 +60,7 @@ import { PROFILE } from '../data/profile';
   }
 
   .page-kicker {
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
+    font-size: 0.76rem;
     color: var(--accent);
     margin-bottom: 10px;
   }
@@ -80,7 +87,7 @@ import { PROFILE } from '../data/profile';
 
   .c-row {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
     gap: 16px;
     padding: 13px 0;
     border-bottom: 1px solid var(--line);
@@ -89,7 +96,7 @@ import { PROFILE } from '../data/profile';
 
   .c-row dt {
     color: var(--ink-faint);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
 
   .c-row dd {

@@ -26,9 +26,9 @@ const releasesUrl = data.githubRepo ? `${repoUrl}/releases` : '';
 const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 ---
 
-<BaseLayout title={data.title} description={data.description}>
+<BaseLayout lang="zh" title={data.title} description={data.description}>
   <article>
-    <nav class="crumb mono" aria-label="面包屑导航">
+    <nav class="crumb" aria-label="面包屑导航">
       <a href="/" class="text-link">主页</a>
       <span>/</span>
       <a href="/tools/" class="text-link">软件工具</a>
@@ -45,27 +45,27 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 
       <dl class="spec-strip">
         <div>
-          <dt class="mono">VERSION</dt>
-          <dd class="mono" id="live-version-badge">{data.version} ({statusMap[data.status]})</dd>
+          <dt>版本</dt>
+          <dd class="mono" id="live-version-badge">{data.version}（{statusMap[data.status]}）</dd>
         </div>
         <div>
-          <dt class="mono">PLATFORM</dt>
+          <dt>平台</dt>
           <dd>{data.platforms.join(' / ')}</dd>
         </div>
         <div>
-          <dt class="mono">CATEGORY</dt>
+          <dt>分类</dt>
           <dd>{data.category}</dd>
         </div>
         <div>
-          <dt class="mono">UPDATED</dt>
+          <dt>更新日期</dt>
           <dd class="mono">{dateStr}</dd>
         </div>
       </dl>
 
       {repoUrl && (
-        <div class="repo-row mono">
+        <div class="repo-row">
           <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="accent-link">源码仓库 ↗</a>
-          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">Releases ↗</a>
+          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">历史版本 ↗</a>
           <a href={issuesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">问题反馈 ↗</a>
         </div>
       )}
@@ -77,11 +77,10 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
           <h2 class="sec-title" id="dl-heading">
             <span class="sec-index">01</span>
             <span>发行包与下载</span>
-            <span class="sec-en">Distribution</span>
           </h2>
           {releasesUrl && (
             <a class="sec-more" href={releasesUrl} target="_blank" rel="noopener noreferrer">
-              <span>GitHub Releases</span>
+              <span>发布仓库</span>
               <span class="arrow">↗</span>
             </a>
           )}
@@ -101,15 +100,15 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
                 )}
                 {item.sha256 && (
                   <div class="dl-sha">
-                    <span class="mono sha-key">SHA-256</span>
+                    <span class="sha-key">校验值</span>
                     <code class="sha-val mono">{item.sha256}</code>
                     <button
                       type="button"
-                      class="copy-btn mono"
+                      class="copy-btn"
                       data-copy={item.sha256}
-                      aria-label="复制 SHA-256"
+                      aria-label="复制校验值"
                     >
-                      COPY
+                      复制
                     </button>
                   </div>
                 )}
@@ -126,7 +125,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
                     下载 ↓
                   </a>
                 ) : (
-                  <span class="pending-note mono">待上传至 Releases</span>
+                  <span class="pending-note">待上传发行包</span>
                 )}
               </div>
             </li>
@@ -141,7 +140,6 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
           <h2 class="sec-title">
             <span class="sec-index">02</span>
             <span>核心特性</span>
-            <span class="sec-en">Highlights</span>
           </h2>
         </div>
 
@@ -161,7 +159,6 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
         <h2 class="sec-title">
           <span class="sec-index">03</span>
           <span>说明文档</span>
-          <span class="sec-en">Documentation</span>
         </h2>
       </div>
 
@@ -173,7 +170,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     <div class="back-bar">
       <a class="sec-more" href="/tools/">
         <span class="arrow">←</span>
-        <span>返回 Master 系列目录</span>
+        <span>返回软件工具目录</span>
       </a>
     </div>
   </article>
@@ -187,7 +184,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
         try {
           await navigator.clipboard.writeText(text);
           const original = btn.textContent;
-          btn.textContent = 'COPIED';
+          btn.textContent = '已复制';
           setTimeout(() => {
             btn.textContent = original;
           }, 1500);
@@ -216,7 +213,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     color: var(--ink-faint);
     margin-bottom: 24px;
     flex-wrap: wrap;
@@ -269,8 +266,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   }
 
   .spec-strip dt {
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
+    font-size: 0.74rem;
     color: var(--ink-faint);
     margin-bottom: 4px;
   }
@@ -287,10 +283,9 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     display: flex;
     gap: 18px;
     flex-wrap: wrap;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
 
-  /* Download table */
   .dl-list {
     list-style: none;
     margin: 0;
@@ -351,9 +346,8 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   }
 
   .sha-key {
-    font-size: 0.7rem;
+    font-size: 0.74rem;
     color: var(--ink-faint);
-    letter-spacing: 0.05em;
   }
 
   .sha-val {
@@ -366,13 +360,13 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   }
 
   .copy-btn {
-    padding: 2px 7px;
+    padding: 2px 8px;
     border: 1px solid var(--line-strong);
     border-radius: 2px;
     background: transparent;
     color: var(--ink-muted);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    font-family: inherit;
     cursor: pointer;
     transition: border-color 160ms var(--ease), color 160ms var(--ease);
   }
@@ -390,7 +384,6 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     border-radius: var(--radius);
   }
 
-  /* Highlights */
   .feat-list {
     list-style: none;
     margin: 0;

@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PROFILE } from '../data/profile';
+import { PROFILE_ZH } from '../data/profile';
 ---
 
-<BaseLayout title="论文成果" description="王彦泽（Yanze Wang）学术论文与发明专利列表">
+<BaseLayout lang="zh" title="论文成果" description="王彦泽学术论文与发明专利列表">
   <header class="page-head">
-    <div class="page-kicker mono">02 / PUBLICATIONS</div>
+    <div class="page-kicker mono">02 · 论文成果</div>
     <h1>论文成果与专利</h1>
     <p class="page-lead">
       已发表的 IEEE 汇刊、期刊及国际会议论文，另含在研顶会工作与专利申请。
@@ -14,14 +14,11 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>已发表论文</span>
-        <span class="sec-en">Published</span>
-      </h2>
+      <h2 class="sec-title">已发表论文</h2>
     </div>
 
     <ol class="pub-list">
-      {PROFILE.publications.map((pub, idx) => (
+      {PROFILE_ZH.publications.map((pub, idx) => (
         <li class="pub-entry">
           <div class="pub-rail mono">
             <span class="pub-idx">[{String(idx + 1).padStart(2, '0')}]</span>
@@ -59,14 +56,11 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>在研工作</span>
-        <span class="sec-en">In Progress</span>
-      </h2>
+      <h2 class="sec-title">在研工作</h2>
     </div>
 
     <ul class="plain-list">
-      {PROFILE.ongoingResearch.map((item) => (
+      {PROFILE_ZH.ongoingResearch.map((item) => (
         <li>{item}</li>
       ))}
     </ul>
@@ -74,14 +68,11 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>发明专利</span>
-        <span class="sec-en">Patents</span>
-      </h2>
+      <h2 class="sec-title">发明专利</h2>
     </div>
 
     <ul class="plain-list">
-      {PROFILE.projects
+      {PROFILE_ZH.projects
         .filter((p) => p.kind === '发明专利')
         .map((pat) => (
           <li>
@@ -98,8 +89,8 @@ import { PROFILE } from '../data/profile';
   }
 
   .page-kicker {
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
     color: var(--accent);
     margin-bottom: 10px;
   }

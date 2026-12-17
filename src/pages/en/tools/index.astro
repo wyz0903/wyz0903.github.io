@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { PROFILE_EN } from '../../../data/profile';
+
+const tools = PROFILE_EN.tools;
+const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
+---
+
+<BaseLayout lang="en" title="Software" description="Master Series local-first software tools by Yanze Wang">
+  <header class="page-head">
+    <div class="page-kicker mono">04 / SOFTWARE · MASTER SERIES</div>
+    <h1>Master Series Software</h1>
+    <p class="page-lead">
+      {tools.length} local-first desktop, CLI, and mobile tools built for academic workflows and daily productivity.
+    </p>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-tabs" role="tablist" aria-label="Filter by platform">
+      <button type="button" class="tab-btn active" data-platform="all" role="tab" aria-selected="true">
+        All <span class="tab-count mono">{tools.length}</span>
+      </button>
+      {platforms.map((platform) => {
+        const count = tools.filter((t) => t.platforms.includes(platform)).length;
+        return (
+          <button type="button" class="tab-btn" data-platform={platform} role="tab" aria-selected="false">
+            {platform} <span class="tab-count mono">{count}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <label class="search-field">
+      <span class="sr-only">Filter tools</span>
+      <input
+        type="search"
+        id="tool-search"
+        placeholder="Filter by name, feature, or category..."
+        autocomplete="off"
+      />
+    </label>
+  </div>
+
+  <ul class="catalog-list" id="tool-list">
+    {tools.map((tool, i) => (
+      <li
+        class="catalog-item"
+        data-platforms={tool.platforms.join(',')}
+        data-search={`${tool.title} ${tool.subtitle} ${tool.tagline} ${tool.category} ${tool.platforms.join(' ')}`.toLowerCase()}
+      >
+        <div class="catalog-row">
+          <span class="ci-num mono">{String(i + 1).padStart(2, '0')}</span>
+
+          <div class="ci-body">
+            <div class="ci-head">
+              <span class="ci-title">{tool.title}</span>
+              <span class="ci-sub">{tool.subtitle}</span>
+              <span class="tag">{tool.category}</span>
+            </div>
+            <p class="ci-desc">{tool.tagline}</p>
+            <div class="ci-foot mono">
+              <span>{tool.platforms.join(' / ')}</span>
+              <span class="sep">·</span>
+              <span>{tool.version}</span>
+              <span class="sep">·</span>
+              <span>{tool.status}</span>
+              <span class="sep">·</span>
+              <span>{tool.filename} ({tool.size})</span>
+            </div>
+          </div>
+
+          <div class="ci-action">
+            <span class="pending-note mono">Pending Release</span>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="empty-msg" id="empty-state" hidden>
+    No matching software entries.
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    const searchInput = document.getElementById('tool-search');
+    const items = Array.from(document.querySelectorAll('#tool-list .catalog-item'));
+    const emptyState = document.getElementById('empty-state');
+
+    let activePlatform = 'all';
+
+    function applyFilter() {
+      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const plats = (item.getAttribute('data-platforms') || '').split(',');
+        const haystack = item.getAttribute('data-search') || '';
+        const matchPlat = activePlatform === 'all' || plats.includes(activePlatform);
+        const matchQ = !q || haystack.includes(q);
+        const visible = matchPlat && matchQ;
+        item.style.display = visible ? '' : 'none';
+        if (visible) visibleCount += 1;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        activePlatform = tab.getAttribute('data-platform') || 'all';
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+  })();
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .page-head {
+    padding-bottom: 28px;
+  }
+
+  .page-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    max-width: 62ch;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+  }
+
+  .filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .tab-btn {
+    position: relative;
+    padding: 10px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 160ms var(--ease);
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tab-btn.active::after {
+    transform: scaleX(1);
+  }
+
+  .tab-count {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-left: 3px;
+  }
+
+  .search-field {
+    padding-bottom: 6px;
+    min-width: 220px;
+  }
+
+  .search-field input {
+    width: 100%;
+    padding: 5px 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 160ms var(--ease);
+  }
+
+  .search-field input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .search-field input:focus {
+    border-bottom-color: var(--accent);
+  }
+
+  .catalog-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .catalog-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ci-num {
+    font-size: 0.78rem;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+
+  .ci-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .ci-title {
+    font-size: 1.05rem;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .ci-sub {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  .ci-desc {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .ci-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+
+  .sep {
+    color: var(--line-strong);
+  }
+
+  .pending-note {
+    display: inline-block;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    padding: 5px 9px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    white-space: nowrap;
+  }
+
+  .empty-msg {
+    padding: 40px 0;
+    font-size: 0.92rem;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 680px) {
+    .search-field {
+      width: 100%;
+      padding-bottom: 10px;
+    }
+
+    .catalog-row {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .ci-action {
+      grid-column: 2;
+    }
+  }
+</style>

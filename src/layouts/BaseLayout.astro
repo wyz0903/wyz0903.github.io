@@ -1,21 +1,23 @@
 ---
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
-import Footer from '../components/Footer.astro';
-import { SITE } from '../config/site';
+import { SITE, type Lang } from '../config/site';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
 }
 
-const { title = SITE.title, description = SITE.tagline } = Astro.props;
+const { lang = 'zh' } = Astro.props;
+const cfg = SITE[lang];
+const { title = cfg.title, description = cfg.tagline } = Astro.props;
 const currentPath = Astro.url.pathname;
-const pageTitle = title === SITE.title ? title : `${title} — ${SITE.author}`;
+const pageTitle = title === cfg.title ? title : `${title} · ${cfg.author}`;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,12 +48,11 @@ const pageTitle = title === SITE.title ? title : `${title} — ${SITE.author}`;
   </head>
   <body>
     <div class="shell">
-      <Sidebar currentPath={currentPath} />
+      <Sidebar currentPath={currentPath} lang={lang} />
       <div class="content-column">
         <main class="reveal">
           <slot />
         </main>
-        <Footer />
       </div>
     </div>
   </body>

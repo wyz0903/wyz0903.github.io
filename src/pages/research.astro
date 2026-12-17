@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { PROFILE } from '../data/profile';
+import { PROFILE_ZH } from '../data/profile';
 ---
 
-<BaseLayout title="科研与荣誉" description="教育经历、科研项目、竞赛荣誉与学术交流">
+<BaseLayout lang="zh" title="科研与荣誉" description="教育经历、科研项目、竞赛荣誉与学术交流">
   <header class="page-head">
-    <div class="page-kicker mono">03 / ARCHIVE</div>
+    <div class="page-kicker mono">03 · 科研与荣誉</div>
     <h1>科研经历与荣誉档案</h1>
     <p class="page-lead">
       按时间线整理的教育与访学经历、科研项目与专利、荣誉奖项与学术交流记录。
@@ -14,20 +14,16 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>教育与访学</span>
-        <span class="sec-en">Education</span>
-      </h2>
+      <h2 class="sec-title">教育与访学</h2>
     </div>
 
     <ul class="archive-list">
-      {PROFILE.education.map((edu) => (
+      {PROFILE_ZH.education.map((edu) => (
         <li class="archive-row">
           <span class="archive-key mono">{edu.period}</span>
           <div class="archive-body">
             <div class="archive-title">
               <strong>{edu.institution}</strong>
-              <span class="en-inline serif">{edu.institutionEn}</span>
             </div>
             <div class="archive-sub">
               {edu.college} · {edu.major}（{edu.degree}）
@@ -57,16 +53,13 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>科研项目与专利</span>
-        <span class="sec-en">Projects &amp; Patents</span>
-      </h2>
+      <h2 class="sec-title">科研项目与专利</h2>
     </div>
 
     <ul class="archive-list">
-      {PROFILE.projects.map((proj) => (
+      {PROFILE_ZH.projects.map((proj) => (
         <li class="archive-row">
-          <span class="archive-key mono">{proj.kind}</span>
+          <span class="archive-key">{proj.kind}</span>
           <div class="archive-body">
             <div class="archive-title">
               <strong>{proj.title}</strong>
@@ -82,14 +75,11 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>荣誉与奖项</span>
-        <span class="sec-en">Honors &amp; Awards</span>
-      </h2>
+      <h2 class="sec-title">荣誉与奖项</h2>
     </div>
 
     <ul class="archive-list">
-      {PROFILE.honors.map((item) => (
+      {PROFILE_ZH.honors.map((item) => (
         <li class="archive-row">
           <span class="archive-key mono">{item.year}</span>
           <div class="archive-body">
@@ -105,14 +95,11 @@ import { PROFILE } from '../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">
-        <span>学术交流</span>
-        <span class="sec-en">Academic Exchange</span>
-      </h2>
+      <h2 class="sec-title">学术交流</h2>
     </div>
 
     <ul class="archive-list">
-      {PROFILE.exchanges.map((item) => (
+      {PROFILE_ZH.exchanges.map((item) => (
         <li class="archive-row">
           <span class="archive-key mono">{item.year}</span>
           <div class="archive-body">
@@ -133,8 +120,8 @@ import { PROFILE } from '../data/profile';
   }
 
   .page-kicker {
-    font-size: 0.74rem;
-    letter-spacing: 0.12em;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
     color: var(--accent);
     margin-bottom: 10px;
   }
@@ -186,13 +173,6 @@ import { PROFILE } from '../data/profile';
     font-size: 0.97rem;
     line-height: 1.5;
     color: var(--ink);
-  }
-
-  .en-inline {
-    margin-left: 8px;
-    font-style: italic;
-    font-size: 0.88rem;
-    color: var(--ink-faint);
   }
 
   .archive-sub {

@@ -12,7 +12,7 @@ const sortedTools = [...allTools].sort((a, b) => {
 ---
 
 <BaseLayout title={SITE.title} description={SITE.tagline}>
-  <!-- Identity Block: Content is the first screen, no Hero fluff -->
+  <!-- Masthead: Strict 1-to-1 aligned academic timeline + portrait -->
   <header class="masthead">
     <div class="masthead-main">
       <div class="name-lockup">
@@ -24,12 +24,14 @@ const sortedTools = [...allTools].sort((a, b) => {
         {PROFILE.affiliations.map((aff) => (
           <div class="aff-row">
             <dt class="aff-years mono">{aff.years}</dt>
-            <dd class="aff-detail">
-              <strong>{aff.institution}</strong>
-              <span class="aff-sep">·</span>
-              <span>{aff.detail}</span>
-              <span class="aff-advisor">
-                ，师从
+            <dd class="aff-grid">
+              <div class="aff-primary">
+                <strong>{aff.institution}</strong>
+                <span class="aff-sep">·</span>
+                <span class="aff-college">{aff.college}</span>
+              </div>
+              <div class="aff-advisor">
+                <span class="advisor-prefix">导师：</span>
                 <a
                   href={aff.advisorUrl}
                   target="_blank"
@@ -38,7 +40,10 @@ const sortedTools = [...allTools].sort((a, b) => {
                 >
                   {aff.advisorName}
                 </a>
-              </span>
+              </div>
+              <div class="aff-secondary">
+                {aff.major}（{aff.degree}）
+              </div>
             </dd>
           </div>
         ))}
@@ -62,8 +67,8 @@ const sortedTools = [...allTools].sort((a, b) => {
       <img
         src={SITE.avatar}
         alt={`${PROFILE.nameZh} (${PROFILE.nameEn})`}
-        width="140"
-        height="186"
+        width="138"
+        height="184"
         loading="eager"
       />
     </figure>
@@ -78,14 +83,10 @@ const sortedTools = [...allTools].sort((a, b) => {
         <span class="sec-en">Biography</span>
       </h2>
     </div>
-    <div class="bio-text">
-      {PROFILE.bioParagraphs.map((para) => (
-        <p>{para}</p>
-      ))}
-    </div>
+    <p class="bio-paragraph">{PROFILE.bioText}</p>
   </section>
 
-  <!-- 02 Research Interests: Exposed Swiss hairline grid, zero cards -->
+  <!-- 02 Research Interests: One per line, pure academic directions -->
   <section class="sec" id="interests">
     <div class="sec-head">
       <h2 class="sec-title">
@@ -95,21 +96,23 @@ const sortedTools = [...allTools].sort((a, b) => {
       </h2>
     </div>
 
-    <div class="swiss-grid">
+    <ul class="interest-list">
       {PROFILE.researchInterests.map((item) => (
-        <div class="swiss-cell">
-          <div class="cell-top">
-            <span class="cell-num mono">{item.index}</span>
-            <h3>{item.title}</h3>
+        <li class="interest-row">
+          <span class="int-num mono">{item.index}</span>
+          <div class="int-body">
+            <div class="int-head">
+              <h3>{item.title}</h3>
+              <span class="int-en serif">{item.titleEn}</span>
+            </div>
+            <p class="int-desc">{item.desc}</p>
           </div>
-          <p class="cell-en serif">{item.titleEn}</p>
-          <p class="cell-desc">{item.desc}</p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
-  <!-- 03 Publications: Editorial bibliography with inline expandable summary -->
+  <!-- 03 Publications: Clean IEEE bibliography -->
   <section class="sec" id="publications">
     <div class="sec-head">
       <h2 class="sec-title">
@@ -118,7 +121,7 @@ const sortedTools = [...allTools].sort((a, b) => {
         <span class="sec-en">Publications</span>
       </h2>
       <a class="sec-more" href="/publications/">
-        <span>完整列表与详情</span>
+        <span>完整列表</span>
         <span class="arrow">→</span>
       </a>
     </div>
@@ -147,20 +150,10 @@ const sortedTools = [...allTools].sort((a, b) => {
               <em class="bib-venue">{pub.venue}</em>, {pub.year}.
             </p>
 
-            <div class="bib-meta-row">
-              <div class="bib-tags">
-                {pub.meta.map((tag) => (
-                  <span class:list={['tag', tag.includes('第一作者') ? 'tag-accent' : '']}>{tag}</span>
-                ))}
-              </div>
-
-              <details class="bib-details">
-                <summary class="bib-toggle">摘要与贡献</summary>
-                <div class="bib-abstract">
-                  <p>{pub.summary}</p>
-                  <p class="bib-role"><strong>主要贡献：</strong>{pub.role}</p>
-                </div>
-              </details>
+            <div class="bib-tags">
+              {pub.meta.map((tag) => (
+                <span class:list={['tag', tag.includes('第一作者') ? 'tag-accent' : '']}>{tag}</span>
+              ))}
             </div>
           </div>
         </li>
@@ -182,7 +175,7 @@ const sortedTools = [...allTools].sort((a, b) => {
         <span class="sec-en">Projects &amp; Patents</span>
       </h2>
       <a class="sec-more" href="/research/">
-        <span>教育与科研档案</span>
+        <span>科研档案</span>
         <span class="arrow">→</span>
       </a>
     </div>
@@ -204,54 +197,57 @@ const sortedTools = [...allTools].sort((a, b) => {
     </ul>
   </section>
 
-  <!-- 05 Honors & Academic Exchange -->
+  <!-- 05 Honors & Awards (Standalone section) -->
   <section class="sec" id="honors">
     <div class="sec-head">
       <h2 class="sec-title">
         <span class="sec-index">05</span>
-        <span>荣誉与学术交流</span>
-        <span class="sec-en">Honors &amp; Exchange</span>
+        <span>荣誉与奖项</span>
+        <span class="sec-en">Honors &amp; Awards</span>
       </h2>
     </div>
 
-    <div class="split-ledger">
-      <div class="ledger-col">
-        <h3 class="ledger-title mono">HONORS &amp; AWARDS</h3>
-        <ul class="ledger-list">
-          {PROFILE.honors.map((item) => (
-            <li>
-              <span class="ledger-year mono">{item.year}</span>
-              <div class="ledger-text">
-                <span class="ledger-name">{item.title}</span>
-                {item.detail && <span class="ledger-note"> · {item.detail}</span>}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div class="ledger-col">
-        <h3 class="ledger-title mono">ACADEMIC EXCHANGE</h3>
-        <ul class="ledger-list">
-          {PROFILE.exchanges.map((item) => (
-            <li>
-              <span class="ledger-year mono">{item.year}</span>
-              <div class="ledger-text">
-                <span class="ledger-name">{item.title}</span>
-                {item.detail && <div class="ledger-sub">{item.detail}</div>}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <ul class="ledger-list">
+      {PROFILE.honors.map((item) => (
+        <li>
+          <span class="ledger-year mono">{item.year}</span>
+          <div class="ledger-text">
+            <span class="ledger-name">{item.title}</span>
+            {item.detail && <span class="ledger-note"> · {item.detail}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <!-- 06 Master Series Software Tools: Editorial index list, zero cards/emojis -->
-  <section class="sec" id="tools">
+  <!-- 06 Academic Exchange (Standalone section) -->
+  <section class="sec" id="exchange">
     <div class="sec-head">
       <h2 class="sec-title">
         <span class="sec-index">06</span>
+        <span>学术交流</span>
+        <span class="sec-en">Academic Exchange</span>
+      </h2>
+    </div>
+
+    <ul class="ledger-list">
+      {PROFILE.exchanges.map((item) => (
+        <li>
+          <span class="ledger-year mono">{item.year}</span>
+          <div class="ledger-text">
+            <span class="ledger-name">{item.title}</span>
+            {item.detail && <div class="ledger-sub">{item.detail}</div>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 07 Master Series Software Tools -->
+  <section class="sec" id="tools">
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="sec-index">07</span>
         <span>软件工具 · Master 系列</span>
         <span class="sec-en">Software</span>
       </h2>
@@ -293,8 +289,8 @@ const sortedTools = [...allTools].sort((a, b) => {
   /* Masthead */
   .masthead {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 144px;
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) 136px;
+    gap: 32px;
     align-items: start;
     padding-bottom: 40px;
   }
@@ -304,19 +300,19 @@ const sortedTools = [...allTools].sort((a, b) => {
     align-items: baseline;
     gap: 14px;
     flex-wrap: wrap;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
 
   .name-lockup h1 {
     margin: 0;
-    font-size: clamp(2rem, 4vw, 2.55rem);
+    font-size: clamp(2rem, 4vw, 2.5rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
   }
 
   .name-en {
-    font-size: 1.38rem;
+    font-size: 1.35rem;
     font-style: italic;
     font-weight: 400;
     color: var(--ink-muted);
@@ -325,31 +321,42 @@ const sortedTools = [...allTools].sort((a, b) => {
 
   .aff-list {
     margin: 0 0 22px;
-    display: grid;
-    gap: 10px;
+    border-top: 1px solid var(--line);
   }
 
   .aff-row {
     display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 92px minmax(0, 1fr);
     gap: 14px;
-    align-items: baseline;
-    font-size: 0.94rem;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .aff-years {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--accent);
     font-weight: 500;
+    padding-top: 2px;
+    white-space: nowrap;
   }
 
-  .aff-detail {
+  .aff-grid {
     margin: 0;
-    color: var(--ink-muted);
-    line-height: 1.6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 3px;
+    align-items: baseline;
   }
 
-  .aff-detail strong {
+  .aff-primary {
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .aff-primary strong {
     color: var(--ink);
     font-weight: 600;
   }
@@ -357,6 +364,19 @@ const sortedTools = [...allTools].sort((a, b) => {
   .aff-sep {
     margin: 0 6px;
     color: var(--line-strong);
+  }
+
+  .aff-advisor {
+    font-size: 0.86rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .aff-secondary {
+    grid-column: 1 / -1;
+    font-size: 0.86rem;
+    color: var(--ink-faint);
   }
 
   .contact-line {
@@ -397,72 +417,72 @@ const sortedTools = [...allTools].sort((a, b) => {
     filter: brightness(0.9) contrast(1.03);
   }
 
-  /* Biography */
-  .bio-text {
-    max-width: 68ch;
-  }
-
-  .bio-text p {
-    margin: 0 0 14px;
+  /* Biography: justified editorial paragraph */
+  .bio-paragraph {
+    margin: 0;
     color: var(--ink-muted);
     font-size: 0.97rem;
-    line-height: 1.85;
+    line-height: 1.9;
+    text-align: justify;
+    text-justify: inter-ideograph;
   }
 
-  .bio-text p:last-child {
-    margin-bottom: 0;
+  /* Research Interests: One per line */
+  .interest-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  /* Exposed Swiss 2x2 grid */
-  .swiss-grid {
+  .interest-row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
-  }
-
-  .swiss-cell {
-    padding: 20px 22px;
-    border-right: 1px solid var(--line);
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    align-items: baseline;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
-    transition: background-color 180ms var(--ease);
   }
 
-  .swiss-cell:hover {
-    background: var(--bg-subtle);
+  .interest-row:first-child {
+    padding-top: 2px;
   }
 
-  .cell-top {
+  .interest-row:last-child {
+    border-bottom: 0;
+  }
+
+  .int-num {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .int-head {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    margin-bottom: 3px;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
   }
 
-  .cell-num {
-    font-size: 0.74rem;
-    color: var(--accent);
-  }
-
-  .swiss-cell h3 {
+  .int-head h3 {
     margin: 0;
-    font-size: 0.96rem;
+    font-size: 0.98rem;
     font-weight: 650;
     color: var(--ink);
   }
 
-  .cell-en {
-    margin: 0 0 8px;
-    font-size: 0.85rem;
+  .int-en {
+    font-size: 0.87rem;
     font-style: italic;
     color: var(--ink-faint);
   }
 
-  .cell-desc {
+  .int-desc {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--ink-muted);
-    line-height: 1.65;
+    line-height: 1.68;
   }
 
   /* Publications bibliography */
@@ -476,12 +496,12 @@ const sortedTools = [...allTools].sort((a, b) => {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
     gap: 16px;
-    padding: 20px 0;
+    padding: 18px 0;
     border-bottom: 1px solid var(--line);
   }
 
   .bib-row:first-child {
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .bib-left {
@@ -524,75 +544,10 @@ const sortedTools = [...allTools].sort((a, b) => {
     font-style: italic;
   }
 
-  .bib-meta-row {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
   .bib-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-  }
-
-  .bib-details {
-    margin-top: 2px;
-  }
-
-  .bib-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
-    color: var(--ink-faint);
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-    transition: color 160ms var(--ease);
-  }
-
-  .bib-toggle::-webkit-details-marker {
-    display: none;
-  }
-
-  .bib-toggle::before {
-    content: '+';
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--accent);
-    display: inline-block;
-    width: 12px;
-  }
-
-  .bib-details[open] .bib-toggle::before {
-    content: '−';
-  }
-
-  .bib-toggle:hover {
-    color: var(--ink);
-  }
-
-  .bib-abstract {
-    margin-top: 10px;
-    padding: 12px 16px;
-    border-left: 2px solid var(--accent);
-    background: var(--bg-subtle);
-    font-size: 0.87rem;
-    color: var(--ink-muted);
-    line-height: 1.72;
-  }
-
-  .bib-abstract p {
-    margin: 0 0 6px;
-  }
-
-  .bib-abstract p:last-child {
-    margin-bottom: 0;
-  }
-
-  .bib-role strong {
-    color: var(--ink);
   }
 
   .ongoing-note {
@@ -613,7 +568,7 @@ const sortedTools = [...allTools].sort((a, b) => {
 
   .index-row {
     display: grid;
-    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-columns: 100px minmax(0, 1fr);
     gap: 16px;
     align-items: baseline;
     padding: 14px 0;
@@ -621,7 +576,11 @@ const sortedTools = [...allTools].sort((a, b) => {
   }
 
   .index-row:first-child {
-    padding-top: 4px;
+    padding-top: 2px;
+  }
+
+  .index-row:last-child {
+    border-bottom: 0;
   }
 
   .index-key {
@@ -652,21 +611,7 @@ const sortedTools = [...allTools].sort((a, b) => {
     color: var(--ink-muted);
   }
 
-  /* Honors & Exchange split ledger */
-  .split-ledger {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
-  }
-
-  .ledger-title {
-    margin: 0 0 14px;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    color: var(--ink-faint);
-    font-weight: 500;
-  }
-
+  /* Standalone Honors & Exchange lists */
   .ledger-list {
     list-style: none;
     margin: 0;
@@ -675,12 +620,16 @@ const sortedTools = [...allTools].sort((a, b) => {
 
   .ledger-list li {
     display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 16px;
     align-items: baseline;
-    padding: 10px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--line);
-    font-size: 0.9rem;
+    font-size: 0.93rem;
+  }
+
+  .ledger-list li:first-child {
+    padding-top: 2px;
   }
 
   .ledger-list li:last-child {
@@ -688,8 +637,9 @@ const sortedTools = [...allTools].sort((a, b) => {
   }
 
   .ledger-year {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     color: var(--accent);
+    font-weight: 500;
   }
 
   .ledger-name {
@@ -699,14 +649,14 @@ const sortedTools = [...allTools].sort((a, b) => {
 
   .ledger-note {
     color: var(--ink-faint);
-    font-size: 0.84rem;
+    font-size: 0.86rem;
   }
 
   .ledger-sub {
     margin-top: 2px;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--ink-faint);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   /* Master Series Tool Directory List */
@@ -804,10 +754,10 @@ const sortedTools = [...allTools].sort((a, b) => {
     transform: translate(2px, -2px);
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .masthead {
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 22px;
       padding-bottom: 28px;
     }
 
@@ -816,16 +766,28 @@ const sortedTools = [...allTools].sort((a, b) => {
       width: 112px;
     }
 
-    .aff-row,
-    .bib-row,
-    .index-row {
+    .aff-row {
       grid-template-columns: 1fr;
       gap: 4px;
     }
 
-    .swiss-grid,
-    .split-ledger {
+    .aff-grid {
       grid-template-columns: 1fr;
+    }
+
+    .aff-primary {
+      white-space: normal;
+    }
+
+    .aff-advisor {
+      text-align: left;
+    }
+
+    .bib-row,
+    .index-row,
+    .ledger-list li {
+      grid-template-columns: 1fr;
+      gap: 4px;
     }
 
     .tool-row {

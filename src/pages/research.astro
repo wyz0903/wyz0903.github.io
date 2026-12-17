@@ -8,7 +8,7 @@ import { PROFILE } from '../data/profile';
     <div class="page-kicker mono">03 / ARCHIVE</div>
     <h1>科研经历与荣誉档案</h1>
     <p class="page-lead">
-      按时间线整理的教育与访学经历、主持及参与的科研项目、学科竞赛获奖与学术会议交流记录。
+      按时间线整理的教育与访学经历、科研项目与专利、荣誉奖项与学术交流记录。
     </p>
   </header>
 
@@ -29,7 +29,9 @@ import { PROFILE } from '../data/profile';
               <strong>{edu.institution}</strong>
               <span class="en-inline serif">{edu.institutionEn}</span>
             </div>
-            <div class="archive-sub">{edu.department}</div>
+            <div class="archive-sub">
+              {edu.college} · {edu.major}（{edu.degree}）
+            </div>
             {edu.advisor && (
               <div class="archive-meta">
                 指导教师：
@@ -47,7 +49,6 @@ import { PROFILE } from '../data/profile';
                 )}
               </div>
             )}
-            {edu.note && <p class="archive-note">{edu.note}</p>}
           </div>
         </li>
       ))}
@@ -73,7 +74,6 @@ import { PROFILE } from '../data/profile';
             <div class="archive-sub">
               {proj.program} · <span class="role-hl">{proj.role}</span>
             </div>
-            {proj.summary && <p class="archive-note">{proj.summary}</p>}
           </div>
         </li>
       ))}
@@ -83,7 +83,7 @@ import { PROFILE } from '../data/profile';
   <section class="sec">
     <div class="sec-head">
       <h2 class="sec-title">
-        <span>荣誉与学科竞赛</span>
+        <span>荣誉与奖项</span>
         <span class="sec-en">Honors &amp; Awards</span>
       </h2>
     </div>
@@ -164,12 +164,12 @@ import { PROFILE } from '../data/profile';
     grid-template-columns: 112px minmax(0, 1fr);
     gap: 18px;
     align-items: baseline;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
 
   .archive-row:first-child {
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .archive-row:last-child {
@@ -209,13 +209,6 @@ import { PROFILE } from '../data/profile';
     margin-top: 5px;
     font-size: 0.89rem;
     color: var(--ink-muted);
-  }
-
-  .archive-note {
-    margin: 6px 0 0;
-    font-size: 0.89rem;
-    color: var(--ink-muted);
-    line-height: 1.72;
   }
 
   @media (max-width: 640px) {

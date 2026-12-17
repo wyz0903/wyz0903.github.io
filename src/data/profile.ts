@@ -115,7 +115,7 @@ export const PROFILE_ZH = {
       title: 'FSEN-UAD: A Feature-Structured Enhanced Network for Unknown Sensor Attack Detection in Mobile Robots',
       venue: 'IEEE Transactions on Consumer Electronics',
       year: '2026',
-      meta: ['第一作者', 'IEEE 汇刊', '中科院二区', '已见刊'],
+      meta: ['第一作者', 'IEEE 汇刊', '中科院二区', 'JCR Q1'],
     },
     {
       id: 'gsea-uad',
@@ -123,7 +123,7 @@ export const PROFILE_ZH = {
       title: 'GSEA-UAD: A Geometric Subspace Enhanced Autoencoder for Unknown Sensor Attack Detection in Autonomous Unmanned Vehicles',
       venue: 'IEEE Sensors Journal',
       year: '2026',
-      meta: ['第一作者', '通讯作者', 'IEEE 期刊', '中科院二区', '已见刊'],
+      meta: ['第一作者', '通讯作者', 'IEEE 期刊', '中科院二区', 'JCR Q1'],
     },
     {
       id: 'iciea-2025',
@@ -141,7 +141,7 @@ export const PROFILE_ZH = {
       title: 'BokehRelay: Cross-Scene Bokeh Transfer from a Single Reference Photograph',
       venue: 'CVPR 2027 Conference Submission',
       year: '2026',
-      meta: ['第一作者', '在投'],
+      meta: ['第一作者', 'CVPR', '在投'],
       url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
     },
     {
@@ -150,7 +150,7 @@ export const PROFILE_ZH = {
       title: 'PFT3D: Point Fusion Transformer for Incremental Multimodal 3D Semantic Perception',
       venue: 'CVPR 2027 Conference Submission',
       year: '2026',
-      meta: ['合作作者', '在投'],
+      meta: ['合作作者', 'CVPR', '在投'],
       url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
     },
   ] as PublicationItem[],
@@ -259,7 +259,7 @@ export const PROFILE_EN = {
       title: 'FSEN-UAD: A Feature-Structured Enhanced Network for Unknown Sensor Attack Detection in Mobile Robots',
       venue: 'IEEE Transactions on Consumer Electronics',
       year: '2026',
-      meta: ['First Author', 'IEEE Transactions', 'CAS Q2', 'Published'],
+      meta: ['First Author', 'IEEE Transactions', 'CAS Q2', 'JCR Q1'],
     },
     {
       id: 'gsea-uad',
@@ -267,7 +267,7 @@ export const PROFILE_EN = {
       title: 'GSEA-UAD: A Geometric Subspace Enhanced Autoencoder for Unknown Sensor Attack Detection in Autonomous Unmanned Vehicles',
       venue: 'IEEE Sensors Journal',
       year: '2026',
-      meta: ['First Author', 'Corresponding Author', 'IEEE Journal', 'CAS Q2', 'Published'],
+      meta: ['First Author', 'Corresponding Author', 'IEEE Journal', 'CAS Q2', 'JCR Q1'],
     },
     {
       id: 'iciea-2025',
@@ -285,7 +285,7 @@ export const PROFILE_EN = {
       title: 'BokehRelay: Cross-Scene Bokeh Transfer from a Single Reference Photograph',
       venue: 'CVPR 2027 Conference Submission',
       year: '2026',
-      meta: ['First Author', 'Under Review'],
+      meta: ['First Author', 'CVPR', 'Under Review'],
       url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
     },
     {
@@ -294,7 +294,7 @@ export const PROFILE_EN = {
       title: 'PFT3D: Point Fusion Transformer for Incremental Multimodal 3D Semantic Perception',
       venue: 'CVPR 2027 Conference Submission',
       year: '2026',
-      meta: ['Co-author', 'Under Review'],
+      meta: ['Co-author', 'CVPR', 'Under Review'],
       url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
     },
   ] as PublicationItem[],

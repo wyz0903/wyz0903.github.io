@@ -1,17 +1,30 @@
 :root {
-  /* Warm archival paper + crisp charcoal ink + single botanical pine accent */
-  --bg: #f9f8f4;
-  --bg-subtle: #f1efe9;
-  --bg-hover: #ebe8df;
-  --ink: #16181a;
-  --ink-muted: #52565e;
-  --ink-faint: #7c8089;
-  --line: #e2dfd6;
-  --line-strong: #c9c4b8;
-  --accent: #166534;
-  --accent-hover: #14532d;
-  --accent-soft: rgba(22, 101, 52, 0.08);
-  --accent-line: rgba(22, 101, 52, 0.34);
+  /* Crisp cool alabaster + deep slate ink + royal academic cobalt blue (flat matte, zero gradients) */
+  --bg: #fafbfc;
+  --bg-subtle: #f1f5f9;
+  --bg-hover: #e8eef5;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-faint: #7b8aa0;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-line: rgba(29, 78, 216, 0.34);
+
+  /* Distinct secondary color for years, separated from section index accent */
+  --year-ink: #526682;
+
+  /* Tonal separation between First Author (deeper) and Corresponding Author (lighter) */
+  --first-bg: rgba(29, 78, 216, 0.12);
+  --first-line: rgba(29, 78, 216, 0.38);
+  --first-ink: #1e3a8a;
+
+  --corr-bg: rgba(59, 130, 246, 0.05);
+  --corr-line: rgba(59, 130, 246, 0.24);
+  --corr-ink: #3b6fb6;
 
   --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -22,18 +35,29 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #111214;
-  --bg-subtle: #181a1d;
-  --bg-hover: #1f2226;
-  --ink: #ecece8;
-  --ink-muted: #9da2ab;
-  --ink-faint: #6c727c;
-  --line: #26292f;
-  --line-strong: #393e47;
-  --accent: #52b788;
-  --accent-hover: #74c69d;
-  --accent-soft: rgba(82, 183, 136, 0.11);
-  --accent-line: rgba(82, 183, 136, 0.38);
+  --bg: #0e1117;
+  --bg-subtle: #151a23;
+  --bg-hover: #1c2330;
+  --ink: #e8eef5;
+  --ink-muted: #9ba8ba;
+  --ink-faint: #6b788a;
+  --line: #232b38;
+  --line-strong: #333f52;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --accent-line: rgba(96, 165, 250, 0.38);
+
+  --year-ink: #869ab5;
+
+  --first-bg: rgba(96, 165, 250, 0.2);
+  --first-line: rgba(96, 165, 250, 0.48);
+  --first-ink: #dbeafe;
+
+  --corr-bg: rgba(96, 165, 250, 0.07);
+  --corr-line: rgba(96, 165, 250, 0.24);
+  --corr-ink: #7faad8;
 }
 
 *,
@@ -122,7 +146,7 @@ img {
   }
 }
 
-/* Quiet hover-only links — no permanent underline clashing with hairline rules */
+/* Quiet hover-only links */
 .text-link {
   color: var(--ink);
   text-decoration: none;
@@ -178,7 +202,7 @@ img {
 }
 
 :root[data-theme="dark"] .action-btn-primary {
-  color: #0d1410;
+  color: #0b1322;
 }
 
 .action-btn-primary:hover {
@@ -241,7 +265,7 @@ img {
   transform: translateX(3px);
 }
 
-/* Typographic tag */
+/* Typographic tags */
 .tag {
   display: inline-flex;
   align-items: center;
@@ -255,10 +279,17 @@ img {
   line-height: 1.55;
 }
 
-.tag-accent {
-  color: var(--accent);
-  border-color: var(--accent-line);
-  background: var(--accent-soft);
+.tag-first {
+  color: var(--first-ink);
+  border-color: var(--first-line);
+  background: var(--first-bg);
+  font-weight: 600;
+}
+
+.tag-corr {
+  color: var(--corr-ink);
+  border-color: var(--corr-line);
+  background: var(--corr-bg);
 }
 
 /* Markdown Prose */

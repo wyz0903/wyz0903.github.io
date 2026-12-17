@@ -14,8 +14,10 @@ function isSelfAuthor(author: string): boolean {
   return author.startsWith('Y. Wang') || author.startsWith('Yanze Wang');
 }
 
-function isAccentTag(tag: string): boolean {
-  return tag === '第一作者' || tag === '通讯作者';
+function tagClass(tag: string): string {
+  if (tag === '第一作者') return 'tag tag-first';
+  if (tag === '通讯作者') return 'tag tag-corr';
+  return 'tag';
 }
 ---
 
@@ -129,11 +131,8 @@ function isAccentTag(tag: string): boolean {
     <ul class="interest-list">
       {PROFILE_ZH.researchInterests.map((item) => (
         <li class="interest-row">
-          <span class="int-num mono">{item.index}</span>
-          <div class="int-body">
-            <h3>{item.title}</h3>
-            <p class="int-desc">{item.desc}</p>
-          </div>
+          <h3>{item.title}</h3>
+          <p class="int-desc">{item.desc}</p>
         </li>
       ))}
     </ul>
@@ -175,7 +174,7 @@ function isAccentTag(tag: string): boolean {
 
             <div class="bib-tags">
               {pub.meta.map((tag) => (
-                <span class:list={['tag', isAccentTag(tag) ? 'tag-accent' : '']}>{tag}</span>
+                <span class={tagClass(tag)}>{tag}</span>
               ))}
             </div>
           </div>
@@ -210,7 +209,7 @@ function isAccentTag(tag: string): boolean {
 
             <div class="bib-tags">
               {pub.meta.map((tag) => (
-                <span class:list={['tag', isAccentTag(tag) ? 'tag-accent' : '']}>{tag}</span>
+                <span class={tagClass(tag)}>{tag}</span>
               ))}
               {pub.url && (
                 <a
@@ -308,10 +307,9 @@ function isAccentTag(tag: string): boolean {
     </p>
 
     <ul class="tool-index">
-      {sortedTools.map((tool, i) => (
+      {sortedTools.map((tool) => (
         <li>
           <a href={`/tools/${tool.id}/`} class="tool-row">
-            <span class="tr-num mono">{String(i + 1).padStart(2, '0')}</span>
             <div class="tr-main">
               <div class="tr-title-line">
                 <span class="tr-name">{tool.data.title}</span>
@@ -401,7 +399,7 @@ function isAccentTag(tag: string): boolean {
   /* Fixed right column, left-aligned so 2027 aligns directly above 2023 */
   .edu-years {
     font-size: 0.8rem;
-    color: var(--accent);
+    color: var(--year-ink);
     font-weight: 500;
     white-space: nowrap;
     text-align: left;
@@ -480,10 +478,6 @@ function isAccentTag(tag: string): boolean {
   }
 
   .interest-row {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 14px;
-    align-items: baseline;
     padding: 15px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -496,13 +490,7 @@ function isAccentTag(tag: string): boolean {
     border-bottom: 0;
   }
 
-  .int-num {
-    font-size: 0.78rem;
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  .int-body h3 {
+  .interest-row h3 {
     margin: 0 0 4px;
     font-size: 0.98rem;
     font-weight: 600;
@@ -565,7 +553,7 @@ function isAccentTag(tag: string): boolean {
   }
 
   .bib-year {
-    color: var(--ink-faint);
+    color: var(--year-ink);
   }
 
   .bib-cite {
@@ -687,7 +675,7 @@ function isAccentTag(tag: string): boolean {
 
   .ledger-year {
     font-size: 0.78rem;
-    color: var(--accent);
+    color: var(--year-ink);
     font-weight: 500;
   }
 
@@ -719,7 +707,7 @@ function isAccentTag(tag: string): boolean {
 
   .tool-row {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) 62px 20px;
+    grid-template-columns: minmax(0, 1fr) 62px 20px;
     gap: 14px;
     align-items: center;
     padding: 18px 8px;
@@ -729,12 +717,6 @@ function isAccentTag(tag: string): boolean {
 
   .tool-row:hover {
     background: var(--bg-subtle);
-  }
-
-  .tr-num {
-    font-size: 0.78rem;
-    color: var(--accent);
-    font-weight: 500;
   }
 
   .tr-title-line {
@@ -825,7 +807,7 @@ function isAccentTag(tag: string): boolean {
     }
 
     .tool-row {
-      grid-template-columns: 28px minmax(0, 1fr) 18px;
+      grid-template-columns: minmax(0, 1fr) 18px;
       gap: 10px;
     }
 

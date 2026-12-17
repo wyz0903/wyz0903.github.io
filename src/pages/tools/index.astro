@@ -5,21 +5,21 @@ import ToolCard from '../../components/ToolCard.astro';
 
 const allTools = await getCollection('tools');
 const sortedTools = [...allTools].sort((a, b) => {
-  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
   return b.data.updatedAt.getTime() - a.data.updatedAt.getTime();
 });
 
 const platforms = Array.from(new Set(allTools.flatMap((t) => t.data.platforms)));
 ---
 
-<BaseLayout title="软件工具" description="浏览并下载全部个人开发的软件与效率工具">
+<BaseLayout title="软件工具 · Master 系列" description="Master 系列个人自研科研与效率软件工具集">
   <section class="section">
     <div class="container">
       <div class="page-header">
-        <span class="badge badge-accent">下载中心</span>
-        <h1>全部软件工具</h1>
+        <span class="badge badge-accent">Master Series · 软件工具栏目</span>
+        <h1>Master 系列软件工具</h1>
         <p class="page-desc">
-          共收录 <strong>{sortedTools.length}</strong> 款工具，支持按运行平台筛选或按关键词即时检索。
+          围绕科研工作流与日常效率自主开发的 <strong>{sortedTools.length}</strong> 款本地优先软件工具，覆盖文献库管理、LaTeX 审阅、PowerPoint 科研绘图、提示词整理与移动端阅读。
         </p>
       </div>
 
@@ -115,7 +115,8 @@ const platforms = Array.from(new Set(allTools.flatMap((t) => t.data.platforms)))
   .page-desc {
     margin: 0;
     color: var(--text-muted);
-    font-size: 0.98rem;
+    font-size: 0.97rem;
+    max-width: 740px;
   }
 
   .toolbar {

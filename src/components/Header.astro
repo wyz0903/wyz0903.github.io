@@ -16,7 +16,7 @@ function isActive(href: string, current: string): boolean {
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/">
-      <span class="brand-mark" aria-hidden="true">W</span>
+      <span class="brand-mark" aria-hidden="true">王</span>
       <span class="brand-name">{SITE.brand}</span>
     </a>
 
@@ -104,35 +104,37 @@ function isActive(href: string, current: string): boolean {
     gap: 10px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    font-size: 1.02rem;
+    font-size: 0.98rem;
+    white-space: nowrap;
   }
 
   .brand-mark {
     width: 30px;
     height: 30px;
-    border-radius: 9px;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.9rem;
-    font-weight: 800;
+    font-size: 0.88rem;
+    font-weight: 750;
     color: #ffffff;
-    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
-    box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.7);
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    box-shadow: 0 4px 12px -4px rgba(30, 58, 138, 0.55);
   }
 
   .nav {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
   }
 
   .nav-link {
-    padding: 7px 14px;
-    border-radius: 9px;
+    padding: 7px 13px;
+    border-radius: 8px;
     font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-muted);
+    white-space: nowrap;
     transition: color 0.15s ease, background-color 0.15s ease;
   }
 
@@ -142,8 +144,8 @@ function isActive(href: string, current: string): boolean {
   }
 
   .nav-link.active {
-    color: var(--text);
-    background: var(--bg-subtle);
+    color: var(--accent);
+    background: var(--accent-soft);
     font-weight: 600;
   }
 
@@ -156,7 +158,7 @@ function isActive(href: string, current: string): boolean {
   .icon-btn {
     width: 36px;
     height: 36px;
-    border-radius: 10px;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -181,14 +183,14 @@ function isActive(href: string, current: string): boolean {
     display: none;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 720px) {
     .brand-name {
       display: none;
     }
 
     .nav-link {
-      padding: 6px 10px;
-      font-size: 0.88rem;
+      padding: 6px 9px;
+      font-size: 0.86rem;
     }
   }
 </style>

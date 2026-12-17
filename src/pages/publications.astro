@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout title="论文成果" description="王彦泽（Yanze Wang）已发表学术论文、在研工作与发明专利">
+  <section class="section">
+    <div class="container page-wrap">
+      <header class="page-header">
+        <span class="badge badge-accent">Publications &amp; Patents</span>
+        <h1>论文成果与专利</h1>
+        <p class="page-desc">
+          本科及科研阶段以第一作者或通讯作者发表的 IEEE 汇刊、期刊与国际会议论文，以及在研顶会工作与专利。
+        </p>
+      </header>
+
+      <div class="pub-group">
+        <h2>已发表论文 <span class="sub">Published Papers</span></h2>
+        <div class="pub-cards">
+          {PROFILE.publications.map((pub, idx) => (
+            <article class="card pub-card">
+              <div class="pub-top">
+                <span class="pub-num mono">[{idx + 1}]</span>
+                <div class="pub-badges">
+                  {pub.tags.map((tag) => (
+                    <span class:list={['badge', tag.includes('第一作者') ? 'badge-accent' : '']}>{tag}</span>
+                  ))}
+                  <span class="badge mono">{pub.year}</span>
+                </div>
+              </div>
+
+              <h3 class="pub-title">{pub.title}</h3>
+
+              <p class="pub-authors">
+                {pub.authors.map((author, aIdx) => (
+                  <>
+                    {author.startsWith('Y. Wang') ? <strong>{author}</strong> : author}
+                    {aIdx < pub.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+
+              <p class="pub-venue">
+                <em>{pub.venue}</em>, {pub.year}.
+              </p>
+
+              <div class="pub-detail-box">
+                <p><strong>研究内容：</strong>{pub.summary}</p>
+                <p><strong>主要贡献：</strong>{pub.role}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="pub-group">
+        <h2>在研工作 <span class="sub">Ongoing Research</span></h2>
+        <div class="card">
+          <ul class="simple-bullets">
+            {PROFILE.ongoingResearch.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="pub-group">
+        <h2>发明专利 <span class="sub">Patents</span></h2>
+        <div class="card">
+          <ul class="simple-bullets">
+            {PROFILE.patents.map((pat) => (
+              <li>
+                <strong>{pat.title}</strong> — {pat.program}（{pat.role}）
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    max-width: 920px;
+  }
+
+  .page-header {
+    margin-bottom: 36px;
+  }
+
+  .page-header h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(1.85rem, 3.8vw, 2.4rem);
+    letter-spacing: -0.025em;
+  }
+
+  .page-desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.97rem;
+  }
+
+  .pub-group {
+    margin-bottom: 36px;
+  }
+
+  .pub-group h2 {
+    margin: 0 0 16px;
+    font-size: 1.28rem;
+    font-weight: 720;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .pub-group .sub {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-faint);
+  }
+
+  .pub-cards {
+    display: grid;
+    gap: 18px;
+  }
+
+  .pub-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .pub-num {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.92rem;
+  }
+
+  .pub-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pub-title {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .pub-authors {
+    margin: 0 0 4px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .pub-authors strong {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 3px;
+  }
+
+  .pub-venue {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .pub-detail-box {
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .pub-detail-box p {
+    margin: 0 0 8px;
+    line-height: 1.72;
+  }
+
+  .pub-detail-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pub-detail-box strong {
+    color: var(--text);
+  }
+
+  .simple-bullets {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    display: grid;
+    gap: 8px;
+  }
+
+  .simple-bullets strong {
+    color: var(--text);
+  }
+</style>

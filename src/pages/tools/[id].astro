@@ -17,7 +17,7 @@ const { Content } = await render(tool);
 const statusMap = {
   stable: { label: '正式版', className: 'badge-stable' },
   beta: { label: '测试版', className: 'badge-beta' },
-  template: { label: '示例模板', className: 'badge-accent' },
+  preview: { label: '预览版', className: 'badge-accent' },
 } as const;
 
 const statusInfo = statusMap[data.status];
@@ -31,7 +31,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   <article class="section">
     <div class="container detail-container">
       <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="/">首页</a>
+        <a href="/">个人主页</a>
         <span>/</span>
         <a href="/tools/">软件工具</a>
         <span>/</span>
@@ -48,7 +48,10 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
               <span class="badge">{data.category}</span>
               <span class="badge">{data.license}</span>
             </div>
-            <h1>{data.title}</h1>
+            <h1>
+              {data.title}
+              {data.subtitle && <span class="title-sub">· {data.subtitle}</span>}
+            </h1>
           </div>
         </div>
 
@@ -71,9 +74,9 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
         <section class="download-box card" aria-labelledby="download-heading">
           <div class="download-box-header">
             <div>
-              <h2 id="download-heading">软件下载</h2>
+              <h2 id="download-heading">发行包与下载</h2>
               <p class="download-hint">
-                请选择对应操作系统的安装包；建议下载后核对 SHA-256 校验值。
+                安装包将统一托管于 GitHub Releases，确保无广告、无捆绑、可校验完整性。
               </p>
             </div>
             {releasesUrl && (
@@ -85,13 +88,16 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 
           <div class="download-list">
             {data.downloads.map((item) => (
-              <div class:list={['download-item', { primary: item.primary }]}>
+              <div class:list={['download-item', { primary: item.primary && Boolean(item.url) }]}>
                 <div class="download-info">
                   <div class="download-title-line">
                     <span class="download-label">{item.label}</span>
                     <span class="badge">{item.platform}</span>
                     {item.size && <span class="download-size mono">{item.size}</span>}
                   </div>
+                  {item.filename && (
+                    <div class="file-row mono">文件：{item.filename}</div>
+                  )}
                   {item.sha256 && (
                     <div class="sha-row">
                       <span class="sha-label">SHA-256:</span>
@@ -108,19 +114,25 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
                   )}
                 </div>
 
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class:list={['btn', item.primary ? 'btn-primary' : 'btn-secondary']}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                  立即下载
-                </a>
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={['btn', item.primary ? 'btn-primary' : 'btn-secondary']}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    立即下载
+                  </a>
+                ) : (
+                  <span class="pending-pill" title="发布包尚未上传至 GitHub Releases">
+                    即将开放下载
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -148,7 +160,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
       </section>
 
       <div class="back-row">
-        <a class="btn btn-secondary" href="/tools/">← 返回全部软件</a>
+        <a class="btn btn-secondary" href="/tools/">← 返回软件工具栏目</a>
       </div>
     </div>
   </article>
@@ -244,14 +256,21 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 
   .detail-header h1 {
     margin: 0;
-    font-size: clamp(1.65rem, 3.6vw, 2.25rem);
+    font-size: clamp(1.65rem, 3.6vw, 2.2rem);
     letter-spacing: -0.025em;
-    line-height: 1.22;
+    line-height: 1.24;
+  }
+
+  .title-sub {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-faint);
+    margin-left: 6px;
   }
 
   .detail-tagline {
     margin: 0 0 18px;
-    font-size: 1.03rem;
+    font-size: 1.02rem;
     color: var(--text-muted);
   }
 
@@ -340,7 +359,7 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   .download-info {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
     flex: 1;
   }
@@ -361,6 +380,23 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
   .download-size {
     font-size: 0.82rem;
     color: var(--text-faint);
+  }
+
+  .file-row {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+
+  .pending-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 550;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px dashed var(--border-strong);
   }
 
   .sha-row {

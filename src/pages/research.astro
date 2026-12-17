@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE } from '../data/profile';
+---
+
+<BaseLayout title="科研与荣誉" description="教育经历、科研项目、荣誉奖项与学术交流记录">
+  <section class="section">
+    <div class="container page-wrap">
+      <header class="page-header">
+        <span class="badge badge-accent">Academic Profile</span>
+        <h1>科研经历、项目与荣誉</h1>
+        <p class="page-desc">
+          涵盖教育背景、科研与学术项目、荣誉称号、学科竞赛获奖以及国际学术会议与访问交流经历。
+        </p>
+      </header>
+
+      <!-- Education -->
+      <section class="block">
+        <h2>教育与访学经历 <span class="sub">Education &amp; Visiting</span></h2>
+        <div class="stack">
+          {PROFILE.education.map((edu) => (
+            <article class="card edu-card">
+              <div class="edu-top">
+                <div>
+                  <h3>{edu.institution} <span class="en">{edu.institutionEn}</span></h3>
+                  <p class="edu-dept">{edu.department} · <strong>{edu.degree}</strong></p>
+                </div>
+                <span class="badge mono">{edu.period}</span>
+              </div>
+              {edu.advisor && (
+                <p class="edu-meta">
+                  指导教师：
+                  {edu.advisor.url ? (
+                    <a class="inline-link" href={edu.advisor.url} target="_blank" rel="noopener noreferrer">
+                      {edu.advisor.name}
+                    </a>
+                  ) : (
+                    <strong>{edu.advisor.name}</strong>
+                  )}
+                </p>
+              )}
+              {edu.note && <p class="edu-note">{edu.note}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="block">
+        <h2>科研与学术项目 <span class="sub">Research Projects</span></h2>
+        <div class="stack">
+          {PROFILE.projects.map((proj) => (
+            <article class="card">
+              <div class="row-between">
+                <h3>{proj.title}</h3>
+                <span class="badge badge-accent">{proj.role}</span>
+              </div>
+              <p class="program-line">{proj.program}</p>
+              {proj.summary && <p class="proj-summary">{proj.summary}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Honors & Competitions -->
+      <section class="block">
+        <h2>荣誉与竞赛获奖 <span class="sub">Honors &amp; Awards</span></h2>
+        <div class="card">
+          <ul class="item-list">
+            {PROFILE.honors.map((item) => (
+              <li>
+                <span class="year mono">{item.year}</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  {item.detail && <div class="muted">{item.detail}</div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Academic Exchange -->
+      <section class="block">
+        <h2>学术交流 <span class="sub">Academic Exchange</span></h2>
+        <div class="card">
+          <ul class="item-list">
+            {PROFILE.exchanges.map((item) => (
+              <li>
+                <span class="year mono">{item.year}</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  {item.detail && <div class="muted">{item.detail}</div>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-wrap {
+    max-width: 920px;
+  }
+
+  .page-header {
+    margin-bottom: 36px;
+  }
+
+  .page-header h1 {
+    margin: 12px 0 8px;
+    font-size: clamp(1.85rem, 3.8vw, 2.4rem);
+    letter-spacing: -0.025em;
+  }
+
+  .page-desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.97rem;
+  }
+
+  .block {
+    margin-bottom: 36px;
+  }
+
+  .block h2 {
+    margin: 0 0 16px;
+    font-size: 1.28rem;
+    font-weight: 720;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .block .sub {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-faint);
+  }
+
+  .stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .edu-top,
+  .row-between {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 680;
+  }
+
+  .card h3 .en {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--text-faint);
+    margin-left: 6px;
+  }
+
+  .edu-dept {
+    margin: 6px 0 0;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  .edu-meta,
+  .edu-note,
+  .program-line,
+  .proj-summary {
+    margin: 8px 0 0;
+    font-size: 0.91rem;
+    color: var(--text-muted);
+  }
+
+  .program-line {
+    color: var(--text-faint);
+    font-size: 0.88rem;
+  }
+
+  .inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .item-list li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item-list li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .year {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .muted {
+    margin-top: 2px;
+    font-size: 0.86rem;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 600px) {
+    .item-list li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

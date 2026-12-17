@@ -3,252 +3,636 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolCard from '../components/ToolCard.astro';
 import { SITE } from '../config/site';
+import { PROFILE } from '../data/profile';
 
 const allTools = await getCollection('tools');
 const sortedTools = [...allTools].sort((a, b) => {
-  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+  if (a.data.order !== b.data.order) return a.data.order - b.data.order;
   return b.data.updatedAt.getTime() - a.data.updatedAt.getTime();
 });
-const featuredTools = sortedTools.slice(0, 6);
-const platformSet = new Set(allTools.flatMap((t) => t.data.platforms));
 ---
 
 <BaseLayout title={SITE.title} description={SITE.tagline}>
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-eyebrow">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>{SITE.heroEyebrow}</span>
-      </div>
-
-      <h1 class="hero-title">{SITE.heroTitle}</h1>
-      <p class="hero-desc">{SITE.heroDescription}</p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/tools/">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          浏览软件下载
-        </a>
-        <a class="btn btn-secondary" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-          GitHub 主页
-        </a>
-        <a class="btn btn-ghost" href="/about/">了解更多 →</a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-value mono">{allTools.length}</span>
-          <span class="stat-label">已发布条目</span>
+  <!-- Welcome / Academic Profile Card (Inspired by Yang Tang's Homepage layout) -->
+  <section class="profile-hero">
+    <div class="container academic-container">
+      <div class="profile-card">
+        <div class="avatar-col">
+          {SITE.avatar ? (
+            <img class="avatar-img" src={SITE.avatar} alt={PROFILE.nameZh} />
+          ) : (
+            <div class="avatar-monogram" aria-label={`${PROFILE.nameZh} ${PROFILE.nameEn}`}>
+              <span class="monogram-zh">王彦泽</span>
+              <span class="monogram-en">YANZE WANG</span>
+            </div>
+          )}
         </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat-item">
-          <span class="stat-value">{platformSet.size > 0 ? Array.from(platformSet).join(' / ') : '多平台'}</span>
-          <span class="stat-label">支持平台</span>
-        </div>
-        <div class="stat-divider" aria-hidden="true"></div>
-        <div class="stat-item">
-          <span class="stat-value">GitHub Releases</span>
-          <span class="stat-label">官方直链分发</span>
+
+        <div class="info-col">
+          <div class="name-row">
+            <h1>
+              {PROFILE.nameZh}
+              <span class="name-en">{PROFILE.nameEn}</span>
+            </h1>
+            <span class="badge badge-accent">{PROFILE.politicalStatus}</span>
+          </div>
+
+          <ul class="profile-facts">
+            {PROFILE.affiliations.map((aff) => (
+              <li>
+                <span class="fact-label">{aff.label}：</span>
+                <span>
+                  {aff.text}
+                  {aff.linkText && aff.linkHref && (
+                    <>
+                      {' '}
+                      <a
+                        class="inline-link"
+                        href={aff.linkHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {aff.linkText}
+                      </a>
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+            <li>
+              <span class="fact-label">学术交流：</span>
+              <span>2026 年西湖大学工学院访问学生 · IROS 2025 口头报告与海报交流（代讲）</span>
+            </li>
+            <li>
+              <span class="fact-label">联系邮箱：</span>
+              <a class="inline-link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <span class="sep">·</span>
+              <a class="inline-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+                GitHub (@{SITE.githubUsername})
+              </a>
+            </li>
+          </ul>
+
+          <div class="quick-links">
+            <a class="btn btn-primary" href="/publications/">论文与专利</a>
+            <a class="btn btn-secondary" href="/research/">科研与荣誉</a>
+            <a class="btn btn-secondary" href="/tools/">软件工具 · Master 系列 ({sortedTools.length})</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">软件工具</h2>
-          <p class="section-desc">精选与近期更新的工具，点击卡片查看详细说明与安装包下载。</p>
-        </div>
-        <a class="btn btn-secondary" href="/tools/">查看全部 ({allTools.length})</a>
+  <div class="container academic-container academic-body">
+    <!-- Personal Information / 个人简介 -->
+    <section class="acad-section" id="biography">
+      <div class="acad-heading">
+        <h2>个人简介 <span class="en-sub">Biography</span></h2>
+      </div>
+      <div class="bio-prose">
+        {PROFILE.bioParagraphs.map((para) => (
+          <p>{para}</p>
+        ))}
+      </div>
+    </section>
+
+    <!-- Research Interests / 研究方向 -->
+    <section class="acad-section" id="interests">
+      <div class="acad-heading">
+        <h2>研究方向 <span class="en-sub">Research Interests</span></h2>
+      </div>
+      <div class="interests-grid">
+        {PROFILE.researchInterests.map((item) => (
+          <div class="interest-card">
+            <h3>{item.title}</h3>
+            <p class="interest-en">{item.titleEn}</p>
+            <p class="interest-desc">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Selected Publications / 代表性论文 -->
+    <section class="acad-section" id="publications">
+      <div class="acad-heading">
+        <h2>论文成果 <span class="en-sub">Publications</span></h2>
+        <a class="more-link" href="/publications/">查看详细摘要与专利 →</a>
       </div>
 
+      <ol class="pub-list">
+        {PROFILE.publications.map((pub, idx) => (
+          <li class="pub-item">
+            <span class="pub-index mono">[{idx + 1}]</span>
+            <div class="pub-content">
+              <p class="pub-citation">
+                {pub.authors.map((author, aIdx) => (
+                  <>
+                    {author.startsWith('Y. Wang') ? (
+                      <strong class="author-self">{author}</strong>
+                    ) : (
+                      author
+                    )}
+                    {aIdx < pub.authors.length - 1 ? ', ' : ', '}
+                  </>
+                ))}
+                “<span class="pub-title">{pub.title}</span>,”{' '}
+                <em class="pub-venue">{pub.venue}</em>, {pub.year}.
+              </p>
+              <div class="pub-tags">
+                {pub.tags.map((tag) => (
+                  <span class:list={['badge', tag.includes('第一作者') ? 'badge-accent' : '']}>{tag}</span>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="ongoing-box">
+        <span class="badge badge-stable">在研工作</span>
+        <span>{PROFILE.ongoingResearch[0]}</span>
+      </div>
+    </section>
+
+    <!-- Projects & Patents / 科研项目与专利 -->
+    <section class="acad-section" id="projects">
+      <div class="acad-heading">
+        <h2>科研项目与专利 <span class="en-sub">Projects &amp; Patents</span></h2>
+        <a class="more-link" href="/research/">查看完整经历 →</a>
+      </div>
+
+      <ul class="clean-list">
+        {PROFILE.projects.map((proj) => (
+          <li>
+            <div class="list-row">
+              <strong>{proj.title}</strong>
+              <span class="badge">{proj.role}</span>
+            </div>
+            <div class="list-sub">{proj.program}</div>
+          </li>
+        ))}
+        {PROFILE.patents.map((pat) => (
+          <li>
+            <div class="list-row">
+              <strong>{pat.title}</strong>
+              <span class="badge badge-accent">{pat.program} · {pat.role}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Honors, Awards & Exchange / 荣誉竞赛与学术交流 -->
+    <section class="acad-section" id="honors">
+      <div class="acad-heading">
+        <h2>荣誉奖项与学术交流 <span class="en-sub">Honors, Awards &amp; Exchange</span></h2>
+      </div>
+
+      <div class="two-col-lists">
+        <div>
+          <h3 class="sub-col-title">荣誉与学科竞赛</h3>
+          <ul class="timeline-list">
+            {PROFILE.honors.map((item) => (
+              <li>
+                <span class="tl-year mono">{item.year}</span>
+                <div class="tl-body">
+                  <strong>{item.title}</strong>
+                  {item.detail && <span class="tl-detail">{item.detail}</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="sub-col-title">学术访问与会议交流</h3>
+          <ul class="timeline-list">
+            {PROFILE.exchanges.map((item) => (
+              <li>
+                <span class="tl-year mono">{item.year}</span>
+                <div class="tl-body">
+                  <strong>{item.title}</strong>
+                  {item.detail && <span class="tl-detail">{item.detail}</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Software Tools / Master 系列软件工具 -->
+    <section class="acad-section" id="tools">
+      <div class="acad-heading">
+        <h2>软件工具 · Master 系列 <span class="en-sub">Software &amp; Tools</span></h2>
+        <a class="more-link" href="/tools/">进入软件工具栏目 →</a>
+      </div>
+      <p class="section-intro">
+        围绕日常科研与效率场景自主开发的本地优先软件工具集，涵盖文献库管理、LaTeX 审阅、科研绘图、提示词整理与移动端阅读。
+      </p>
+
       <div class="card-grid">
-        {featuredTools.map((tool) => (
+        {sortedTools.map((tool) => (
           <ToolCard tool={tool} />
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="section section-compact">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">发布与下载约定</h2>
-          <p class="section-desc">所有工具都遵循透明、安全、便于维护的分发方式。</p>
-        </div>
-      </div>
-
-      <div class="pillars-grid">
-        <article class="card pillar-card">
-          <div class="pillar-icon" aria-hidden="true">01</div>
-          <h3>纯净直接下载</h3>
-          <p>安装包托管于 GitHub Releases，拒绝限速网盘、第三方下载器与捆绑弹窗。</p>
-        </article>
-        <article class="card pillar-card">
-          <div class="pillar-icon" aria-hidden="true">02</div>
-          <h3>文档与校验完整</h3>
-          <p>每个软件均配有独立详情页、版本更新日志与可选 SHA-256 校验值。</p>
-        </article>
-        <article class="card pillar-card">
-          <div class="pillar-icon" aria-hidden="true">03</div>
-          <h3>持续维护与反馈</h3>
-          <p>遇到 Bug 或有功能建议可直接通过 GitHub Issues 反馈，推送代码即可自动发布新版说明。</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .hero {
-    padding: 76px 0 40px;
+  .academic-container {
+    max-width: 1000px;
+  }
+
+  .profile-hero {
+    padding: 44px 0 32px;
     border-bottom: 1px solid var(--border);
   }
 
-  .hero-inner {
-    max-width: 820px;
-    margin-left: auto;
-    margin-right: auto;
+  .profile-card {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 32px;
+    align-items: start;
   }
 
-  @media (min-width: 960px) {
-    .hero-inner {
-      max-width: var(--max-width);
-    }
+  .avatar-col {
+    display: flex;
+    justify-content: center;
   }
 
-  .hero-eyebrow {
-    display: inline-flex;
+  .avatar-img {
+    width: 160px;
+    height: 205px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .avatar-monogram {
+    width: 158px;
+    height: 196px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--accent-border);
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 0.82rem;
-    font-weight: 600;
-    margin-bottom: 20px;
+    background: linear-gradient(150deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+    color: #f8fafc;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: var(--shadow-md);
+    user-select: none;
   }
 
-  .pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+  .monogram-zh {
+    font-size: 1.75rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
   }
 
-  .hero-title {
-    margin: 0 0 18px;
-    font-size: clamp(2rem, 4.8vw, 3.1rem);
-    font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -0.03em;
-    max-width: 780px;
+  .monogram-en {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+    font-family: var(--font-mono);
   }
 
-  .hero-desc {
-    margin: 0 0 28px;
-    font-size: 1.06rem;
-    color: var(--text-muted);
-    max-width: 660px;
-    line-height: 1.75;
-  }
-
-  .hero-actions {
+  .name-row {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
+    margin-bottom: 14px;
   }
 
-  .hero-stats {
+  .name-row h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
     display: inline-flex;
-    align-items: center;
-    gap: 24px;
+    align-items: baseline;
+    gap: 10px;
     flex-wrap: wrap;
-    padding: 16px 22px;
-    border-radius: var(--radius-md);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
   }
 
-  .stat-item {
+  .name-en {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0;
+  }
+
+  .profile-facts {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  .fact-label {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .inline-link:hover {
+    color: var(--accent-hover);
+  }
+
+  .sep {
+    margin: 0 8px;
+    color: var(--border-strong);
+  }
+
+  .quick-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .academic-body {
+    padding-top: 12px;
+    padding-bottom: 24px;
+  }
+
+  .acad-section {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .acad-section:last-child {
+    border-bottom: 0;
+  }
+
+  .acad-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .acad-heading h2 {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .en-sub {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-faint);
+    letter-spacing: 0.01em;
+  }
+
+  .more-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .more-link:hover {
+    text-decoration: underline;
+  }
+
+  .bio-prose p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+    font-size: 0.97rem;
+    line-height: 1.82;
+    text-align: justify;
+  }
+
+  .bio-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .interest-card {
+    padding: 18px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .interest-card h3 {
+    margin: 0 0 4px;
+    font-size: 0.98rem;
+    font-weight: 680;
+  }
+
+  .interest-en {
+    margin: 0 0 8px;
+    font-size: 0.76rem;
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .interest-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .pub-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .pub-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .pub-index {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .pub-citation {
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .author-self {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-border);
+    text-underline-offset: 3px;
+  }
+
+  .pub-title {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .pub-venue {
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .pub-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ongoing-box {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 0.91rem;
+    color: var(--text-muted);
+  }
+
+  .clean-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .clean-list li {
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+
+  .list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+
+  .list-sub {
+    margin-top: 4px;
+    font-size: 0.86rem;
+    color: var(--text-faint);
+  }
+
+  .two-col-lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .sub-col-title {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    font-weight: 680;
+    color: var(--text);
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .timeline-list li {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    font-size: 0.91rem;
+  }
+
+  .tl-year {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .tl-body {
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
 
-  .stat-value {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .stat-label {
-    font-size: 0.8rem;
+  .tl-detail {
+    font-size: 0.83rem;
     color: var(--text-faint);
   }
 
-  .stat-divider {
-    width: 1px;
-    height: 28px;
-    background: var(--border);
-  }
-
-  .section-compact {
-    padding-top: 12px;
-  }
-
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 18px;
-  }
-
-  .pillar-card h3 {
-    margin: 12px 0 8px;
-    font-size: 1.05rem;
-    font-weight: 680;
-  }
-
-  .pillar-card p {
-    margin: 0;
-    font-size: 0.92rem;
+  .section-intro {
+    margin: -8px 0 20px;
     color: var(--text-muted);
+    font-size: 0.94rem;
   }
 
-  .pillar-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-  }
-
-  @media (max-width: 640px) {
-    .hero {
-      padding: 48px 0 32px;
+  @media (max-width: 720px) {
+    .profile-card {
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
-    .stat-divider {
-      display: none;
+    .avatar-col {
+      justify-content: flex-start;
+    }
+
+    .avatar-monogram {
+      width: 100%;
+      height: 112px;
+    }
+
+    .timeline-list li {
+      grid-template-columns: 1fr;
+      gap: 4px;
     }
   }
 </style>

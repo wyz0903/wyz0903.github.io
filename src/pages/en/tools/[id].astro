@@ -112,24 +112,6 @@ const { tool } = Astro.props;
       <div class="sec-head">
         <h2 class="sec-title">
           <span class="sec-index">02</span>
-          <span>Highlights</span>
-        </h2>
-      </div>
-
-      <ul class="feat-list">
-        {tool.highlights.map((point, idx) => (
-          <li>
-            <span class="feat-num mono">{String(idx + 1).padStart(2, '0')}</span>
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <h2 class="sec-title">
-          <span class="sec-index">03</span>
           <span>Overview</span>
         </h2>
       </div>
@@ -319,32 +301,6 @@ const { tool } = Astro.props;
     padding: 6px 10px;
     border: 1px dashed var(--line-strong);
     border-radius: var(--radius);
-  }
-
-  .feat-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .feat-list li {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.93rem;
-    color: var(--ink-muted);
-  }
-
-  .feat-list li:last-child {
-    border-bottom: 0;
-  }
-
-  .feat-num {
-    font-size: 0.76rem;
-    color: var(--accent);
-    padding-top: 3px;
   }
 
   .overview-text {

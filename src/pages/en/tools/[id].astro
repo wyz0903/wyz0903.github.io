@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PreviewGallery from '../../../components/PreviewGallery.astro';
 import { PROFILE_EN, type EnToolDetail } from '../../../data/profile';
 import releases from '../../../data/releases.json';
+import { PREVIEWS } from '../../../data/previews';
 
 export function getStaticPaths() {
   return PROFILE_EN.tools.map((tool) => ({
@@ -16,6 +18,7 @@ interface Props {
 
 const { tool } = Astro.props;
 const rel = releases[tool.slug];
+const preview = PREVIEWS[tool.slug];
 const repoUrl = rel?.repo ? `https://github.com/${rel.repo}` : '';
 const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
 const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
@@ -26,7 +29,7 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="/en/" class="text-link">Home</a>
       <span>/</span>
-      <a href="/en/#tools" class="text-link">Software</a>
+      <a href="/en/tools/" class="text-link">Software</a>
       <span>/</span>
       <span class="crumb-cur">{tool.title}</span>
     </nav>
@@ -68,11 +71,24 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       )}
     </header>
 
-    <!-- 01 Distribution -->
+    <!-- 01 Preview -->
+    {preview && (
+      <section class="sec">
+        <div class="sec-head">
+          <h2 class="sec-title">
+            <span class="sec-index">01</span>
+            <span>Preview</span>
+          </h2>
+        </div>
+        <PreviewGallery id={`detail-en-${tool.slug}`} config={preview} lang="en" showDemo={true} />
+      </section>
+    )}
+
+    <!-- 02 Distribution -->
     <section class="sec" aria-labelledby="dl-heading">
       <div class="sec-head">
         <h2 class="sec-title" id="dl-heading">
-          <span class="sec-index">01</span>
+          <span class="sec-index">02</span>
           <span>Distribution</span>
         </h2>
         {releasesUrl && (
@@ -128,22 +144,22 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       </ul>
     </section>
 
-    <!-- 02 Overview -->
+    <!-- 03 Overview -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">02</span>
+          <span class="sec-index">03</span>
           <span>Overview</span>
         </h2>
       </div>
       <p class="body-paragraph">{tool.overview}</p>
     </section>
 
-    <!-- 03 Capabilities -->
+    <!-- 04 Capabilities -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">03</span>
+          <span class="sec-index">04</span>
           <span>Capabilities</span>
         </h2>
       </div>
@@ -154,11 +170,11 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       </ul>
     </section>
 
-    <!-- 04 Usage & Updates -->
+    <!-- 05 Usage & Updates -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">04</span>
+          <span class="sec-index">05</span>
           <span>Usage &amp; Updates</span>
         </h2>
       </div>
@@ -169,11 +185,11 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       </ul>
     </section>
 
-    <!-- 05 Changelog -->
+    <!-- 06 Changelog -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">05</span>
+          <span class="sec-index">06</span>
           <span>Changelog</span>
         </h2>
       </div>
@@ -195,9 +211,9 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
     </section>
 
     <div class="back-bar">
-      <a class="sec-more" href="/en/#tools">
+      <a class="sec-more" href="/en/tools/">
         <span class="arrow">←</span>
-        <span>Back to Software</span>
+        <span>Back to Software Showcase</span>
       </a>
     </div>
   </article>

@@ -1,0 +1,273 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PreviewGallery from '../../components/PreviewGallery.astro';
+import releases from '../../data/releases.json';
+import { PREVIEWS, type ToolKey } from '../../data/previews';
+
+const allTools = await getCollection('tools');
+const sortedTools = [...allTools].sort((a, b) => a.data.order - b.data.order);
+const platforms = Array.from(new Set(sortedTools.flatMap((t) => t.data.platforms)));
+---
+
+<BaseLayout lang="zh" title="软件工具" description="Master 系列开源软件总览、界面演示与下载入口">
+  <header class="page-head">
+    <nav class="crumb" aria-label="面包屑导航">
+      <a href="/" class="text-link">主页</a>
+      <span>/</span>
+      <span class="crumb-cur">软件工具</span>
+    </nav>
+    <h1>软件工具</h1>
+    <p class="page-lead">
+      围绕科研文献管理、LaTeX 论文返修、提示词整理与离线阅读开发的开源软件集合。全部项目均支持软件内检测更新，面向智能体的工具亦支持 AI 自动发现新版本。
+    </p>
+  </header>
+
+  <div class="filter-bar" role="tablist" aria-label="按平台筛选">
+    <button type="button" class="tab-btn active" data-platform="all" role="tab" aria-selected="true">
+      全部 <span class="tab-count mono">{sortedTools.length}</span>
+    </button>
+    {platforms.map((platform) => {
+      const count = sortedTools.filter((t) => t.data.platforms.includes(platform)).length;
+      return (
+        <button type="button" class="tab-btn" data-platform={platform} role="tab" aria-selected="false">
+          {platform} <span class="tab-count mono">{count}</span>
+        </button>
+      );
+    })}
+  </div>
+
+  <div class="showcase-list" id="showcase-list">
+    {sortedTools.map((tool) => {
+      const key = tool.id as ToolKey;
+      const rel = releases[key];
+      const preview = PREVIEWS[key];
+      const primaryDl = rel.downloads.find((d) => d.primary) || rel.downloads[0];
+      const repoUrl = `https://github.com/${rel.repo}`;
+      return (
+        <section class="showcase-item" id={key} data-platforms={tool.data.platforms.join(',')}>
+          <div class="sc-head">
+            <div class="sc-title-group">
+              <h2>
+                <a href={`/tools/${key}/`} class="sc-title-link">{tool.data.title}</a>
+              </h2>
+              {tool.data.platforms.map((platform) => (
+                <span class="tag">{platform}</span>
+              ))}
+              <span class="tag">{tool.data.category}</span>
+              <span class="sc-ver mono">{rel.version}</span>
+            </div>
+
+            <div class="sc-actions">
+              {primaryDl?.url && (
+                <a
+                  href={primaryDl.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="action-btn action-btn-primary"
+                >
+                  下载 {rel.version} ↓
+                </a>
+              )}
+              <a href={`/tools/${key}/`} class="action-btn">
+                详情与校验 →
+              </a>
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="accent-link sc-repo"
+              >
+                源码 ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="sc-overview">{tool.data.overview}</p>
+
+          {preview && (
+            <PreviewGallery id={`showcase-${key}`} config={preview} lang="zh" showDemo={true} />
+          )}
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    const items = Array.from(document.querySelectorAll('#showcase-list .showcase-item'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const plat = tab.getAttribute('data-platform') || 'all';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        items.forEach((item) => {
+          const plats = (item.getAttribute('data-platforms') || '').split(',');
+          item.style.display = plat === 'all' || plats.includes(plat) ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+  }
+
+  .crumb-cur {
+    color: var(--ink-muted);
+  }
+
+  .page-head {
+    padding-bottom: 24px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.85rem, 3.8vw, 2.35rem);
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  .page-lead {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--ink-muted);
+    line-height: 1.85;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+
+  .tab-btn {
+    position: relative;
+    padding: 10px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 160ms var(--ease);
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tab-btn.active::after {
+    transform: scaleX(1);
+  }
+
+  .tab-count {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-left: 3px;
+  }
+
+  .showcase-item {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .showcase-item:last-child {
+    border-bottom: 0;
+  }
+
+  .sc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .sc-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sc-title-group h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .sc-title-link {
+    color: var(--ink);
+    transition: color 160ms var(--ease);
+  }
+
+  .sc-title-link:hover {
+    color: var(--accent);
+  }
+
+  .sc-ver {
+    font-size: 0.78rem;
+    color: var(--year-ink);
+    margin-left: 2px;
+  }
+
+  .sc-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sc-repo {
+    font-size: 0.85rem;
+    margin-left: 4px;
+  }
+
+  .sc-overview {
+    margin: 0 0 18px;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    line-height: 1.85;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+</style>

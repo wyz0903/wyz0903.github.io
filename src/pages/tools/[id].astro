@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PreviewGallery from '../../components/PreviewGallery.astro';
 import releases from '../../data/releases.json';
+import { PREVIEWS, type ToolKey } from '../../data/previews';
 
 type ReleaseKey = keyof typeof releases;
 
@@ -16,6 +18,7 @@ export async function getStaticPaths() {
 const { tool } = Astro.props;
 const { data, id } = tool;
 const rel = releases[id as ReleaseKey];
+const preview = PREVIEWS[id as ToolKey];
 const repoUrl = rel?.repo ? `https://github.com/${rel.repo}` : '';
 const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
 const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
@@ -26,7 +29,7 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
     <nav class="crumb" aria-label="面包屑导航">
       <a href="/" class="text-link">主页</a>
       <span>/</span>
-      <a href="/#tools" class="text-link">软件工具</a>
+      <a href="/tools/" class="text-link">软件工具</a>
       <span>/</span>
       <span class="crumb-cur">{data.title}</span>
     </nav>
@@ -68,11 +71,24 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       )}
     </header>
 
-    <!-- 01 发行包与下载 -->
+    <!-- 01 界面预览 -->
+    {preview && (
+      <section class="sec">
+        <div class="sec-head">
+          <h2 class="sec-title">
+            <span class="sec-index">01</span>
+            <span>界面预览</span>
+          </h2>
+        </div>
+        <PreviewGallery id={`detail-${id}`} config={preview} lang="zh" showDemo={true} />
+      </section>
+    )}
+
+    <!-- 02 发行包与下载 -->
     <section class="sec" aria-labelledby="dl-heading">
       <div class="sec-head">
         <h2 class="sec-title" id="dl-heading">
-          <span class="sec-index">01</span>
+          <span class="sec-index">02</span>
           <span>发行包与下载</span>
         </h2>
         {releasesUrl && (
@@ -128,22 +144,22 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       </ul>
     </section>
 
-    <!-- 02 软件简介 -->
+    <!-- 03 软件简介 -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">02</span>
+          <span class="sec-index">03</span>
           <span>软件简介</span>
         </h2>
       </div>
       <p class="body-paragraph">{data.overview}</p>
     </section>
 
-    <!-- 03 主要功能 -->
+    <!-- 04 主要功能 -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">03</span>
+          <span class="sec-index">04</span>
           <span>主要功能</span>
         </h2>
       </div>
@@ -154,11 +170,11 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       </ul>
     </section>
 
-    <!-- 04 使用与更新 -->
+    <!-- 05 使用与更新 -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">04</span>
+          <span class="sec-index">05</span>
           <span>使用与更新</span>
         </h2>
       </div>
@@ -169,11 +185,11 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
       </ul>
     </section>
 
-    <!-- 05 更新日志 -->
+    <!-- 06 更新日志 -->
     <section class="sec">
       <div class="sec-head">
         <h2 class="sec-title">
-          <span class="sec-index">05</span>
+          <span class="sec-index">06</span>
           <span>更新日志</span>
         </h2>
       </div>
@@ -195,9 +211,9 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
     </section>
 
     <div class="back-bar">
-      <a class="sec-more" href="/#tools">
+      <a class="sec-more" href="/tools/">
         <span class="arrow">←</span>
-        <span>返回软件工具</span>
+        <span>返回软件工具总览</span>
       </a>
     </div>
   </article>

@@ -1,0 +1,404 @@
+---
+import type { ToolPreviewConfig } from '../data/previews';
+import type { Lang } from '../config/site';
+
+interface Props {
+  id: string;
+  config: ToolPreviewConfig;
+  lang: Lang;
+  showDemo?: boolean;
+}
+
+const { id, config, lang, showDemo = true } = Astro.props;
+const isMobile = config.layout === 'mobile';
+const isCompact = config.layout === 'compact';
+---
+
+<div class="gallery-wrap" data-gallery={id}>
+  {isMobile ? (
+    <div class="mobile-trio">
+      {config.shots.map((shot) => {
+        const label = lang === 'en' ? shot.labelEn : shot.labelZh;
+        const caption = lang === 'en' ? shot.captionEn : shot.captionZh;
+        return (
+          <figure class="mobile-shot">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src={shot.src}
+              data-lightbox-caption={`${label} · ${caption}`}
+              aria-label={lang === 'en' ? `Enlarge ${label}` : `放大查看：${label}`}
+            >
+              <img src={shot.src} alt={label} loading="lazy" />
+            </button>
+            <figcaption>
+              <strong>{label}</strong>
+              <span>{caption}</span>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="tabbed-stage">
+      <div class="shot-tabs" role="tablist">
+        {config.shots.map((shot, idx) => {
+          const label = lang === 'en' ? shot.labelEn : shot.labelZh;
+          return (
+            <button
+              type="button"
+              class:list={['shot-tab', { active: idx === 0 }]}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-shot-idx={idx}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div class:list={['stage-frame', { 'stage-compact': isCompact }]}>
+        {config.shots.map((shot, idx) => {
+          const label = lang === 'en' ? shot.labelEn : shot.labelZh;
+          const caption = lang === 'en' ? shot.captionEn : shot.captionZh;
+          return (
+            <figure class:list={['stage-slide', { active: idx === 0 }]} data-slide-idx={idx}>
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src={shot.src}
+                data-lightbox-caption={`${label} · ${caption}`}
+                aria-label={lang === 'en' ? `Enlarge ${label}` : `放大查看：${label}`}
+              >
+                <img src={shot.src} alt={label} loading={idx === 0 ? 'eager' : 'lazy'} />
+              </button>
+              <figcaption class="slide-caption">
+                <span>{caption}</span>
+                <span class="zoom-hint mono">{lang === 'en' ? 'Click to zoom' : '点击查看大图'}</span>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+    </div>
+  )}
+
+  {showDemo && config.demoCmd && (
+    <div class="demo-block">
+      <div class="demo-label">
+        {lang === 'en' ? config.demoCaptionEn : config.demoCaptionZh}
+      </div>
+      <pre class="demo-pre"><code class="mono">{config.demoCmd}</code></pre>
+    </div>
+  )}
+</div>
+
+<dialog class="lightbox" id={`lightbox-${id}`}>
+  <div class="lb-inner">
+    <div class="lb-bar">
+      <span class="lb-caption" id={`lb-cap-${id}`}></span>
+      <button type="button" class="lb-close" data-close-lb>
+        {lang === 'en' ? 'Close (Esc)' : '关闭 (Esc)'}
+      </button>
+    </div>
+    <img id={`lb-img-${id}`} src="" alt="" />
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ galleryId: id }}>
+  (function () {
+    const root = document.querySelector(`[data-gallery="${galleryId}"]`);
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('.shot-tab'));
+    const slides = Array.from(root.querySelectorAll('.stage-slide'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = tab.getAttribute('data-shot-idx');
+        tabs.forEach((t) => {
+          const active = t.getAttribute('data-shot-idx') === idx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        slides.forEach((s) => {
+          s.classList.toggle('active', s.getAttribute('data-slide-idx') === idx);
+        });
+      });
+    });
+
+    const dialog = document.getElementById(`lightbox-${galleryId}`);
+    const lbImg = document.getElementById(`lb-img-${galleryId}`);
+    const lbCap = document.getElementById(`lb-cap-${galleryId}`);
+    if (dialog && lbImg && lbCap) {
+      root.querySelectorAll('.shot-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.getAttribute('data-lightbox-src') || '';
+          lbImg.alt = btn.getAttribute('data-lightbox-caption') || '';
+          lbCap.textContent = btn.getAttribute('data-lightbox-caption') || '';
+          dialog.showModal();
+        });
+      });
+      const closeBtn = dialog.querySelector('[data-close-lb]');
+      if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+  })();
+</script>
+
+<style>
+  .gallery-wrap {
+    margin-top: 16px;
+  }
+
+  .shot-tabs {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+
+  .shot-tab {
+    position: relative;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-faint);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 160ms var(--ease);
+  }
+
+  .shot-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
+  }
+
+  .shot-tab:hover {
+    color: var(--ink);
+  }
+
+  .shot-tab.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .shot-tab.active::after {
+    transform: scaleX(1);
+  }
+
+  .stage-slide {
+    display: none;
+    margin: 0;
+  }
+
+  .stage-slide.active {
+    display: block;
+  }
+
+  .shot-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: border-color 180ms var(--ease);
+  }
+
+  .shot-trigger:hover {
+    border-color: var(--accent-line);
+  }
+
+  .stage-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .stage-compact .shot-trigger {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: var(--bg-subtle);
+  }
+
+  .stage-compact .stage-slide img {
+    width: auto;
+    max-width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  .slide-caption {
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .zoom-hint {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  /* 3-up portrait mobile screenshots */
+  .mobile-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mobile-shot {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mobile-shot .shot-trigger {
+    background: var(--bg-subtle);
+  }
+
+  .mobile-shot img {
+    width: 100%;
+    height: auto;
+  }
+
+  .mobile-shot figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+
+  .mobile-shot figcaption strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* CLI Demo Block */
+  .demo-block {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .demo-label {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  .demo-pre {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* Lightbox dialog */
+  .lightbox {
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+    max-width: min(94vw, 1180px);
+    max-height: 92vh;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(15, 23, 42, 0.72);
+  }
+
+  .lb-inner {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+  }
+
+  .lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .lb-close {
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .lb-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: calc(90vh - 54px);
+    object-fit: contain;
+    margin: 0 auto;
+    padding: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .mobile-trio {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .mobile-shot .shot-trigger {
+      max-width: 280px;
+    }
+
+    .slide-caption {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>

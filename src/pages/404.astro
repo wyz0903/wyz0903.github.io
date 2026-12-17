@@ -2,40 +2,44 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="页面未找到">
-  <section class="section">
-    <div class="container not-found">
-      <span class="badge mono">404</span>
-      <h1>找不到这个页面</h1>
-      <p>你访问的链接可能已经失效或被移动了。</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/">返回首页</a>
-        <a class="btn btn-secondary" href="/tools/">浏览软件工具</a>
-      </div>
+<BaseLayout title="404">
+  <section class="not-found">
+    <div class="nf-code mono">404</div>
+    <h1>页面不存在</h1>
+    <p>当前访问的路径已移除或拼写有误。</p>
+    <div class="nf-actions">
+      <a class="action-btn action-btn-primary" href="/">返回个人主页</a>
+      <a class="action-btn" href="/tools/">浏览软件工具</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .not-found {
-    text-align: center;
-    padding: 48px 0;
+    padding: 64px 0;
+  }
+
+  .nf-code {
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
   }
 
   .not-found h1 {
-    margin: 16px 0 10px;
-    font-size: 2rem;
+    margin: 0 0 8px;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
   }
 
   .not-found p {
     margin: 0 0 24px;
-    color: var(--text-muted);
+    color: var(--ink-muted);
   }
 
-  .actions {
+  .nf-actions {
     display: flex;
-    justify-content: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
   }
 </style>

@@ -5,69 +5,44 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <span class="footer-brand">{SITE.brand}</span>
-      <span class="footer-sep">·</span>
-      <span class="footer-copy">© {year} {SITE.author}. 由 Astro 驱动并托管于 GitHub Pages.</span>
-    </div>
-
-    <div class="footer-links">
-      {SITE.socials.map((item) => (
-        <a
-          href={item.href}
-          target={item.external ? '_blank' : undefined}
-          rel={item.external ? 'noopener noreferrer' : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </div>
+  <div class="footer-row">
+    <span class="mono">© {year} {SITE.authorEn}</span>
+    <span class="footer-sep">/</span>
+    <span>{SITE.author}</span>
+    <span class="footer-right">
+      <a href={`mailto:${SITE.email}`} class="text-link mono">{SITE.email}</a>
+    </span>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 0;
-    margin-top: 48px;
-    background: var(--bg);
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
   }
 
-  .footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-size: 0.88rem;
-    color: var(--text-faint);
-  }
-
-  .footer-left {
+  .footer-row {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
 
-  .footer-brand {
-    font-weight: 650;
-    color: var(--text-muted);
+  .footer-sep {
+    color: var(--line-strong);
   }
 
-  .footer-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
+  .footer-right {
+    margin-left: auto;
   }
 
-  .footer-links a {
-    color: var(--text-muted);
-    transition: color 0.15s ease;
-  }
-
-  .footer-links a:hover {
-    color: var(--accent);
+  @media (max-width: 600px) {
+    .footer-right {
+      margin-left: 0;
+      width: 100%;
+    }
   }
 </style>

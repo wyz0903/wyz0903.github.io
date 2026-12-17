@@ -1,0 +1,448 @@
+---
+import { SITE } from '../config/site';
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isHome = currentPath === '/' || currentPath === '';
+
+function isActive(href: string, current: string): boolean {
+  if (href === '/') return current === '/' || current === '';
+  return current.startsWith(href);
+}
+---
+
+<aside class="sidebar" aria-label="站点导航">
+  <div class="sidebar-inner">
+    <div class="side-head">
+      <a class="side-brand" href="/">
+        <span class="side-name">{SITE.author}</span>
+        <span class="side-en serif">{SITE.authorEn}</span>
+      </a>
+      <div class="side-meta mono">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{PROFILE.shortTag}</span>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="side-nav-wrap"
+      >
+        目录
+      </button>
+    </div>
+
+    <div class="side-nav-wrap" id="side-nav-wrap">
+      <nav class="side-nav" aria-label="主栏目">
+        <div class="nav-caption mono">DIRECTORY</div>
+        <ul>
+          {SITE.nav.map((item) => {
+            const active = isActive(item.href, currentPath);
+            return (
+              <li>
+                <a href={item.href} class:list={['nav-item', { active }]}>
+                  <span class="nav-rule" aria-hidden="true"></span>
+                  <span class="nav-code mono">{item.code}</span>
+                  <span class="nav-label">{item.label}</span>
+                  <span class="nav-en serif">{item.labelEn}</span>
+                </a>
+
+                {item.href === '/' && isHome && (
+                  <ul class="sub-anchors" aria-label="本页目录">
+                    {SITE.homeAnchors.map((anc) => (
+                      <li>
+                        <a class="anchor-link" href={`#${anc.id}`} data-anchor={anc.id}>
+                          {anc.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div class="side-footer">
+        <div class="side-links">
+          <a href={`mailto:${SITE.email}`} class="side-util-link">Email</a>
+          <span class="dot">·</span>
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="side-util-link"
+          >
+            GitHub
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="theme-switch mono"
+          id="theme-toggle"
+          aria-label="切换浅色或深色主题"
+        >
+          <span class="theme-label-light">DARK</span>
+          <span class="theme-label-dark">LIGHT</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (_) {}
+      });
+    }
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const navWrap = document.getElementById('side-nav-wrap');
+    if (menuBtn && navWrap) {
+      menuBtn.addEventListener('click', () => {
+        const open = navWrap.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.textContent = open ? '收起' : '目录';
+      });
+      navWrap.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navWrap.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.textContent = '目录';
+        });
+      });
+    }
+
+    // Subtle scroll-spy for homepage section anchors
+    const anchorLinks = Array.from(document.querySelectorAll('.anchor-link'));
+    if (anchorLinks.length > 0 && 'IntersectionObserver' in window) {
+      const sections = anchorLinks
+        .map((el) => document.getElementById(el.getAttribute('data-anchor') || ''))
+        .filter(Boolean);
+
+      const setActive = (id) => {
+        anchorLinks.forEach((a) => {
+          a.classList.toggle('is-current', a.getAttribute('data-anchor') === id);
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-14% 0px -65% 0px', threshold: 0 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+  })();
+</script>
+
+<style>
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 56px 28px 40px 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .sidebar-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .side-head {
+    margin-bottom: 36px;
+  }
+
+  .side-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .side-name {
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .side-en {
+    font-size: 0.96rem;
+    font-style: italic;
+    color: var(--ink-muted);
+    line-height: 1.2;
+  }
+
+  .side-meta {
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+  }
+
+  .side-nav-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .nav-caption {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .side-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .side-nav > ul {
+    display: grid;
+    gap: 2px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    transition: color 180ms var(--ease);
+  }
+
+  .nav-rule {
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    align-self: center;
+    transition: width 200ms var(--ease);
+  }
+
+  .nav-code {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    transition: color 180ms var(--ease);
+  }
+
+  .nav-label {
+    font-weight: 500;
+  }
+
+  .nav-en {
+    margin-left: auto;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--ink-faint);
+    opacity: 0.75;
+    transition: opacity 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .nav-item:hover {
+    color: var(--ink);
+  }
+
+  .nav-item:hover .nav-rule {
+    width: 10px;
+  }
+
+  .nav-item.active {
+    color: var(--ink);
+  }
+
+  .nav-item.active .nav-rule {
+    width: 16px;
+  }
+
+  .nav-item.active .nav-code,
+  .nav-item.active .nav-en {
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  .nav-item.active .nav-label {
+    font-weight: 650;
+  }
+
+  .sub-anchors {
+    margin: 2px 0 12px 26px !important;
+    padding-left: 12px !important;
+    border-left: 1px solid var(--line);
+    display: grid;
+    gap: 2px;
+  }
+
+  .anchor-link {
+    display: block;
+    padding: 3px 0;
+    font-size: 0.81rem;
+    color: var(--ink-faint);
+    transition: color 160ms var(--ease), transform 160ms var(--ease);
+  }
+
+  .anchor-link:hover {
+    color: var(--ink);
+    transform: translateX(2px);
+  }
+
+  .anchor-link.is-current {
+    color: var(--accent);
+    font-weight: 550;
+  }
+
+  .side-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.8rem;
+  }
+
+  .side-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-muted);
+  }
+
+  .side-util-link {
+    transition: color 160ms var(--ease);
+  }
+
+  .side-util-link:hover {
+    color: var(--accent);
+  }
+
+  .dot {
+    color: var(--line-strong);
+  }
+
+  .theme-switch {
+    padding: 3px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .theme-switch:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  :global(:root[data-theme="dark"]) .theme-label-light {
+    display: none;
+  }
+
+  :global(:root:not([data-theme="dark"])) .theme-label-dark {
+    display: none;
+  }
+
+  @media (max-width: 920px) {
+    .sidebar {
+      position: static;
+      height: auto;
+      padding: 20px 0 16px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .side-head {
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .side-brand {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .side-meta {
+      display: none;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .side-nav-wrap {
+      display: none;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .side-nav-wrap.open {
+      display: flex;
+      gap: 18px;
+    }
+
+    .sub-anchors {
+      display: none;
+    }
+  }
+</style>

@@ -4,91 +4,109 @@ import { SITE } from '../config/site';
 import { PROFILE } from '../data/profile';
 ---
 
-<BaseLayout title="关于" description={`关于 ${PROFILE.nameZh}（${PROFILE.nameEn}）与联系方式`}>
-  <section class="section">
-    <div class="container about-layout">
-      <div class="about-header">
-        <span class="badge badge-accent">Contact &amp; About</span>
-        <h1>{PROFILE.nameZh} · {PROFILE.nameEn}</h1>
-        <p class="lead">{PROFILE.headline}</p>
-      </div>
+<BaseLayout title="联系与说明" description={`联系 ${PROFILE.nameZh}（${PROFILE.nameEn}）`}>
+  <header class="page-head">
+    <div class="page-kicker mono">CONTACT</div>
+    <h1>联系与说明</h1>
+  </header>
 
-      <div class="about-grid">
-        <article class="card">
-          <h2>简介</h2>
-          {PROFILE.bioParagraphs.map((p) => (
-            <p class="card-text">{p}</p>
-          ))}
-        </article>
-
-        <article class="card">
-          <h2>联系方式</h2>
-          <p class="card-text">
-            欢迎就学术研究、无人系统安全、计算机视觉以及 Master 系列科研软件工具进行交流合作：
-          </p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href={`mailto:${SITE.email}`}>
-              邮件联系 ({SITE.email})
-            </a>
-            <a class="btn btn-secondary" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-              GitHub 主页
-            </a>
-            <a class="btn btn-secondary" href={SITE.advisorUrl} target="_blank" rel="noopener noreferrer">
-              导师团队主页（唐漾教授）
-            </a>
-          </div>
-        </article>
-      </div>
+  <section class="sec">
+    <div class="bio-wrap">
+      {PROFILE.bioParagraphs.map((p) => (
+        <p>{p}</p>
+      ))}
     </div>
+
+    <dl class="contact-table">
+      <div class="c-row">
+        <dt class="mono">Email</dt>
+        <dd><a class="accent-link mono" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+      </div>
+      <div class="c-row">
+        <dt class="mono">GitHub</dt>
+        <dd>
+          <a class="accent-link mono" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+            github.com/{SITE.githubUsername}
+          </a>
+        </dd>
+      </div>
+      <div class="c-row">
+        <dt class="mono">华东理工大学导师</dt>
+        <dd>
+          <a class="accent-link" href={SITE.tangUrl} target="_blank" rel="noopener noreferrer">
+            唐漾教授主页
+          </a>
+        </dd>
+      </div>
+      <div class="c-row">
+        <dt class="mono">本科指导教师</dt>
+        <dd>
+          <a class="accent-link" href={SITE.zhangUrl} target="_blank" rel="noopener noreferrer">
+            张丹教授主页
+          </a>
+        </dd>
+      </div>
+    </dl>
   </section>
 </BaseLayout>
 
 <style>
-  .about-layout {
-    max-width: 860px;
+  .page-head {
+    padding-bottom: 24px;
   }
 
-  .about-header {
-    margin-bottom: 32px;
+  .page-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 10px;
   }
 
-  .about-header h1 {
-    margin: 12px 0 10px;
-    font-size: clamp(1.85rem, 4vw, 2.4rem);
+  .page-head h1 {
+    margin: 0;
+    font-size: 2rem;
     letter-spacing: -0.025em;
   }
 
-  .lead {
-    margin: 0;
-    font-size: 1.02rem;
-    color: var(--text-muted);
+  .bio-wrap {
+    max-width: 66ch;
+    margin-bottom: 28px;
   }
 
-  .about-grid {
-    display: grid;
-    gap: 20px;
-  }
-
-  .about-grid h2 {
+  .bio-wrap p {
     margin: 0 0 12px;
-    font-size: 1.15rem;
-  }
-
-  .card-text {
-    margin: 0 0 10px;
-    color: var(--text-muted);
+    color: var(--ink-muted);
     font-size: 0.95rem;
-    line-height: 1.78;
+    line-height: 1.82;
   }
 
-  .card-text:last-child {
-    margin-bottom: 0;
+  .contact-table {
+    margin: 0;
+    border-top: 1px solid var(--line);
   }
 
-  .contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
+  .c-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+
+  .c-row dt {
+    color: var(--ink-faint);
+    font-size: 0.82rem;
+  }
+
+  .c-row dd {
+    margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    .c-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
   }
 </style>

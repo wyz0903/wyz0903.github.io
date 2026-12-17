@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ToolCard from '../../components/ToolCard.astro';
 
 const allTools = await getCollection('tools');
 const sortedTools = [...allTools].sort((a, b) => {
@@ -10,59 +9,96 @@ const sortedTools = [...allTools].sort((a, b) => {
 });
 
 const platforms = Array.from(new Set(allTools.flatMap((t) => t.data.platforms)));
+
+const statusLabel = {
+  stable: '正式版',
+  beta: '测试版',
+  preview: '预览版',
+} as const;
 ---
 
-<BaseLayout title="软件工具 · Master 系列" description="Master 系列个人自研科研与效率软件工具集">
-  <section class="section">
-    <div class="container">
-      <div class="page-header">
-        <span class="badge badge-accent">Master Series · 软件工具栏目</span>
-        <h1>Master 系列软件工具</h1>
-        <p class="page-desc">
-          围绕科研工作流与日常效率自主开发的 <strong>{sortedTools.length}</strong> 款本地优先软件工具，覆盖文献库管理、LaTeX 审阅、PowerPoint 科研绘图、提示词整理与移动端阅读。
-        </p>
-      </div>
+<BaseLayout title="软件工具 · Master 系列" description="Master 系列个人科研与效率软件目录">
+  <header class="page-head">
+    <div class="page-kicker mono">04 / SOFTWARE · MASTER SERIES</div>
+    <h1>Master 系列软件工具</h1>
+    <p class="page-lead">
+      面向科研工作流与日常使用的 {sortedTools.length} 款本地软件，包含桌面端、命令行工具与 Android 应用。
+    </p>
+  </header>
 
-      <div class="toolbar">
-        <div class="filter-pills" role="group" aria-label="按平台筛选">
-          <button type="button" class="filter-pill active" data-platform="all">全部平台</button>
-          {platforms.map((platform) => (
-            <button type="button" class="filter-pill" data-platform={platform}>{platform}</button>
-          ))}
-        </div>
-
-        <label class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input
-            type="search"
-            id="tool-search"
-            placeholder="搜索软件名称、功能或分类..."
-            autocomplete="off"
-          />
-        </label>
-      </div>
-
-      <div class="card-grid" id="tool-grid">
-        {sortedTools.map((tool) => (
-          <ToolCard tool={tool} />
-        ))}
-      </div>
-
-      <div class="empty-state" id="empty-state" hidden>
-        <p>没有找到匹配的软件工具，可以尝试切换平台或清空搜索关键词。</p>
-      </div>
+  <div class="filter-bar">
+    <div class="filter-tabs" role="tablist" aria-label="按平台筛选">
+      <button type="button" class="tab-btn active" data-platform="all" role="tab" aria-selected="true">
+        全部 <span class="tab-count mono">{sortedTools.length}</span>
+      </button>
+      {platforms.map((platform) => {
+        const count = sortedTools.filter((t) => t.data.platforms.includes(platform)).length;
+        return (
+          <button type="button" class="tab-btn" data-platform={platform} role="tab" aria-selected="false">
+            {platform} <span class="tab-count mono">{count}</span>
+          </button>
+        );
+      })}
     </div>
-  </section>
+
+    <label class="search-field">
+      <span class="sr-only">搜索软件</span>
+      <input
+        type="search"
+        id="tool-search"
+        placeholder="按名称、功能或分类筛选..."
+        autocomplete="off"
+      />
+    </label>
+  </div>
+
+  <ul class="catalog-list" id="tool-list">
+    {sortedTools.map((tool, i) => {
+      const dateStr = tool.data.updatedAt.toISOString().slice(0, 10);
+      return (
+        <li
+          class="catalog-item"
+          data-platforms={tool.data.platforms.join(',')}
+          data-search={`${tool.data.title} ${tool.data.subtitle} ${tool.data.tagline} ${tool.data.category} ${tool.data.platforms.join(' ')}`.toLowerCase()}
+        >
+          <a href={`/tools/${tool.id}/`} class="catalog-link">
+            <span class="ci-num mono">{String(i + 1).padStart(2, '0')}</span>
+
+            <div class="ci-body">
+              <div class="ci-head">
+                <span class="ci-title">{tool.data.title}</span>
+                {tool.data.subtitle && <span class="ci-sub">{tool.data.subtitle}</span>}
+                <span class="tag">{tool.data.category}</span>
+              </div>
+              <p class="ci-desc">{tool.data.tagline}</p>
+              <div class="ci-foot mono">
+                <span>{tool.data.platforms.join(' / ')}</span>
+                <span class="sep">·</span>
+                <span>{tool.data.version}</span>
+                <span class="sep">·</span>
+                <span>{statusLabel[tool.data.status]}</span>
+                <span class="sep">·</span>
+                <span>{dateStr}</span>
+              </div>
+            </div>
+
+            <span class="ci-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <div class="empty-msg" id="empty-state" hidden>
+    没有匹配的软件条目。
+  </div>
 </BaseLayout>
 
 <script is:inline>
   (function () {
-    const pills = Array.from(document.querySelectorAll('.filter-pill'));
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
     const searchInput = document.getElementById('tool-search');
-    const cards = Array.from(document.querySelectorAll('#tool-grid .tool-card'));
+    const items = Array.from(document.querySelectorAll('#tool-list .catalog-item'));
     const emptyState = document.getElementById('empty-state');
 
     let activePlatform = 'all';
@@ -71,13 +107,13 @@ const platforms = Array.from(new Set(allTools.flatMap((t) => t.data.platforms)))
       const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
       let visibleCount = 0;
 
-      cards.forEach((card) => {
-        const cardPlatforms = (card.getAttribute('data-platforms') || '').split(',');
-        const haystack = card.getAttribute('data-search') || '';
-        const matchPlatform = activePlatform === 'all' || cardPlatforms.includes(activePlatform);
-        const matchQuery = !q || haystack.includes(q);
-        const visible = matchPlatform && matchQuery;
-        card.style.display = visible ? '' : 'none';
+      items.forEach((item) => {
+        const plats = (item.getAttribute('data-platforms') || '').split(',');
+        const haystack = item.getAttribute('data-search') || '';
+        const matchPlat = activePlatform === 'all' || plats.includes(activePlatform);
+        const matchQ = !q || haystack.includes(q);
+        const visible = matchPlat && matchQ;
+        item.style.display = visible ? '' : 'none';
         if (visible) visibleCount += 1;
       });
 
@@ -86,11 +122,15 @@ const platforms = Array.from(new Set(allTools.flatMap((t) => t.data.platforms)))
       }
     }
 
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        pills.forEach((p) => p.classList.remove('active'));
-        pill.classList.add('active');
-        activePlatform = pill.getAttribute('data-platform') || 'all';
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        activePlatform = tab.getAttribute('data-platform') || 'all';
         applyFilter();
       });
     });
@@ -102,102 +142,231 @@ const platforms = Array.from(new Set(allTools.flatMap((t) => t.data.platforms)))
 </script>
 
 <style>
-  .page-header {
-    margin-bottom: 28px;
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 
-  .page-header h1 {
-    margin: 12px 0 8px;
-    font-size: clamp(1.85rem, 3.8vw, 2.45rem);
+  .page-head {
+    padding-bottom: 28px;
+  }
+
+  .page-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.75rem, 3.6vw, 2.25rem);
     letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
-  .page-desc {
+  .page-lead {
     margin: 0;
-    color: var(--text-muted);
-    font-size: 0.97rem;
-    max-width: 740px;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    max-width: 62ch;
   }
 
-  .toolbar {
+  .filter-bar {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
   }
 
-  .filter-pills {
+  .filter-tabs {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 22px;
   }
 
-  .filter-pill {
-    padding: 7px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
-    color: var(--text-muted);
-    font-size: 0.86rem;
-    font-weight: 550;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .filter-pill:hover {
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-
-  .filter-pill.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-
-  .search-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
-    color: var(--text-faint);
-    min-width: 260px;
-    transition: border-color 0.15s ease;
-  }
-
-  .search-box:focus-within {
-    border-color: var(--accent);
-  }
-
-  .search-box input {
+  .tab-btn {
+    position: relative;
+    padding: 10px 0;
     border: 0;
-    outline: 0;
     background: transparent;
-    color: var(--text);
-    font-size: 0.9rem;
-    width: 100%;
+    color: var(--ink-muted);
     font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 160ms var(--ease);
   }
 
-  .empty-state {
-    text-align: center;
-    padding: 48px 20px;
-    border: 1px dashed var(--border-strong);
-    border-radius: var(--radius-md);
-    color: var(--text-muted);
-    margin-top: 12px;
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease);
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .tab-btn.active::after {
+    transform: scaleX(1);
+  }
+
+  .tab-count {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-left: 3px;
+  }
+
+  .search-field {
+    padding-bottom: 6px;
+    min-width: 220px;
+  }
+
+  .search-field input {
+    width: 100%;
+    padding: 5px 0;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 160ms var(--ease);
+  }
+
+  .search-field input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .search-field input:focus {
+    border-bottom-color: var(--accent);
+  }
+
+  .catalog-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .catalog-link {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 22px;
+    gap: 16px;
+    align-items: start;
+    padding: 22px 8px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 180ms var(--ease);
+  }
+
+  .catalog-link:hover {
+    background: var(--bg-subtle);
+  }
+
+  .ci-num {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    padding-top: 4px;
+    transition: color 180ms var(--ease);
+  }
+
+  .catalog-link:hover .ci-num {
+    color: var(--accent);
+  }
+
+  .ci-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .ci-title {
+    font-size: 1.06rem;
+    font-weight: 650;
+    color: var(--ink);
+    transition: color 180ms var(--ease);
+  }
+
+  .catalog-link:hover .ci-title {
+    color: var(--accent);
+  }
+
+  .ci-sub {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  .ci-desc {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .ci-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+  }
+
+  .sep {
+    color: var(--line-strong);
+  }
+
+  .ci-arrow {
+    font-size: 1rem;
+    color: var(--ink-faint);
+    padding-top: 2px;
+    text-align: right;
+    transition: transform 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .catalog-link:hover .ci-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .empty-msg {
+    padding: 40px 0;
+    font-size: 0.92rem;
+    color: var(--ink-faint);
   }
 
   @media (max-width: 640px) {
-    .search-box {
+    .search-field {
       width: 100%;
-      min-width: 0;
+      padding-bottom: 10px;
+    }
+
+    .catalog-link {
+      grid-template-columns: 28px minmax(0, 1fr) 18px;
+      gap: 10px;
+      padding: 18px 2px;
     }
   }
 </style>

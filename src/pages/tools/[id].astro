@@ -15,12 +15,11 @@ const { data } = tool;
 const { Content } = await render(tool);
 
 const statusMap = {
-  stable: { label: '正式版', className: 'badge-stable' },
-  beta: { label: '测试版', className: 'badge-beta' },
-  preview: { label: '预览版', className: 'badge-accent' },
+  stable: '正式版',
+  beta: '测试版',
+  preview: '预览版',
 } as const;
 
-const statusInfo = statusMap[data.status];
 const dateStr = data.updatedAt.toISOString().slice(0, 10);
 const repoUrl = data.githubRepo ? `https://github.com/${data.githubRepo}` : '';
 const releasesUrl = data.githubRepo ? `${repoUrl}/releases` : '';
@@ -28,140 +27,154 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 ---
 
 <BaseLayout title={data.title} description={data.description}>
-  <article class="section">
-    <div class="container detail-container">
-      <nav class="breadcrumb" aria-label="面包屑导航">
-        <a href="/">个人主页</a>
-        <span>/</span>
-        <a href="/tools/">软件工具</a>
-        <span>/</span>
-        <span class="current">{data.title}</span>
-      </nav>
+  <article>
+    <nav class="crumb mono" aria-label="面包屑导航">
+      <a href="/" class="text-link">主页</a>
+      <span>/</span>
+      <a href="/tools/" class="text-link">软件工具</a>
+      <span>/</span>
+      <span class="crumb-cur">{data.title}</span>
+    </nav>
 
-      <header class="detail-header">
-        <div class="detail-title-row">
-          <div class="detail-icon" aria-hidden="true">{data.icon}</div>
-          <div>
-            <div class="detail-badges">
-              <span class={`badge ${statusInfo.className}`}>{statusInfo.label}</span>
-              <span class="badge mono" id="live-version-badge">{data.version}</span>
-              <span class="badge">{data.category}</span>
-              <span class="badge">{data.license}</span>
-            </div>
-            <h1>
-              {data.title}
-              {data.subtitle && <span class="title-sub">· {data.subtitle}</span>}
-            </h1>
-          </div>
+    <header class="tool-head">
+      <div class="tool-title-line">
+        <h1>{data.title}</h1>
+        {data.subtitle && <span class="tool-subtitle">{data.subtitle}</span>}
+      </div>
+      <p class="tool-lead">{data.tagline}</p>
+
+      <dl class="spec-strip">
+        <div>
+          <dt class="mono">VERSION</dt>
+          <dd class="mono" id="live-version-badge">{data.version} ({statusMap[data.status]})</dd>
         </div>
+        <div>
+          <dt class="mono">PLATFORM</dt>
+          <dd>{data.platforms.join(' / ')}</dd>
+        </div>
+        <div>
+          <dt class="mono">CATEGORY</dt>
+          <dd>{data.category}</dd>
+        </div>
+        <div>
+          <dt class="mono">UPDATED</dt>
+          <dd class="mono">{dateStr}</dd>
+        </div>
+      </dl>
 
-        <p class="detail-tagline">{data.tagline}</p>
+      {repoUrl && (
+        <div class="repo-row mono">
+          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="accent-link">源码仓库 ↗</a>
+          <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">Releases ↗</a>
+          <a href={issuesUrl} target="_blank" rel="noopener noreferrer" class="accent-link">问题反馈 ↗</a>
+        </div>
+      )}
+    </header>
 
-        <div class="detail-meta-bar">
-          <span>更新日期：<strong>{dateStr}</strong></span>
-          <span>支持平台：<strong>{data.platforms.join(' / ')}</strong></span>
-          {repoUrl && (
-            <div class="repo-links">
-              <a href={repoUrl} target="_blank" rel="noopener noreferrer">源码仓库</a>
-              <a href={releasesUrl} target="_blank" rel="noopener noreferrer">全部 Releases</a>
-              <a href={issuesUrl} target="_blank" rel="noopener noreferrer">问题反馈</a>
-            </div>
+    {data.downloads.length > 0 && (
+      <section class="sec" aria-labelledby="dl-heading">
+        <div class="sec-head">
+          <h2 class="sec-title" id="dl-heading">
+            <span class="sec-index">01</span>
+            <span>发行包与下载</span>
+            <span class="sec-en">Distribution</span>
+          </h2>
+          {releasesUrl && (
+            <a class="sec-more" href={releasesUrl} target="_blank" rel="noopener noreferrer">
+              <span>GitHub Releases</span>
+              <span class="arrow">↗</span>
+            </a>
           )}
         </div>
-      </header>
 
-      {data.downloads.length > 0 && (
-        <section class="download-box card" aria-labelledby="download-heading">
-          <div class="download-box-header">
-            <div>
-              <h2 id="download-heading">发行包与下载</h2>
-              <p class="download-hint">
-                安装包将统一托管于 GitHub Releases，确保无广告、无捆绑、可校验完整性。
-              </p>
-            </div>
-            {releasesUrl && (
-              <a class="btn btn-secondary" href={releasesUrl} target="_blank" rel="noopener noreferrer">
-                前往 GitHub Releases
-              </a>
-            )}
-          </div>
-
-          <div class="download-list">
-            {data.downloads.map((item) => (
-              <div class:list={['download-item', { primary: item.primary && Boolean(item.url) }]}>
-                <div class="download-info">
-                  <div class="download-title-line">
-                    <span class="download-label">{item.label}</span>
-                    <span class="badge">{item.platform}</span>
-                    {item.size && <span class="download-size mono">{item.size}</span>}
-                  </div>
-                  {item.filename && (
-                    <div class="file-row mono">文件：{item.filename}</div>
-                  )}
-                  {item.sha256 && (
-                    <div class="sha-row">
-                      <span class="sha-label">SHA-256:</span>
-                      <code class="sha-value">{item.sha256}</code>
-                      <button
-                        type="button"
-                        class="copy-btn"
-                        data-copy={item.sha256}
-                        aria-label="复制 SHA-256 校验值"
-                      >
-                        复制
-                      </button>
-                    </div>
-                  )}
+        <ul class="dl-list">
+          {data.downloads.map((item) => (
+            <li class="dl-row">
+              <div class="dl-info">
+                <div class="dl-top">
+                  <span class="dl-label">{item.label}</span>
+                  <span class="tag">{item.platform}</span>
+                  {item.size && <span class="dl-size mono">{item.size}</span>}
                 </div>
+                {item.filename && (
+                  <div class="dl-file mono">{item.filename}</div>
+                )}
+                {item.sha256 && (
+                  <div class="dl-sha">
+                    <span class="mono sha-key">SHA-256</span>
+                    <code class="sha-val mono">{item.sha256}</code>
+                    <button
+                      type="button"
+                      class="copy-btn mono"
+                      data-copy={item.sha256}
+                      aria-label="复制 SHA-256"
+                    >
+                      COPY
+                    </button>
+                  </div>
+                )}
+              </div>
 
+              <div class="dl-action">
                 {item.url ? (
                   <a
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class:list={['btn', item.primary ? 'btn-primary' : 'btn-secondary']}
+                    class:list={['action-btn', item.primary ? 'action-btn-primary' : '']}
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    立即下载
+                    下载 ↓
                   </a>
                 ) : (
-                  <span class="pending-pill" title="发布包尚未上传至 GitHub Releases">
-                    即将开放下载
-                  </span>
+                  <span class="pending-note mono">待上传至 Releases</span>
                 )}
               </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {data.highlights.length > 0 && (
-        <section class="highlights-box card">
-          <h2>核心特性</h2>
-          <ul class="highlights-list">
-            {data.highlights.map((point) => (
-              <li>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section class="doc-box card prose">
-        <Content />
+            </li>
+          ))}
+        </ul>
       </section>
+    )}
 
-      <div class="back-row">
-        <a class="btn btn-secondary" href="/tools/">← 返回软件工具栏目</a>
+    {data.highlights.length > 0 && (
+      <section class="sec">
+        <div class="sec-head">
+          <h2 class="sec-title">
+            <span class="sec-index">02</span>
+            <span>核心特性</span>
+            <span class="sec-en">Highlights</span>
+          </h2>
+        </div>
+
+        <ul class="feat-list">
+          {data.highlights.map((point, idx) => (
+            <li>
+              <span class="feat-num mono">{String(idx + 1).padStart(2, '0')}</span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">
+          <span class="sec-index">03</span>
+          <span>说明文档</span>
+          <span class="sec-en">Documentation</span>
+        </h2>
       </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </section>
+
+    <div class="back-bar">
+      <a class="sec-more" href="/tools/">
+        <span class="arrow">←</span>
+        <span>返回 Master 系列目录</span>
+      </a>
     </div>
   </article>
 </BaseLayout>
@@ -174,10 +187,10 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
         try {
           await navigator.clipboard.writeText(text);
           const original = btn.textContent;
-          btn.textContent = '已复制';
+          btn.textContent = 'COPIED';
           setTimeout(() => {
             btn.textContent = original;
-          }, 1600);
+          }, 1500);
         } catch (_) {}
       });
     });
@@ -190,7 +203,6 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
             const badge = document.getElementById('live-version-badge');
             if (badge) {
               badge.textContent = release.tag_name;
-              badge.title = '已自动同步 GitHub 最新 Release 版本';
             }
           }
         })
@@ -200,289 +212,221 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
 </script>
 
 <style>
-  .detail-container {
-    max-width: 880px;
-  }
-
-  .breadcrumb {
+  .crumb {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.86rem;
-    color: var(--text-faint);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
     margin-bottom: 24px;
     flex-wrap: wrap;
   }
 
-  .breadcrumb a:hover {
-    color: var(--accent);
+  .crumb-cur {
+    color: var(--ink-muted);
   }
 
-  .breadcrumb .current {
-    color: var(--text-muted);
-    font-weight: 550;
+  .tool-head {
+    padding-bottom: 32px;
   }
 
-  .detail-header {
-    margin-bottom: 28px;
-  }
-
-  .detail-title-row {
+  .tool-title-line {
     display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    margin-bottom: 14px;
-  }
-
-  .detail-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.75rem;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-  }
-
-  .detail-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .detail-header h1 {
-    margin: 0;
-    font-size: clamp(1.65rem, 3.6vw, 2.2rem);
-    letter-spacing: -0.025em;
-    line-height: 1.24;
-  }
-
-  .title-sub {
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: var(--text-faint);
-    margin-left: 6px;
-  }
-
-  .detail-tagline {
-    margin: 0 0 18px;
-    font-size: 1.02rem;
-    color: var(--text-muted);
-  }
-
-  .detail-meta-bar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-  }
-
-  .detail-meta-bar strong {
-    color: var(--text);
-  }
-
-  .repo-links {
-    display: flex;
-    gap: 14px;
-    margin-left: auto;
-  }
-
-  .repo-links a {
-    color: var(--accent);
-    font-weight: 550;
-  }
-
-  .repo-links a:hover {
-    text-decoration: underline;
-  }
-
-  .download-box,
-  .highlights-box,
-  .doc-box {
-    margin-bottom: 22px;
-  }
-
-  .download-box-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-  }
-
-  .download-box h2,
-  .highlights-box h2 {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 700;
-  }
-
-  .download-hint {
-    margin: 4px 0 0;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-
-  .download-list {
-    display: grid;
+    align-items: baseline;
     gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
   }
 
-  .download-item {
+  .tool-title-line h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.8vw, 2.35rem);
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  .tool-subtitle {
+    font-size: 1rem;
+    color: var(--ink-faint);
+  }
+
+  .tool-lead {
+    margin: 0 0 24px;
+    font-size: 0.98rem;
+    color: var(--ink-muted);
+    max-width: 64ch;
+    line-height: 1.75;
+  }
+
+  .spec-strip {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spec-strip dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
+  .spec-strip dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  .repo-row {
+    margin-top: 16px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+
+  /* Download table */
+  .dl-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dl-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 16px 18px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--bg-subtle);
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
     flex-wrap: wrap;
   }
 
-  .download-item.primary {
-    border-color: var(--accent-border);
-    background: var(--accent-soft);
+  .dl-row:first-child {
+    padding-top: 4px;
   }
 
-  .download-info {
+  .dl-info {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     min-width: 0;
     flex: 1;
   }
 
-  .download-title-line {
+  .dl-top {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
   }
 
-  .download-label {
-    font-weight: 650;
-    font-size: 0.96rem;
-    color: var(--text);
+  .dl-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
   }
 
-  .download-size {
-    font-size: 0.82rem;
-    color: var(--text-faint);
-  }
-
-  .file-row {
-    font-size: 0.8rem;
-    color: var(--text-faint);
-  }
-
-  .pending-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 14px;
-    border-radius: 9px;
-    font-size: 0.86rem;
-    font-weight: 550;
-    color: var(--text-muted);
-    background: var(--bg-elevated);
-    border: 1px dashed var(--border-strong);
-  }
-
-  .sha-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+  .dl-size {
     font-size: 0.78rem;
-    color: var(--text-faint);
+    color: var(--ink-faint);
   }
 
-  .sha-value {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    max-width: 360px;
+  .dl-file {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  .dl-sha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .sha-key {
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .sha-val {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    max-width: 340px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    padding: 2px 7px;
-    border-radius: 6px;
-    color: var(--text-muted);
   }
 
   .copy-btn {
-    padding: 2px 8px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
-    color: var(--text-muted);
-    font-size: 0.76rem;
+    padding: 2px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
   }
 
   .copy-btn:hover {
+    border-color: var(--accent);
     color: var(--accent);
-    border-color: var(--accent-border);
   }
 
-  .highlights-list {
+  .pending-note {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    padding: 6px 10px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+  }
+
+  /* Highlights */
+  .feat-list {
     list-style: none;
-    margin: 14px 0 0;
+    margin: 0;
     padding: 0;
+  }
+
+  .feat-list li {
     display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
     gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.93rem;
+    color: var(--ink-muted);
   }
 
-  .highlights-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.95rem;
-    color: var(--text-muted);
+  .feat-list li:last-child {
+    border-bottom: 0;
   }
 
-  .highlights-list svg {
-    color: var(--success);
-    flex-shrink: 0;
-    margin-top: 4px;
+  .feat-num {
+    font-size: 0.76rem;
+    color: var(--accent);
+    padding-top: 3px;
   }
 
-  .doc-box {
-    padding: 28px 30px;
-  }
-
-  .back-row {
-    margin-top: 8px;
+  .back-bar {
+    padding-top: 12px;
   }
 
   @media (max-width: 640px) {
-    .detail-title-row {
-      flex-direction: column;
-      gap: 12px;
+    .spec-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .repo-links {
-      margin-left: 0;
-    }
-
-    .doc-box {
-      padding: 20px;
-    }
-
-    .sha-value {
+    .sha-val {
       max-width: 190px;
     }
   }

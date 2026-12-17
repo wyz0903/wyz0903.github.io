@@ -28,6 +28,7 @@ export interface PublicationItem {
   venue: string;
   year: string;
   meta: string[];
+  url?: string;
 }
 
 export interface ProjectItem {
@@ -38,6 +39,12 @@ export interface ProjectItem {
 }
 
 export interface HonorItem {
+  year: string;
+  title: string;
+  level: string;
+}
+
+export interface ExchangeItem {
   year: string;
   title: string;
   detail?: string;
@@ -93,17 +100,17 @@ export const PROFILE_ZH = {
     {
       index: '01',
       title: '无人系统安全与异常检测',
-      desc: '移动机器人、无人驾驶车辆与网联系统的未知传感器攻击检测、分布外异常识别与主动安全防御。',
+      desc: '移动机器人、无人驾驶车辆与网联系统的未知传感器攻击检测、分布外异常识别与控制安全。',
     },
     {
       index: '02',
-      title: '多智能体与自主智能系统',
-      desc: '面向复杂作业环境的多无人装备协同控制、轨迹规划与边缘计算资源联合优化。',
+      title: '具身智能与多智能体自主系统',
+      desc: '面向复杂作业环境的具身智能、空间机器人与多无人装备协同控制及资源优化。',
     },
     {
       index: '03',
-      title: '计算机视觉与对抗鲁棒性',
-      desc: '目标跟踪装备的物理域对抗攻击与防御，以及视觉感知与表征建模相关研究。',
+      title: '计算机视觉与计算摄影',
+      desc: '跨场景散景迁移、图像合成、多模态三维语义感知与物理域对抗鲁棒性研究。',
     },
   ] as ResearchInterestItem[],
   education: [
@@ -152,7 +159,7 @@ export const PROFILE_ZH = {
       title: 'GSEA-UAD: A Geometric Subspace Enhanced Autoencoder for Unknown Sensor Attack Detection in Autonomous Unmanned Vehicles',
       venue: 'IEEE Sensors Journal',
       year: '2026',
-      meta: ['第一作者 & 通讯作者', 'IEEE 期刊', '中科院二区', '已见刊'],
+      meta: ['第一作者', '通讯作者', 'IEEE 期刊', '中科院二区', '已见刊'],
     },
     {
       id: 'iciea-2025',
@@ -163,9 +170,26 @@ export const PROFILE_ZH = {
       meta: ['第一作者', 'IEEE 会议', '口头报告'],
     },
   ] as PublicationItem[],
-  ongoingResearch: [
-    '以第一作者或合作者身份参与两项 CVPR 等计算机视觉领域顶级会议相关研究工作。',
-  ],
+  submissions: [
+    {
+      id: 'bokehrelay',
+      authors: ['Yanze Wang', 'Ruixi Ji', 'Yihang Song'],
+      title: 'BokehRelay: Cross-Scene Bokeh Transfer from a Single Reference Photograph',
+      venue: 'CVPR 2027 Conference Submission',
+      year: '2026',
+      meta: ['第一作者', '在投'],
+      url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
+    },
+    {
+      id: 'pft3d',
+      authors: ['Yujia Zhang', 'Wei Chen', 'Yaochu Jin', 'Xinyu Li', 'Yanwei Zhang', 'Yanze Wang'],
+      title: 'PFT3D: Point Fusion Transformer for Incremental Multimodal 3D Semantic Perception',
+      venue: 'CVPR 2027 Conference Submission',
+      year: '2026',
+      meta: ['合作作者', '在投'],
+      url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
+    },
+  ] as PublicationItem[],
   projects: [
     {
       kind: '国家级大创',
@@ -190,26 +214,27 @@ export const PROFILE_ZH = {
     {
       year: '2025',
       title: '浙江省政府奖学金',
-      detail: '省级奖学金',
+      level: '省级',
     },
     {
       year: '2025.02',
-      title: '美国大学生数学建模竞赛二等奖（H 奖）',
-      detail: '队长',
+      title: '美国大学生数学建模竞赛二等奖（H 奖，队长）',
+      level: '国际级',
     },
     {
       year: '2024.09',
-      title: '全国大学生数学建模竞赛全国二等奖',
-      detail: '队长',
+      title: '全国大学生数学建模竞赛全国二等奖（队长）',
+      level: '国家级',
     },
     {
       year: '2023 – 2027',
       title: '校优秀团干、校优秀团员',
-      detail: '浙江工业大学校级荣誉',
+      level: '校级',
     },
     {
       year: '2023 – 2027',
-      title: '智能机器人、数学建模、服务外包等学科竞赛省、校级奖项多项',
+      title: '智能机器人、数学建模、服务外包等学科竞赛奖项多项',
+      level: '省 / 校级',
     },
   ] as HonorItem[],
   exchanges: [
@@ -228,7 +253,7 @@ export const PROFILE_ZH = {
       title: 'IEEE ICIEA 2025 参会并作口头报告',
       detail: '代表第一作者论文进行现场学术汇报',
     },
-  ] as HonorItem[],
+  ] as ExchangeItem[],
 };
 
 export const PROFILE_EN = {
@@ -256,22 +281,22 @@ export const PROFILE_EN = {
     },
   ] as TimelineAffiliation[],
   bioText:
-    'Yanze Wang is an undergraduate student majoring in Intelligence Science and Technology at Zhejiang University of Technology (ZJUT), advised by Prof. Dan Zhang, and has received honors including the Zhejiang Provincial Government Scholarship and Outstanding Student Cadre. During his undergraduate studies, he has been actively engaged in academic research, publishing multiple first-authored papers in IEEE journals and conferences such as IEEE Transactions on Consumer Electronics and IEEE Sensors Journal, while also contributing as first author or co-author to two research works targeting top computer vision venues such as CVPR. He has led teams to national and international awards in mathematical modeling competitions (CUMCM and MCM/ICM) and served as a core member in national undergraduate innovation programs and university research projects. He has been admitted with exemption to East China University of Science and Technology (ECUST) for graduate studies starting in 2027 under the supervision of Prof. Yang Tang.',
+    'Yanze Wang is an undergraduate student majoring in Intelligence Science and Technology at Zhejiang University of Technology (ZJUT), advised by Prof. Dan Zhang, and has received honors including the Zhejiang Provincial Government Scholarship and Outstanding Student Cadre. During his undergraduate studies, he has been actively engaged in academic research, publishing multiple first-authored papers in IEEE journals and conferences such as IEEE Transactions on Consumer Electronics and IEEE Sensors Journal, while also contributing as first author or co-author to two submissions targeting CVPR 2027. He has led teams to national and international awards in mathematical modeling competitions (CUMCM and MCM/ICM) and served as a core member in national undergraduate innovation programs and university research projects. He has been admitted with exemption to East China University of Science and Technology (ECUST) for graduate studies starting in 2027 under the supervision of Prof. Yang Tang.',
   researchInterests: [
     {
       index: '01',
-      title: 'Autonomous Systems Security & Anomaly Detection',
-      desc: 'Unknown sensor attack detection, out-of-distribution anomaly identification, and active security defense for mobile robots and autonomous vehicles.',
+      title: 'Autonomous Systems Security & Sensor Attack Detection',
+      desc: 'Unknown sensor attack detection, out-of-distribution anomaly identification, and control security for mobile robots and autonomous vehicles.',
     },
     {
       index: '02',
-      title: 'Multi-Agent & Autonomous Intelligent Systems',
-      desc: 'Cooperative control, trajectory planning, and joint resource optimization for multi-UAV and networked autonomous systems.',
+      title: 'Embodied Intelligence & Multi-Agent Autonomous Systems',
+      desc: 'Embodied intelligence, space robotics, cooperative control, and joint resource optimization for multi-agent autonomous systems.',
     },
     {
       index: '03',
-      title: 'Computer Vision & Physical Adversarial Robustness',
-      desc: 'Physical-domain adversarial attacks and defense for intelligent visual tracking, along with visual representation modeling.',
+      title: 'Computer Vision & Computational Photography',
+      desc: 'Cross-scene bokeh transfer, image synthesis, incremental multimodal 3D semantic perception, and physical-domain adversarial robustness.',
     },
   ] as ResearchInterestItem[],
   education: [
@@ -320,7 +345,7 @@ export const PROFILE_EN = {
       title: 'GSEA-UAD: A Geometric Subspace Enhanced Autoencoder for Unknown Sensor Attack Detection in Autonomous Unmanned Vehicles',
       venue: 'IEEE Sensors Journal',
       year: '2026',
-      meta: ['First & Corresponding Author', 'IEEE Journal', 'CAS Q2', 'Published'],
+      meta: ['First Author', 'Corresponding Author', 'IEEE Journal', 'CAS Q2', 'Published'],
     },
     {
       id: 'iciea-2025',
@@ -331,9 +356,26 @@ export const PROFILE_EN = {
       meta: ['First Author', 'IEEE Conference', 'Oral Presentation'],
     },
   ] as PublicationItem[],
-  ongoingResearch: [
-    'Contributing as first author or co-author to two ongoing research projects targeting premier computer vision conferences such as CVPR.',
-  ],
+  submissions: [
+    {
+      id: 'bokehrelay',
+      authors: ['Yanze Wang', 'Ruixi Ji', 'Yihang Song'],
+      title: 'BokehRelay: Cross-Scene Bokeh Transfer from a Single Reference Photograph',
+      venue: 'CVPR 2027 Conference Submission',
+      year: '2026',
+      meta: ['First Author', 'Under Review'],
+      url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
+    },
+    {
+      id: 'pft3d',
+      authors: ['Yujia Zhang', 'Wei Chen', 'Yaochu Jin', 'Xinyu Li', 'Yanwei Zhang', 'Yanze Wang'],
+      title: 'PFT3D: Point Fusion Transformer for Incremental Multimodal 3D Semantic Perception',
+      venue: 'CVPR 2027 Conference Submission',
+      year: '2026',
+      meta: ['Co-author', 'Under Review'],
+      url: 'https://openreview.net/profile?id=%7EYanze_Wang8',
+    },
+  ] as PublicationItem[],
   projects: [
     {
       kind: 'National Project',
@@ -358,26 +400,27 @@ export const PROFILE_EN = {
     {
       year: '2025',
       title: 'Zhejiang Provincial Government Scholarship',
-      detail: 'Provincial Scholarship',
+      level: 'Provincial',
     },
     {
       year: '2025.02',
-      title: "COMAP's Mathematical Contest in Modeling (MCM/ICM), Honorable Mention",
-      detail: 'Team Leader',
+      title: "COMAP's Mathematical Contest in Modeling (MCM/ICM), Honorable Mention (Team Leader)",
+      level: 'International',
     },
     {
       year: '2024.09',
-      title: 'China Undergraduate Mathematical Contest in Modeling (CUMCM), National Second Prize',
-      detail: 'Team Leader',
+      title: 'China Undergraduate Mathematical Contest in Modeling (CUMCM), Second Prize (Team Leader)',
+      level: 'National',
     },
     {
       year: '2023 – 2027',
       title: 'Outstanding Student Cadre & Outstanding League Member',
-      detail: 'Zhejiang University of Technology',
+      level: 'University',
     },
     {
       year: '2023 – 2027',
-      title: 'Multiple Provincial & University Awards in Intelligent Robotics, Mathematical Modeling, and Software Engineering',
+      title: 'Multiple Awards in Intelligent Robotics, Mathematical Modeling, and Software Engineering',
+      level: 'Provincial / University',
     },
   ] as HonorItem[],
   exchanges: [
@@ -396,7 +439,7 @@ export const PROFILE_EN = {
       title: 'Oral Presentation at IEEE ICIEA 2025',
       detail: 'Presented first-authored conference paper on-site',
     },
-  ] as HonorItem[],
+  ] as ExchangeItem[],
   tools: [
     {
       slug: 'papermaster',

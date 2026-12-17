@@ -2,20 +2,28 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
 import { PROFILE_EN } from '../../data/profile';
+
+function isSelfAuthor(author: string): boolean {
+  return author.startsWith('Y. Wang') || author.startsWith('Yanze Wang');
+}
+
+function isAccentTag(tag: string): boolean {
+  return tag === 'First Author' || tag === 'Corresponding Author';
+}
 ---
 
 <BaseLayout lang="en" title={SITE.en.title} description={SITE.en.tagline}>
-  <!-- Masthead: Dedicated full-width name row, portrait aligned with labeled info block below -->
+  <!-- Masthead: Full-width name, 2 education rows paired cleanly with portrait, full-width 3-col contact strip below -->
   <header class="masthead">
     <div class="name-row">
-      <h1 class="serif">{PROFILE_EN.name}</h1>
+      <h1>{PROFILE_EN.name}</h1>
     </div>
 
-    <div class="masthead-body">
-      <dl class="info-table">
+    <div class="masthead-edu-wrap">
+      <dl class="edu-list">
         {PROFILE_EN.affiliations.map((aff) => (
-          <div class="info-row info-row-edu">
-            <dt class="info-key mono">{aff.years}</dt>
+          <div class="edu-row">
+            <dt class="edu-years mono">{aff.years}</dt>
             <dd class="edu-block">
               <div class="edu-line1">
                 <strong>{aff.institution}</strong>
@@ -37,53 +45,53 @@ import { PROFILE_EN } from '../../data/profile';
             </dd>
           </div>
         ))}
-
-        <div class="info-row">
-          <dt class="info-key">Email</dt>
-          <dd class="info-val">
-            <a href={`mailto:${SITE.email}`} class="text-link mono">{SITE.email}</a>
-          </dd>
-        </div>
-
-        <div class="info-row">
-          <dt class="info-key">GitHub</dt>
-          <dd class="info-val">
-            <a
-              href={SITE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-link mono"
-            >
-              github.com/{SITE.githubUsername}
-            </a>
-          </dd>
-        </div>
-
-        <div class="info-row">
-          <dt class="info-key">OpenReview</dt>
-          <dd class="info-val">
-            <a
-              href={SITE.openreviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-link mono"
-            >
-              openreview.net/{SITE.openreviewLabel}
-            </a>
-          </dd>
-        </div>
       </dl>
 
       <figure class="portrait-frame">
         <img
           src={SITE.avatar}
           alt={PROFILE_EN.name}
-          width="168"
-          height="224"
+          width="132"
+          height="176"
           loading="eager"
         />
       </figure>
     </div>
+
+    <dl class="contact-strip">
+      <div class="contact-cell">
+        <dt>Email</dt>
+        <dd>
+          <a href={`mailto:${SITE.email}`} class="text-link">{SITE.email}</a>
+        </dd>
+      </div>
+      <div class="contact-cell">
+        <dt>GitHub</dt>
+        <dd>
+          <a
+            href={SITE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            github.com/{SITE.githubUsername}
+          </a>
+        </dd>
+      </div>
+      <div class="contact-cell">
+        <dt>OpenReview</dt>
+        <dd>
+          <a
+            href={SITE.openreviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            openreview.net/{SITE.openreviewLabel}
+          </a>
+        </dd>
+      </div>
+    </dl>
   </header>
 
   <!-- 01 Biography -->
@@ -132,6 +140,7 @@ import { PROFILE_EN } from '../../data/profile';
       </a>
     </div>
 
+    <div class="pub-subhead">Published</div>
     <ol class="bib-list">
       {PROFILE_EN.publications.map((pub, idx) => (
         <li class="bib-row">
@@ -144,7 +153,7 @@ import { PROFILE_EN } from '../../data/profile';
             <p class="bib-cite">
               {pub.authors.map((author, aIdx) => (
                 <>
-                  {author.startsWith('Y. Wang') ? (
+                  {isSelfAuthor(author) ? (
                     <strong class="author-self">{author}</strong>
                   ) : (
                     author
@@ -158,7 +167,7 @@ import { PROFILE_EN } from '../../data/profile';
 
             <div class="bib-tags">
               {pub.meta.map((tag) => (
-                <span class:list={['tag', tag.includes('First') ? 'tag-accent' : '']}>{tag}</span>
+                <span class:list={['tag', isAccentTag(tag) ? 'tag-accent' : '']}>{tag}</span>
               ))}
             </div>
           </div>
@@ -166,10 +175,50 @@ import { PROFILE_EN } from '../../data/profile';
       ))}
     </ol>
 
-    <div class="ongoing-note">
-      <span class="tag tag-accent">Ongoing</span>
-      <span>{PROFILE_EN.ongoingResearch[0]}</span>
-    </div>
+    <div class="pub-subhead pub-subhead-gap">Under Review</div>
+    <ol class="bib-list">
+      {PROFILE_EN.submissions.map((pub, idx) => (
+        <li class="bib-row">
+          <div class="bib-left mono">
+            <span class="bib-num">[{String(PROFILE_EN.publications.length + idx + 1).padStart(2, '0')}]</span>
+            <span class="bib-year">{pub.year}</span>
+          </div>
+
+          <div class="bib-body">
+            <p class="bib-cite">
+              {pub.authors.map((author, aIdx) => (
+                <>
+                  {isSelfAuthor(author) ? (
+                    <strong class="author-self">{author}</strong>
+                  ) : (
+                    author
+                  )}
+                  {aIdx < pub.authors.length - 1 ? ', ' : ', '}
+                </>
+              ))}
+              “<span class="bib-title">{pub.title}</span>,”{' '}
+              <em class="bib-venue">{pub.venue}</em>.
+            </p>
+
+            <div class="bib-tags">
+              {pub.meta.map((tag) => (
+                <span class:list={['tag', isAccentTag(tag) ? 'tag-accent' : '']}>{tag}</span>
+              ))}
+              {pub.url && (
+                <a
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tag tag-link"
+                >
+                  OpenReview ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <!-- 04 Projects & Patent -->
@@ -211,14 +260,12 @@ import { PROFILE_EN } from '../../data/profile';
       </h2>
     </div>
 
-    <ul class="ledger-list">
+    <ul class="honor-list">
       {PROFILE_EN.honors.map((item) => (
-        <li>
+        <li class="honor-row">
           <span class="ledger-year mono">{item.year}</span>
-          <div class="ledger-text">
-            <span class="ledger-name">{item.title}</span>
-            {item.detail && <span class="ledger-note"> · {item.detail}</span>}
-          </div>
+          <span class="honor-title">{item.title}</span>
+          <span class="honor-level">{item.level}</span>
         </li>
       ))}
     </ul>
@@ -289,92 +336,74 @@ import { PROFILE_EN } from '../../data/profile';
 
 <style>
   .masthead {
-    padding-bottom: 36px;
+    padding-bottom: 34px;
   }
 
   .name-row {
-    padding-bottom: 18px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 20px;
   }
 
   .name-row h1 {
     margin: 0;
-    font-size: clamp(2.1rem, 4.2vw, 2.7rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
+    font-size: clamp(1.95rem, 3.8vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
   }
 
-  .masthead-body {
+  .masthead-edu-wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 168px;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    gap: 28px;
     align-items: center;
   }
 
-  .info-table {
+  .edu-list {
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
   }
 
-  .info-row {
+  .edu-row {
     display: grid;
     grid-template-columns: 92px minmax(0, 1fr);
     gap: 14px;
-    align-items: baseline;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .info-row:first-child {
-    padding-top: 2px;
-  }
-
-  .info-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 2px;
-  }
-
-  .info-row-edu {
     align-items: start;
-    padding: 11px 0;
   }
 
-  .info-key {
+  .edu-years {
     font-size: 0.78rem;
     color: var(--accent);
     font-weight: 500;
+    padding-top: 2px;
     white-space: nowrap;
-  }
-
-  .info-val {
-    margin: 0;
-    font-size: 0.86rem;
-    color: var(--ink-muted);
   }
 
   .edu-block {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
   .edu-line1 {
-    font-size: 0.93rem;
+    font-size: 0.94rem;
     color: var(--ink);
   }
 
   .edu-line2,
   .edu-line3 {
-    font-size: 0.83rem;
+    font-size: 0.84rem;
     color: var(--ink-faint);
     line-height: 1.5;
   }
 
   .portrait-frame {
     margin: 0;
-    padding: 4px;
+    padding: 3px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: #ffffff;
@@ -395,6 +424,27 @@ import { PROFILE_EN } from '../../data/profile';
 
   :global(:root[data-theme="dark"]) .portrait-frame img {
     filter: brightness(0.9) contrast(1.03);
+  }
+
+  .contact-strip {
+    margin: 22px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .contact-cell dt {
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+
+  .contact-cell dd {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink);
   }
 
   .bio-paragraph {
@@ -437,7 +487,7 @@ import { PROFILE_EN } from '../../data/profile';
   .int-body h3 {
     margin: 0 0 4px;
     font-size: 0.97rem;
-    font-weight: 650;
+    font-weight: 600;
     color: var(--ink);
   }
 
@@ -446,6 +496,19 @@ import { PROFILE_EN } from '../../data/profile';
     font-size: 0.89rem;
     color: var(--ink-muted);
     line-height: 1.68;
+  }
+
+  .pub-subhead {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .pub-subhead-gap {
+    margin-top: 24px;
   }
 
   .bib-list {
@@ -458,12 +521,16 @@ import { PROFILE_EN } from '../../data/profile';
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);
     gap: 16px;
-    padding: 18px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
 
   .bib-row:first-child {
-    padding-top: 2px;
+    padding-top: 4px;
+  }
+
+  .bib-row:last-child {
+    border-bottom: 0;
   }
 
   .bib-left {
@@ -492,8 +559,10 @@ import { PROFILE_EN } from '../../data/profile';
 
   .author-self {
     color: var(--ink);
-    font-weight: 650;
-    border-bottom: 1px solid var(--accent-line);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+    text-underline-offset: 3px;
   }
 
   .bib-title {
@@ -512,13 +581,13 @@ import { PROFILE_EN } from '../../data/profile';
     gap: 6px;
   }
 
-  .ongoing-note {
-    margin-top: 18px;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-size: 0.9rem;
-    color: var(--ink-muted);
+  .tag-link {
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .tag-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .index-table {
@@ -572,6 +641,42 @@ import { PROFILE_EN } from '../../data/profile';
     color: var(--ink-muted);
   }
 
+  .honor-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .honor-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+
+  .honor-row:first-child {
+    padding-top: 2px;
+  }
+
+  .honor-row:last-child {
+    border-bottom: 0;
+  }
+
+  .honor-title {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .honor-level {
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    text-align: right;
+    white-space: nowrap;
+  }
+
   .ledger-list {
     list-style: none;
     margin: 0;
@@ -605,11 +710,6 @@ import { PROFILE_EN } from '../../data/profile';
   .ledger-name {
     color: var(--ink);
     font-weight: 500;
-  }
-
-  .ledger-note {
-    color: var(--ink-faint);
-    font-size: 0.85rem;
   }
 
   .ledger-sub {
@@ -666,7 +766,7 @@ import { PROFILE_EN } from '../../data/profile';
 
   .tr-name {
     font-size: 0.98rem;
-    font-weight: 650;
+    font-weight: 600;
     color: var(--ink);
     transition: color 180ms var(--ease);
   }
@@ -714,14 +814,24 @@ import { PROFILE_EN } from '../../data/profile';
   }
 
   @media (max-width: 760px) {
-    .masthead-body {
+    .masthead-edu-wrap {
       grid-template-columns: 1fr;
       gap: 20px;
     }
 
     .portrait-frame {
       order: -1;
-      width: 124px;
+      width: 118px;
+    }
+
+    .edu-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    .contact-strip {
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
     .bib-row,
@@ -729,6 +839,15 @@ import { PROFILE_EN } from '../../data/profile';
     .ledger-list li {
       grid-template-columns: 1fr;
       gap: 4px;
+    }
+
+    .honor-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 12px;
+    }
+
+    .honor-row .ledger-year {
+      grid-column: 1 / -1;
     }
 
     .tool-row {

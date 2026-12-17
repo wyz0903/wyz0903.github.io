@@ -15,11 +15,10 @@
 
   --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --sidebar-w: 244px;
+  --sidebar-w: 236px;
 
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --font-serif: "Newsreader", Georgia, "Songti SC", "STSong", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root[data-theme="dark"] {
@@ -82,11 +81,7 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
-.serif {
-  font-family: var(--font-serif);
-}
-
-/* Editorial two-column page shell: fixed/sticky left rail + open content stream */
+/* Editorial two-column page shell */
 .shell {
   max-width: 1140px;
   margin: 0 auto;
@@ -100,10 +95,9 @@ img {
 .content-column {
   min-width: 0;
   max-width: 780px;
-  padding: 56px 0 72px;
+  padding: 56px 0 80px;
 }
 
-/* Subtle architectural entrance — no bounce */
 @keyframes editorial-in {
   from {
     opacity: 0;
@@ -116,7 +110,7 @@ img {
 }
 
 .reveal {
-  animation: editorial-in 260ms var(--ease) both;
+  animation: editorial-in 240ms var(--ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -128,32 +122,34 @@ img {
   }
 }
 
-/* Inline editorial link with crisp bottom rule sweep */
+/* Quiet hover-only links — no permanent underline clashing with hairline rules */
 .text-link {
   color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 1px;
-  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+  text-decoration: none;
+  transition: color 160ms var(--ease);
 }
 
 .text-link:hover {
   color: var(--accent);
-  border-color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .accent-link {
   color: var(--accent);
-  border-bottom: 1px solid var(--accent-line);
-  padding-bottom: 1px;
-  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+  text-decoration: none;
+  transition: color 160ms var(--ease);
 }
 
 .accent-link:hover {
   color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-/* Clean flat action buttons — no shadows, no gradients, uniform 4px radius */
+/* Flat action buttons */
 .action-btn {
   display: inline-flex;
   align-items: center;
@@ -161,7 +157,7 @@ img {
   padding: 8px 15px;
   border-radius: var(--radius);
   font-size: 0.88rem;
-  font-weight: 550;
+  font-weight: 500;
   line-height: 1.25;
   border: 1px solid var(--line-strong);
   background: transparent;
@@ -192,7 +188,7 @@ img {
 
 /* Section heading structure */
 .sec {
-  padding: 44px 0;
+  padding: 40px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -201,15 +197,15 @@ img {
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   flex-wrap: wrap;
 }
 
 .sec-title {
   margin: 0;
-  font-size: 1.22rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
@@ -221,14 +217,6 @@ img {
   font-weight: 500;
   color: var(--accent);
   letter-spacing: 0;
-}
-
-.sec-en {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.96rem;
-  color: var(--ink-faint);
 }
 
 .sec-more {
@@ -253,13 +241,13 @@ img {
   transform: translateX(3px);
 }
 
-/* Typographic tag (plain hairline, no colorful pill confetti) */
+/* Typographic tag */
 .tag {
   display: inline-flex;
   align-items: center;
   padding: 1px 7px;
   border-radius: 2px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--ink-muted);
   border: 1px solid var(--line);
@@ -273,7 +261,7 @@ img {
   background: var(--accent-soft);
 }
 
-/* Markdown Prose (Editorial typography, no boxes) */
+/* Markdown Prose */
 .prose {
   font-size: 0.96rem;
   line-height: 1.82;
@@ -284,8 +272,8 @@ img {
   margin: 2.2rem 0 0.9rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.12rem;
+  font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
@@ -298,8 +286,8 @@ img {
 
 .prose h3 {
   margin: 1.4rem 0 0.55rem;
-  font-size: 1rem;
-  font-weight: 650;
+  font-size: 0.98rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -324,7 +312,8 @@ img {
 
 .prose a {
   color: var(--accent);
-  border-bottom: 1px solid var(--accent-line);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .prose code {
@@ -398,6 +387,6 @@ img {
   }
 
   .sec {
-    padding: 34px 0;
+    padding: 32px 0;
   }
 }

@@ -1,6 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { PROFILE_EN } from '../../data/profile';
+
+function isSelfAuthor(author: string): boolean {
+  return author.startsWith('Y. Wang') || author.startsWith('Yanze Wang');
+}
+
+function isAccentTag(tag: string): boolean {
+  return tag === 'First Author' || tag === 'Corresponding Author';
+}
 ---
 
 <BaseLayout lang="en" title="Publications" description="Academic publications and patent by Yanze Wang">
@@ -8,13 +16,13 @@ import { PROFILE_EN } from '../../data/profile';
     <div class="page-kicker mono">02 / PUBLICATIONS</div>
     <h1>Publications &amp; Patent</h1>
     <p class="page-lead">
-      Published IEEE journal and conference papers, ongoing research works, and invention patent.
+      Published IEEE journal and conference papers, manuscripts under review, and invention patent.
     </p>
   </header>
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">Published Papers</h2>
+      <h2 class="sec-title">Published</h2>
     </div>
 
     <ol class="pub-list">
@@ -30,11 +38,7 @@ import { PROFILE_EN } from '../../data/profile';
             <p class="pub-authors">
               {pub.authors.map((author, aIdx) => (
                 <>
-                  {author.startsWith('Y. Wang') ? (
-                    <strong class="self">{author}</strong>
-                  ) : (
-                    author
-                  )}
+                  {isSelfAuthor(author) ? <strong class="self">{author}</strong> : author}
                   {aIdx < pub.authors.length - 1 ? ', ' : ''}
                 </>
               ))}
@@ -45,7 +49,7 @@ import { PROFILE_EN } from '../../data/profile';
 
             <div class="pub-tags">
               {pub.meta.map((tag) => (
-                <span class:list={['tag', tag.includes('First') ? 'tag-accent' : '']}>{tag}</span>
+                <span class:list={['tag', isAccentTag(tag) ? 'tag-accent' : '']}>{tag}</span>
               ))}
             </div>
           </div>
@@ -56,14 +60,45 @@ import { PROFILE_EN } from '../../data/profile';
 
   <section class="sec">
     <div class="sec-head">
-      <h2 class="sec-title">Ongoing Research</h2>
+      <h2 class="sec-title">Under Review</h2>
     </div>
 
-    <ul class="plain-list">
-      {PROFILE_EN.ongoingResearch.map((item) => (
-        <li>{item}</li>
+    <ol class="pub-list">
+      {PROFILE_EN.submissions.map((pub, idx) => (
+        <li class="pub-entry">
+          <div class="pub-rail mono">
+            <span class="pub-idx">[{String(PROFILE_EN.publications.length + idx + 1).padStart(2, '0')}]</span>
+            <span class="pub-yr">{pub.year}</span>
+          </div>
+
+          <div class="pub-main">
+            <h3 class="pub-title">{pub.title}</h3>
+            <p class="pub-authors">
+              {pub.authors.map((author, aIdx) => (
+                <>
+                  {isSelfAuthor(author) ? <strong class="self">{author}</strong> : author}
+                  {aIdx < pub.authors.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+            <p class="pub-venue">
+              <em>{pub.venue}</em>.
+            </p>
+
+            <div class="pub-tags">
+              {pub.meta.map((tag) => (
+                <span class:list={['tag', isAccentTag(tag) ? 'tag-accent' : '']}>{tag}</span>
+              ))}
+              {pub.url && (
+                <a href={pub.url} target="_blank" rel="noopener noreferrer" class="tag tag-link">
+                  OpenReview ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </li>
       ))}
-    </ul>
+    </ol>
   </section>
 
   <section class="sec">
@@ -151,7 +186,7 @@ import { PROFILE_EN } from '../../data/profile';
   .pub-title {
     margin: 0 0 6px;
     font-size: 1.02rem;
-    font-weight: 650;
+    font-weight: 600;
     line-height: 1.48;
     color: var(--ink);
   }
@@ -164,8 +199,10 @@ import { PROFILE_EN } from '../../data/profile';
 
   .pub-authors .self {
     color: var(--ink);
-    font-weight: 650;
-    border-bottom: 1px solid var(--accent-line);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+    text-underline-offset: 3px;
   }
 
   .pub-venue {
@@ -178,6 +215,15 @@ import { PROFILE_EN } from '../../data/profile';
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+  }
+
+  .tag-link {
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .tag-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .plain-list {

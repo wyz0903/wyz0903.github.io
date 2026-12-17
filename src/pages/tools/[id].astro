@@ -39,7 +39,9 @@ const issuesUrl = data.githubRepo ? `${repoUrl}/issues` : '';
     <header class="tool-head">
       <div class="tool-title-line">
         <h1>{data.title}</h1>
-        {data.subtitle && <span class="tool-subtitle">{data.subtitle}</span>}
+        {data.platforms.map((platform) => (
+          <span class="tag">{platform}</span>
+        ))}
       </div>
       <p class="tool-lead">{data.tagline}</p>
 

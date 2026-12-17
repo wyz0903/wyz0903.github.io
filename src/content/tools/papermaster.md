@@ -1,7 +1,6 @@
 ---
 title: "PaperMaster"
-subtitle: "科研文献库"
-tagline: "面向科研智能体与本地文献库的论文管理工具，集 SQLite 文献库、物理页证据核对、分析留存与 Agent Skill 于一体。"
+tagline: "本地科研文献库与证据核对工具，支持 PDF 物理页检索、精读留存与智能体技能联动。"
 description: "PaperMaster 将论文原文、物理页文本与个人精读分析统一管理在本地文献库中，同时提供中文 Electron 桌面端与 CLI / Agent Skill。"
 version: "v0.9.1"
 updatedAt: 2026-12-03

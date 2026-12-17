@@ -1,7 +1,6 @@
 ---
 title: "PromptMaster"
-subtitle: "悬浮提示词整理工具"
-tagline: "Windows x64 悬浮球式轻量提示词整理工具，Alt+P 一键唤起，草稿速整、差异对比、内置 222 条科研/开发/写作词库。"
+tagline: "桌面悬浮球式提示词整理工具，Alt+P 一键唤起，支持草稿差异对比与 222 条科研词库。"
 description: "PromptMaster 是一款常驻托盘与悬浮球的轻量提示词整理桌面工具，帮助快速把零散想法整理为结构清晰的提示词。"
 version: "v0.9.0"
 updatedAt: 2026-12-13

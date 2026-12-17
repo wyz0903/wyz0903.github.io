@@ -99,18 +99,18 @@ export const PROFILE_ZH = {
   researchInterests: [
     {
       index: '01',
-      title: '无人系统安全与异常检测',
-      desc: '移动机器人、无人驾驶车辆与网联系统的未知传感器攻击检测、分布外异常识别与控制安全。',
+      title: '无人系统异常检测和容错控制',
+      desc: '面向移动机器人、无人驾驶车辆与网联系统的未知传感器攻击检测、分布外异常识别与容错安全控制。',
     },
     {
       index: '02',
-      title: '具身智能与多智能体自主系统',
-      desc: '面向复杂作业环境的具身智能、空间机器人与多无人装备协同控制及资源优化。',
+      title: '空间机器人控制和具身智能',
+      desc: '面向空间机器人动力学建模、运动控制及具身智能感知与决策方法研究。',
     },
     {
       index: '03',
       title: '计算机视觉与计算摄影',
-      desc: '跨场景散景迁移、图像合成、多模态三维语义感知与物理域对抗鲁棒性研究。',
+      desc: '跨场景散景迁移、图像合成与增量式多模态三维语义感知研究。',
     },
   ] as ResearchInterestItem[],
   education: [
@@ -285,18 +285,18 @@ export const PROFILE_EN = {
   researchInterests: [
     {
       index: '01',
-      title: 'Autonomous Systems Security & Sensor Attack Detection',
-      desc: 'Unknown sensor attack detection, out-of-distribution anomaly identification, and control security for mobile robots and autonomous vehicles.',
+      title: 'Anomaly Detection and Fault-Tolerant Control for Unmanned Systems',
+      desc: 'Unknown sensor attack detection, out-of-distribution anomaly identification, and fault-tolerant control for mobile robots and autonomous vehicles.',
     },
     {
       index: '02',
-      title: 'Embodied Intelligence & Multi-Agent Autonomous Systems',
-      desc: 'Embodied intelligence, space robotics, cooperative control, and joint resource optimization for multi-agent autonomous systems.',
+      title: 'Space Robotics Control and Embodied Intelligence',
+      desc: 'Dynamics modeling, motion control, and embodied perception-and-decision methods for space robotic systems.',
     },
     {
       index: '03',
-      title: 'Computer Vision & Computational Photography',
-      desc: 'Cross-scene bokeh transfer, image synthesis, incremental multimodal 3D semantic perception, and physical-domain adversarial robustness.',
+      title: 'Computer Vision and Computational Photography',
+      desc: 'Cross-scene bokeh transfer, image synthesis, and incremental multimodal 3D semantic perception.',
     },
   ] as ResearchInterestItem[],
   education: [
@@ -444,8 +444,8 @@ export const PROFILE_EN = {
     {
       slug: 'papermaster',
       title: 'PaperMaster',
-      subtitle: 'Local Literature Database',
-      tagline: 'Local SQLite literature database with immutable PDF storage, physical-page evidence retrieval, Electron desktop UI, and research agent skill.',
+      subtitle: '',
+      tagline: 'Local literature database for PDF physical-page search, analysis notes, and research agent skills.',
       category: 'Literature',
       platforms: ['Windows'],
       version: 'v0.9.1',
@@ -457,8 +457,8 @@ export const PROFILE_EN = {
     {
       slug: 'revisemaster',
       title: 'ReviseMaster',
-      subtitle: 'LaTeX & PDF Review Workbench',
-      tagline: 'Local Windows x64 workbench for LaTeX authoring, compiled PDF review, built-in Git revision tracking, and agent connector workflows.',
+      subtitle: '',
+      tagline: 'Local LaTeX authoring and compiled PDF review workbench with built-in Git tracking and agent skills.',
       category: 'Writing',
       platforms: ['Windows'],
       version: 'v1.0.2',
@@ -470,8 +470,8 @@ export const PROFILE_EN = {
     {
       slug: 'pptmaster',
       title: 'PPTMaster',
-      subtitle: 'PowerPoint Scientific Figure Toolchain',
-      tagline: 'CLI-and-skill-first PowerPoint toolchain (pptm) for native vector scientific diagrams with MSAGL layout, orthogonal routing, manual-edit sync, and 600 dpi export.',
+      subtitle: '',
+      tagline: 'Agent-first PowerPoint native figure toolchain with auto-layout, manual-edit sync, and 600 dpi export.',
       category: 'Figures',
       platforms: ['Windows'],
       version: 'v0.1.0',
@@ -483,8 +483,8 @@ export const PROFILE_EN = {
     {
       slug: 'promptmaster',
       title: 'PromptMaster',
-      subtitle: 'Floating Prompt Workbench',
-      tagline: 'Lightweight Windows floating prompt organizer (Alt+P) with diff review, encrypted local API key storage, and 222 built-in research & engineering templates.',
+      subtitle: '',
+      tagline: 'Floating prompt organizer triggered by Alt+P with diff comparison and 222 built-in research templates.',
       category: 'Utility',
       platforms: ['Windows'],
       version: 'v0.9.0',
@@ -496,8 +496,8 @@ export const PROFILE_EN = {
     {
       slug: 'readingmaster',
       title: 'ShanYe (ReadingMaster)',
-      subtitle: 'Offline TXT Reader',
-      tagline: 'Minimal offline Android TXT reader (~72 KB) with zero ads, zero network permission, multi-encoding auto-detection, custom fonts, and five paper palettes.',
+      subtitle: '',
+      tagline: 'Minimal offline TXT reader (~72 KB) with no ads, no network permission, and multi-encoding support.',
       category: 'Reading',
       platforms: ['Android'],
       version: 'v1.0.0',

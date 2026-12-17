@@ -1,7 +1,6 @@
 ---
 title: "PPTMaster"
-subtitle: "PowerPoint 科研绘图工具链"
-tagline: "面向智能体的 PowerPoint 科研图形工具链（pptm），覆盖描述、原生矢量图形、截图审查、手改同步与 600 dpi 导出。"
+tagline: "面向智能体的 PowerPoint 原生科研绘图工具链，支持自动布局、手改同步与 600 dpi 导出。"
 description: "PPTMaster 是 CLI + Skill 优先的 PowerPoint 科研绘图工具链，支持流程图、方法总览图与系统架构图的自动化绘制与增量迭代。"
 version: "v0.1.0"
 updatedAt: 2026-12-07

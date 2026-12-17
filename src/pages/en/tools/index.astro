@@ -54,13 +54,13 @@ const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
           <div class="ci-body">
             <div class="ci-head">
               <span class="ci-title">{tool.title}</span>
-              <span class="ci-sub">{tool.subtitle}</span>
+              {tool.platforms.map((platform) => (
+                <span class="tag">{platform}</span>
+              ))}
               <span class="tag">{tool.category}</span>
             </div>
             <p class="ci-desc">{tool.tagline}</p>
             <div class="ci-foot mono">
-              <span>{tool.platforms.join(' / ')}</span>
-              <span class="sep">·</span>
               <span>{tool.version}</span>
               <span class="sep">·</span>
               <span>{tool.status}</span>
@@ -274,21 +274,16 @@ const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
 
   .ci-head {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 6px;
   }
 
   .ci-title {
-    font-size: 1.05rem;
-    font-weight: 650;
+    font-size: 1.04rem;
+    font-weight: 600;
     color: var(--ink);
-  }
-
-  .ci-sub {
-    font-size: 0.85rem;
-    color: var(--ink-faint);
   }
 
   .ci-desc {
@@ -296,6 +291,7 @@ const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
     font-size: 0.9rem;
     color: var(--ink-muted);
     line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .ci-foot {

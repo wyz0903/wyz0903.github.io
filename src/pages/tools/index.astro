@@ -67,13 +67,13 @@ const statusLabel = {
             <div class="ci-body">
               <div class="ci-head">
                 <span class="ci-title">{tool.data.title}</span>
-                {tool.data.subtitle && <span class="ci-sub">{tool.data.subtitle}</span>}
+                {tool.data.platforms.map((platform) => (
+                  <span class="tag">{platform}</span>
+                ))}
                 <span class="tag">{tool.data.category}</span>
               </div>
               <p class="ci-desc">{tool.data.tagline}</p>
               <div class="ci-foot mono">
-                <span>{tool.data.platforms.join(' / ')}</span>
-                <span class="sep">·</span>
                 <span>{tool.data.version}</span>
                 <span class="sep">·</span>
                 <span>{statusLabel[tool.data.status]}</span>
@@ -296,15 +296,15 @@ const statusLabel = {
 
   .ci-head {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 6px;
   }
 
   .ci-title {
-    font-size: 1.06rem;
-    font-weight: 650;
+    font-size: 1.04rem;
+    font-weight: 600;
     color: var(--ink);
     transition: color 180ms var(--ease);
   }
@@ -313,16 +313,12 @@ const statusLabel = {
     color: var(--accent);
   }
 
-  .ci-sub {
-    font-size: 0.85rem;
-    color: var(--ink-faint);
-  }
-
   .ci-desc {
     margin: 0 0 10px;
     font-size: 0.9rem;
     color: var(--ink-muted);
     line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .ci-foot {

@@ -1,7 +1,6 @@
 ---
 title: "ReviseMaster"
-subtitle: "LaTeX 审阅修订工作台"
-tagline: "本地 Windows x64 LaTeX 论文写作与编译 PDF 审阅对比工作台，内置 Git 版本管理与智能体协作能力。"
+tagline: "本地 LaTeX 论文写作与编译 PDF 审阅修订工作台，内置 Git 版本管理与智能体协作。"
 description: "ReviseMaster 是一款本地 LaTeX 论文编写与 PDF 修订审阅桌面软件，集成代码编辑、PDF 双向对照、Git 历史管理与 Agent Skill。"
 version: "v1.0.2"
 updatedAt: 2026-12-12

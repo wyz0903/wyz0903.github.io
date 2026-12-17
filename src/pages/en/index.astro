@@ -20,10 +20,19 @@ function isAccentTag(tag: string): boolean {
     </div>
 
     <div class="masthead-edu-wrap">
+      <figure class="portrait-frame">
+        <img
+          src={SITE.avatar}
+          alt={PROFILE_EN.name}
+          width="132"
+          height="176"
+          loading="eager"
+        />
+      </figure>
+
       <dl class="edu-list">
         {PROFILE_EN.affiliations.map((aff) => (
           <div class="edu-row">
-            <dt class="edu-years mono">{aff.years}</dt>
             <dd class="edu-block">
               <div class="edu-line1">
                 <strong>{aff.institution}</strong>
@@ -43,19 +52,10 @@ function isAccentTag(tag: string): boolean {
                 </a>
               </div>
             </dd>
+            <dt class="edu-years mono">{aff.years}</dt>
           </div>
         ))}
       </dl>
-
-      <figure class="portrait-frame">
-        <img
-          src={SITE.avatar}
-          alt={PROFILE_EN.name}
-          width="132"
-          height="176"
-          loading="eager"
-        />
-      </figure>
     </div>
 
     <dl class="contact-strip">
@@ -318,14 +318,13 @@ function isAccentTag(tag: string): boolean {
             <div class="tr-main">
               <div class="tr-title-line">
                 <span class="tr-name">{tool.title}</span>
-                <span class="tr-sub">{tool.subtitle}</span>
+                {tool.platforms.map((platform) => (
+                  <span class="tag">{platform}</span>
+                ))}
               </div>
               <p class="tr-desc">{tool.tagline}</p>
             </div>
-            <div class="tr-meta mono">
-              <span class="tr-platform">{tool.platforms.join(' / ')}</span>
-              <span class="tr-ver">{tool.version}</span>
-            </div>
+            <span class="tr-ver mono">{tool.version}</span>
             <span class="tr-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -355,7 +354,7 @@ function isAccentTag(tag: string): boolean {
 
   .masthead-edu-wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 132px;
+    grid-template-columns: 132px minmax(0, 1fr);
     gap: 28px;
     align-items: center;
   }
@@ -369,8 +368,8 @@ function isAccentTag(tag: string): boolean {
 
   .edu-row {
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
     align-items: start;
   }
 
@@ -380,6 +379,7 @@ function isAccentTag(tag: string): boolean {
     font-weight: 500;
     padding-top: 2px;
     white-space: nowrap;
+    text-align: right;
   }
 
   .edu-block {
@@ -734,8 +734,8 @@ function isAccentTag(tag: string): boolean {
 
   .tool-row {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) auto 20px;
-    gap: 16px;
+    grid-template-columns: 34px minmax(0, 1fr) 62px 20px;
+    gap: 14px;
     align-items: center;
     padding: 18px 8px;
     border-bottom: 1px solid var(--line);
@@ -758,10 +758,10 @@ function isAccentTag(tag: string): boolean {
 
   .tr-title-line {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 3px;
+    margin-bottom: 5px;
   }
 
   .tr-name {
@@ -775,30 +775,19 @@ function isAccentTag(tag: string): boolean {
     color: var(--accent);
   }
 
-  .tr-sub {
-    font-size: 0.82rem;
-    color: var(--ink-faint);
-  }
-
   .tr-desc {
     margin: 0;
-    font-size: 0.86rem;
+    font-size: 0.87rem;
     color: var(--ink-muted);
-    line-height: 1.55;
-  }
-
-  .tr-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    font-size: 0.75rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
 
   .tr-ver {
-    color: var(--ink-muted);
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    text-align: right;
+    white-space: nowrap;
   }
 
   .tr-arrow {
@@ -820,13 +809,17 @@ function isAccentTag(tag: string): boolean {
     }
 
     .portrait-frame {
-      order: -1;
       width: 118px;
     }
 
     .edu-row {
       grid-template-columns: 1fr;
       gap: 4px;
+    }
+
+    .edu-years {
+      text-align: left;
+      order: -1;
     }
 
     .contact-strip {
@@ -855,7 +848,7 @@ function isAccentTag(tag: string): boolean {
       gap: 10px;
     }
 
-    .tr-meta {
+    .tr-ver {
       display: none;
     }
   }

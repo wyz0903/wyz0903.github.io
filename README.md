@@ -21,11 +21,18 @@ npm run preview  # 预览构建产物
 - 中文软件详情页结构化数据：编辑 `src/content/tools/<id>.md`
 - 软件界面预览图与演示命令：将截图放入 `public/previews/<id>/` 并在 `src/data/previews.ts` 中配置
 
-### 3. 发布软件新版本
-所有软件发行包均托管在对应开源仓库的 **GitHub Releases**，本站通过 `src/data/releases.json` 统一同步版本号、下载链接与 SHA-256 校验值。可运行同步脚本自动更新：
+### 3. 发布软件新版本与同步本地技能
+所有软件发行包均托管在对应开源仓库的 **GitHub Releases**，本站通过 `src/data/releases.json` 统一同步版本号、下载链接与 SHA-256 校验值。日常版本维护可直接使用以下脚本：
 
 ```powershell
-.\scripts\publish-release.ps1 -Tool papermaster -Version 0.9.3
+# 1) 一键同步某款软件仓库内的全部版本号文件（package.json / lock / pyproject / skill）
+.\scripts\bump-version.ps1 -Tool revisemaster -Version 1.1.1
+
+# 2) 构建安装包后发布 GitHub Release 并同步 src/data/releases.json
+.\scripts\publish-release.ps1 -Tool papermaster -Version 0.10.1 -Files @('...')
+
+# 3) 仅在 skill 协议或 CLI 命令变更时，一键同步本机 Claude Code / Codex / Antigravity 技能副本
+.\scripts\sync-skills.ps1
 ```
 
 ### 4. 自动上线

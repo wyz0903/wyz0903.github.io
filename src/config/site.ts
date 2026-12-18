@@ -12,8 +12,6 @@ export const SITE = {
   githubUrl: 'https://github.com/wyz0903',
   openreviewLabel: '~Yanze_Wang8',
   openreviewUrl: 'https://openreview.net/profile?id=%7EYanze_Wang8',
-  tangUrl: 'http://www.ytangecust.com/index.html',
-  zhangUrl: 'https://homepage.zjut.edu.cn/danzhang',
   avatar: '/avatar.jpg',
   zh: {
     title: '王彦泽',

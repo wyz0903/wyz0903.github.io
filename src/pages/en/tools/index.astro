@@ -7,6 +7,11 @@ import { PREVIEWS } from '../../../data/previews';
 
 const tools = PROFILE_EN.tools;
 const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
+const TOOL_ICONS: Record<string, string> = {
+  papermaster: '/icons/papermaster.svg',
+  revisemaster: '/icons/revisemaster.svg',
+  promptmaster: '/icons/promptmaster.svg',
+};
 ---
 
 <BaseLayout lang="en" title="Software" description="Master Series open-source software showcase, previews, and downloads">
@@ -46,6 +51,9 @@ const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
         <section class="showcase-item" id={tool.slug} data-platforms={tool.platforms.join(',')}>
           <div class="sc-head">
             <div class="sc-title-group">
+              {TOOL_ICONS[tool.slug] && (
+                <img src={TOOL_ICONS[tool.slug]} alt="" class="sc-brand-icon" width="24" height="24" loading="lazy" />
+              )}
               <h2>
                 <a href={`/en/tools/${tool.slug}/`} class="sc-title-link">{tool.title}</a>
               </h2>
@@ -223,6 +231,17 @@ const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .sc-brand-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    flex: none;
+  }
+
+  :global(:root[data-theme="dark"]) .sc-brand-icon {
+    box-shadow: 0 0 0 1px rgba(232, 238, 245, 0.16);
   }
 
   .sc-title-group h2 {

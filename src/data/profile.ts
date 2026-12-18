@@ -359,14 +359,24 @@ export const PROFILE_EN = {
         'Authoritative local SQLite database paired with immutable PDF storage shared across multiple research projects.',
         'Supports phrase search, bibliographic field filtering, and physical-page evidence ranking across desktop UI and CLI.',
         'Bundles a research agent skill for literature reviews, related work checks, novelty verification, and citation auditing.',
+        'Unified Cool Slate Studio design language with Botanical Pine accents and Light / Dark / Follow System theme switching.',
         'Includes built-in library diagnostics, consistent snapshot backups, and restore commands for long-term maintenance.',
       ],
       usage: [
-        'Environment: Windows 10 / 11 (64-bit). Extract the release archive and run PaperMaster.exe directly.',
-        'In-App Updates: Choose "Check for Updates" in the desktop menu to query GitHub Releases and download verified packages.',
+        'Environment: Windows 10 / 11 (64-bit). Run the Windows installer (`PaperMaster-0.10.0-win-x64-setup.exe`, supports custom install directory and preserves your local library across upgrades).',
+        'In-App Updates: Choose "Check for Updates" in the desktop menu to query GitHub Releases and download verified installers.',
         'Agent Update Discovery: Run `papermaster check-update` from the CLI for structured version status, enabling AI agents to detect desktop and skill updates automatically.',
       ],
       changelog: [
+        {
+          version: 'v0.10.0',
+          date: '2026-12-18',
+          notes: [
+            'Unified the Master Series Cool Slate Studio visual design language with Botanical Pine accents and the new `Pa.` brand mark.',
+            'Added Light / Dark / Follow System theme switching with persisted preferences and flash-free startup.',
+            'Migrated Windows distribution to a native NSIS local installer (discontinuing zip portable archives) while preserving local libraries.',
+          ],
+        },
         {
           version: 'v0.9.2',
           date: '2026-12-17',
@@ -391,13 +401,23 @@ export const PROFILE_EN = {
         'Bundles a portable Git runtime to track every revision round and compare manuscript edits locally.',
         'Provides TeX environment detection and setup, plus optional integration with a local PaperMaster library.',
         'Includes an Agent panel to install the connector skill so AI agents can collaborate cleanly on revisions.',
+        'Features the unified Master Series Cool Slate Studio interface with Academic Cobalt accents and full Light / Dark / Follow System theme switching.',
       ],
       usage: [
-        'Environment: Windows 10 / 11 (64-bit). Run the portable executable directly and select or configure a local TeX distribution on first launch.',
-        'In-App Updates: Click "Check for Updates" in the workbench or system tray to check GitHub Releases and download verified updates.',
+        'Environment: Windows 10 / 11 (64-bit). Run the Windows installer (`ReviseMaster-1.1.0-win-x64-setup.exe`, supports custom install directory) and select or configure a local TeX distribution on first launch.',
+        'In-App Updates: Click "Check for Updates" in the workbench or system tray to check GitHub Releases and download verified installers.',
         'Agent Update Discovery: Exposes an update-check endpoint in the agent protocol and skill guide so connected AI agents can detect new releases.',
       ],
       changelog: [
+        {
+          version: 'v1.1.0',
+          date: '2026-12-18',
+          notes: [
+            'Unified the Master Series visual design language across the top chrome, navigation, dialogs, and new `Re.` brand mark.',
+            'Added full Light / Dark / Follow System dark mode covering CodeMirror 6 LaTeX highlighting, PDF stage canvas, and all modals.',
+            'Migrated Windows distribution to a native NSIS local installer (discontinuing portable executables) while preserving user data and revision history.',
+          ],
+        },
         {
           version: 'v1.0.3',
           date: '2026-12-17',
@@ -424,11 +444,19 @@ export const PROFILE_EN = {
         'Keeps templates and history strictly local with OS-encrypted API key storage for DeepSeek and OpenAI-compatible endpoints.',
       ],
       usage: [
-        'Environment: Windows 10 / 11 (64-bit). Launch the portable executable and configure your model API key in Settings.',
-        'In-App Updates: Use "Check for Updates" in Settings or the system tray menu to check GitHub Releases and download verified updates.',
-        'Local Data: Settings and personal templates persist in the local user profile directory across portable upgrades.',
+        'Environment: Windows 10 / 11 (64-bit). Run the Windows installer (`PromptMaster-0.10.0-win-x64-setup.exe`, supports custom install directory) and configure your model API key in Settings.',
+        'In-App Updates: Use "Check for Updates" in Settings or the system tray menu to check GitHub Releases and download verified installers.',
+        'Local Data: Settings and personal templates persist in the local user profile directory across upgrades and uninstalls.',
       ],
       changelog: [
+        {
+          version: 'v0.10.0',
+          date: '2026-12-18',
+          notes: [
+            'Unified the Master Series Cool Slate Studio visual design language across Light and Dark modes with Editorial Vermilion accents and the new `Pr.` brand mark.',
+            'Migrated Windows distribution to a native NSIS local installer (discontinuing portable executables) with reliable login-item startup and preserved local settings.',
+          ],
+        },
         {
           version: 'v0.9.1',
           date: '2026-12-17',

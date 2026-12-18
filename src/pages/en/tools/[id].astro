@@ -22,6 +22,12 @@ const preview = PREVIEWS[tool.slug];
 const repoUrl = rel?.repo ? `https://github.com/${rel.repo}` : '';
 const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
 const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
+const TOOL_ICONS: Record<string, string> = {
+  papermaster: '/icons/papermaster.svg',
+  revisemaster: '/icons/revisemaster.svg',
+  promptmaster: '/icons/promptmaster.svg',
+};
+const toolIcon = TOOL_ICONS[tool.slug];
 ---
 
 <BaseLayout lang="en" title={tool.title} description={tool.tagline}>
@@ -36,6 +42,9 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
 
     <header class="tool-head">
       <div class="tool-title-line">
+        {toolIcon && (
+          <img src={toolIcon} alt="" class="tool-brand-icon" width="32" height="32" />
+        )}
         <h1>{tool.title}</h1>
         {tool.platforms.map((platform) => (
           <span class="tag">{platform}</span>
@@ -276,6 +285,17 @@ const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
     gap: 10px;
     flex-wrap: wrap;
     margin-bottom: 10px;
+  }
+
+  .tool-brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    flex: none;
+  }
+
+  :global(:root[data-theme="dark"]) .tool-brand-icon {
+    box-shadow: 0 0 0 1px rgba(232, 238, 245, 0.16);
   }
 
   .tool-title-line h1 {

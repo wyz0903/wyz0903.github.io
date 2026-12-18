@@ -8,6 +8,11 @@ import { PREVIEWS, type ToolKey } from '../../data/previews';
 const allTools = await getCollection('tools');
 const sortedTools = [...allTools].sort((a, b) => a.data.order - b.data.order);
 const platforms = Array.from(new Set(sortedTools.flatMap((t) => t.data.platforms)));
+const TOOL_ICONS: Partial<Record<ToolKey, string>> = {
+  papermaster: '/icons/papermaster.svg',
+  revisemaster: '/icons/revisemaster.svg',
+  promptmaster: '/icons/promptmaster.svg',
+};
 ---
 
 <BaseLayout lang="zh" title="软件工具" description="Master 系列开源软件总览、界面演示与下载入口">
@@ -48,6 +53,9 @@ const platforms = Array.from(new Set(sortedTools.flatMap((t) => t.data.platforms
         <section class="showcase-item" id={key} data-platforms={tool.data.platforms.join(',')}>
           <div class="sc-head">
             <div class="sc-title-group">
+              {TOOL_ICONS[key] && (
+                <img src={TOOL_ICONS[key]} alt="" class="sc-brand-icon" width="24" height="24" loading="lazy" />
+              )}
               <h2>
                 <a href={`/tools/${key}/`} class="sc-title-link">{tool.data.title}</a>
               </h2>
@@ -226,6 +234,17 @@ const platforms = Array.from(new Set(sortedTools.flatMap((t) => t.data.platforms
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .sc-brand-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    flex: none;
+  }
+
+  :global(:root[data-theme="dark"]) .sc-brand-icon {
+    box-shadow: 0 0 0 1px rgba(232, 238, 245, 0.16);
   }
 
   .sc-title-group h2 {

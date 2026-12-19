@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../config/site';
+import { catalog } from '../data/previews';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const products = await catalog(lang);
+---
+<section class="sec" id="tools">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="sec-index">07</span>{zh ? '软件工具 · Master 系列' : 'Software · Master Series'}</h2>
+    <a class="sec-more" href={zh ? '/tools/' : '/en/tools/'}>{zh ? '浏览与下载' : 'Explore and download'} <Icon name="arrow" /></a>
+  </div>
+  <ul>
+    {products.map(tool => (
+      <li>
+        <a href={tool.href}>
+          <img src={tool.icon} width="44" height="44" alt="" loading="lazy" />
+          <div>
+            <div class="name"><strong>{tool.title}</strong><span class="mono">{tool.release.version}</span><small>{tool.platforms.join(' + ')}</small></div>
+            <p>{tool.tagline}</p>
+          </div>
+          <Icon name="arrow" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 19px 6px; border-bottom: 1px solid var(--line); }
+  li a:hover { background: var(--bg-subtle); color: var(--accent); }
+  .name { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; line-height: 1.5; }
+  strong { font-size: 1.04rem; letter-spacing: -.02em; }
+  small, .mono { font-size: .78rem; color: var(--ink-muted); }
+  small { margin-left: auto; }
+  p { margin: 4px 0 0; color: var(--ink-muted); font-size: .89rem; line-height: 1.6; }
+  li :global(svg) { color: var(--ink-faint); transition: transform .2s var(--ease); }
+  li a:hover :global(svg) { color: var(--accent); transform: translateX(3px); }
+  @media (max-width: 560px) {
+    li a { gap: 10px; align-items: start; padding: 16px 0; }
+    li :global(svg) { display: none; }
+    img { width: 36px; height: 36px; }
+    small { width: 100%; margin: 0; }
+    p { font-size: .85rem; }
+  }
+</style>

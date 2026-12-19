@@ -11,7 +11,6 @@ const cfg = SITE[lang];
 const homeHref = lang === 'en' ? '/en/' : '/';
 const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
 const isHome = normalizedPath === homeHref;
-const isToolDetail = normalizedPath.includes('/tools/');
 const switchLangHref = getSwitchLangHref(currentPath, lang);
 ---
 
@@ -49,19 +48,12 @@ const switchLangHref = getSwitchLangHref(currentPath, lang);
         <div class="nav-caption">{cfg.dirCaption}</div>
         <ul>
           {cfg.sections.map((item) => {
-            const toolsHubHref = lang === 'en' ? '/en/tools/' : '/tools/';
-            const href =
-              item.id === 'tools' && isToolDetail
-                ? toolsHubHref
-                : isHome
-                  ? `#${item.id}`
-                  : `${homeHref}#${item.id}`;
-            const active = isToolDetail && item.id === 'tools';
+            const href = isHome ? `#${item.id}` : `${homeHref}#${item.id}`;
             return (
               <li>
                 <a
                   href={href}
-                  class:list={['nav-item', { active }]}
+                  class="nav-item"
                   data-section-id={item.id}
                 >
                   <span class="nav-rule" aria-hidden="true"></span>
@@ -76,14 +68,14 @@ const switchLangHref = getSwitchLangHref(currentPath, lang);
 
       <div class="side-footer">
         <div class="side-controls">
-          <a href={switchLangHref} class="ctrl-btn">
+          <a href={switchLangHref} class="ctrl-btn" id="home-lang">
             {cfg.langSwitchLabel}
           </a>
           <button
             type="button"
             class="ctrl-btn"
             id="theme-toggle"
-            aria-label={lang === 'en' ? 'Toggle theme' : '切换主题'}
+            title={lang === 'en' ? 'Toggle theme' : '切换主题'}
           >
             <span class="theme-label-light">{cfg.themeDark}</span>
             <span class="theme-label-dark">{cfg.themeLight}</span>
@@ -96,16 +88,11 @@ const switchLangHref = getSwitchLangHref(currentPath, lang);
 
 <script is:inline>
   (function () {
-    const themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const root = document.documentElement;
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try {
-          localStorage.setItem('theme', next);
-        } catch (_) {}
-      });
+    const language = document.getElementById('home-lang');
+    if (language) {
+      const update = () => { language.hash = location.hash; };
+      update();
+      window.addEventListener('hashchange', update);
     }
 
     const menuBtn = document.getElementById('mobile-menu-btn');

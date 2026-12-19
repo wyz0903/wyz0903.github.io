@@ -1,404 +1,170 @@
 ---
-import type { ToolPreviewConfig } from '../data/previews';
+import Icon from './Icon.astro';
+import type { Product } from '../data/previews';
 import type { Lang } from '../config/site';
 
-interface Props {
-  id: string;
-  config: ToolPreviewConfig;
-  lang: Lang;
-  showDemo?: boolean;
-}
-
-const { id, config, lang, showDemo = true } = Astro.props;
-const isMobile = config.layout === 'mobile';
-const isCompact = config.layout === 'compact';
+interface Props { tool: Product; lang: Lang; eager?: boolean }
+const { tool, lang, eager = false } = Astro.props;
+const zh = lang === 'zh';
+const { slug, shots, title } = tool;
+const label = zh ? '放大查看' : 'Enlarge';
 ---
+<div class="gallery" data-gallery={slug} role="group" aria-label={title + (zh ? ' 界面预览' : ' screenshots')}>
+  <div class="stage">
+    {shots.map((shot, i) => (
+      <a class="frame" hidden={i > 0} href={shot.src} data-caption={shot.caption}
+         aria-label={label + ' · ' + shot.label} target="_blank" rel="noopener noreferrer">
+        <img src={shot.src} alt={title + ' · ' + shot.label} loading={i === 0 && eager ? 'eager' : 'lazy'} decoding="async" />
+        {i === 0 && slug === 'codexmaster' && <img data-open="1" class="phone" src={shots[1].src} loading={eager ? 'eager' : 'lazy'} decoding="async" alt="" />}
+        {i === 0 && slug === 'readingmaster' && (
+          <>
+            <img data-open="1" class="side left" src={shots[1].src} loading="lazy" alt=""/>
+            <img data-open="3" class="side right" src={shots[3].src} loading="lazy" alt=""/>
+          </>
+        )}
+        <span class="expand"><Icon name="expand" size={15}/></span>
+      </a>
+    ))}
+  </div>
+  <div class="tabs" role="group" aria-label={zh ? '切换截图' : 'Select screenshot'}>
+    {shots.map((shot, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{shot.label}</button>)}
+  </div>
+  <p class="caption" aria-live="polite">{shots[0].caption}</p>
 
-<div class="gallery-wrap" data-gallery={id}>
-  {isMobile ? (
-    <div class="mobile-trio">
-      {config.shots.map((shot) => {
-        const label = lang === 'en' ? shot.labelEn : shot.labelZh;
-        const caption = lang === 'en' ? shot.captionEn : shot.captionZh;
-        return (
-          <figure class="mobile-shot">
-            <button
-              type="button"
-              class="shot-trigger"
-              data-lightbox-src={shot.src}
-              data-lightbox-caption={`${label} · ${caption}`}
-              aria-label={lang === 'en' ? `Enlarge ${label}` : `放大查看：${label}`}
-            >
-              <img src={shot.src} alt={label} loading="lazy" />
-            </button>
-            <figcaption>
-              <strong>{label}</strong>
-              <span>{caption}</span>
-            </figcaption>
-          </figure>
-        );
-      })}
-    </div>
-  ) : (
-    <div class="tabbed-stage">
-      <div class="shot-tabs" role="tablist">
-        {config.shots.map((shot, idx) => {
-          const label = lang === 'en' ? shot.labelEn : shot.labelZh;
-          return (
-            <button
-              type="button"
-              class:list={['shot-tab', { active: idx === 0 }]}
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              data-shot-idx={idx}
-            >
-              {label}
-            </button>
-          );
-        })}
+  <dialog aria-label={title + (zh ? ' 截图查看器' : ' image viewer')}>
+    <div class="viewer">
+      <div class="viewer-head">
+        <span class="name">{title}</span>
+        <span class="count mono"></span>
+        <button type="button" class="close" aria-label={zh ? '关闭大图' : 'Close viewer'} autofocus><Icon name="close" size={21} /></button>
       </div>
-
-      <div class:list={['stage-frame', { 'stage-compact': isCompact }]}>
-        {config.shots.map((shot, idx) => {
-          const label = lang === 'en' ? shot.labelEn : shot.labelZh;
-          const caption = lang === 'en' ? shot.captionEn : shot.captionZh;
-          return (
-            <figure class:list={['stage-slide', { active: idx === 0 }]} data-slide-idx={idx}>
-              <button
-                type="button"
-                class="shot-trigger"
-                data-lightbox-src={shot.src}
-                data-lightbox-caption={`${label} · ${caption}`}
-                aria-label={lang === 'en' ? `Enlarge ${label}` : `放大查看：${label}`}
-              >
-                <img src={shot.src} alt={label} loading={idx === 0 ? 'eager' : 'lazy'} />
-              </button>
-              <figcaption class="slide-caption">
-                <span>{caption}</span>
-                <span class="zoom-hint mono">{lang === 'en' ? 'Click to zoom' : '点击查看大图'}</span>
-              </figcaption>
-            </figure>
-          );
-        })}
+      <div class="viewport"><img alt="" /></div>
+      <div class="viewer-foot">
+        <button type="button" class="prev" aria-label={zh ? '上一张' : 'Previous screenshot'}><Icon name="back" size={20}/></button>
+        <span aria-live="polite"></span>
+        <button type="button" class="next" aria-label={zh ? '下一张' : 'Next screenshot'}><Icon name="arrow" size={20}/></button>
       </div>
     </div>
-  )}
-
-  {showDemo && config.demoCmd && (
-    <div class="demo-block">
-      <div class="demo-label">
-        {lang === 'en' ? config.demoCaptionEn : config.demoCaptionZh}
-      </div>
-      <pre class="demo-pre"><code class="mono">{config.demoCmd}</code></pre>
-    </div>
-  )}
+  </dialog>
 </div>
 
-<dialog class="lightbox" id={`lightbox-${id}`}>
-  <div class="lb-inner">
-    <div class="lb-bar">
-      <span class="lb-caption" id={`lb-cap-${id}`}></span>
-      <button type="button" class="lb-close" data-close-lb>
-        {lang === 'en' ? 'Close (Esc)' : '关闭 (Esc)'}
-      </button>
-    </div>
-    <img id={`lb-img-${id}`} src="" alt="" />
-  </div>
-</dialog>
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const tabs = [...gallery.querySelectorAll<HTMLButtonElement>('.tabs button')];
+    const frames = [...gallery.querySelectorAll<HTMLAnchorElement>('.frame')];
+    const dialog = gallery.querySelector('dialog')!;
+    const viewport = dialog.querySelector<HTMLElement>('.viewport')!;
+    const image = viewport.querySelector('img')!;
+    let selected = 0;
 
-<script is:inline define:vars={{ galleryId: id }}>
-  (function () {
-    const root = document.querySelector(`[data-gallery="${galleryId}"]`);
-    if (!root) return;
-
-    const tabs = Array.from(root.querySelectorAll('.shot-tab'));
-    const slides = Array.from(root.querySelectorAll('.stage-slide'));
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const idx = tab.getAttribute('data-shot-idx');
-        tabs.forEach((t) => {
-          const active = t.getAttribute('data-shot-idx') === idx;
-          t.classList.toggle('active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        slides.forEach((s) => {
-          s.classList.toggle('active', s.getAttribute('data-slide-idx') === idx);
-        });
-      });
-    });
-
-    const dialog = document.getElementById(`lightbox-${galleryId}`);
-    const lbImg = document.getElementById(`lb-img-${galleryId}`);
-    const lbCap = document.getElementById(`lb-cap-${galleryId}`);
-    if (dialog && lbImg && lbCap) {
-      root.querySelectorAll('.shot-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          lbImg.src = btn.getAttribute('data-lightbox-src') || '';
-          lbImg.alt = btn.getAttribute('data-lightbox-caption') || '';
-          lbCap.textContent = btn.getAttribute('data-lightbox-caption') || '';
-          dialog.showModal();
-        });
-      });
-      const closeBtn = dialog.querySelector('[data-close-lb]');
-      if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) dialog.close();
+    function show(index: number) {
+      selected = (index + tabs.length) % tabs.length;
+      const frame = frames[selected];
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].setAttribute('aria-pressed', String(i === selected));
+        frames[i].hidden = i !== selected;
+      }
+      const caption = frame.dataset.caption!;
+      gallery.querySelector('.caption')!.textContent = caption;
+      if (!dialog.open) return;
+      viewport.classList.remove('actual');
+      viewport.scrollTo(0, 0);
+      image.alt = frame.querySelector('img')!.alt;
+      image.src = frame.href;
+      dialog.querySelector('.count')!.textContent = `${selected + 1} / ${tabs.length}`;
+      dialog.querySelector('.viewer-foot span')!.textContent = caption;
+    }
+    for (const [i, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => show(i));
+      frames[i].addEventListener('click', event => {
+        if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        show(Number((event.target as HTMLElement).dataset.open ?? i));
       });
     }
-  })();
+    gallery.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+      if (!dialog.open) tabs[selected].focus({ preventScroll: true });
+    });
+    dialog.addEventListener('close', () => frames[selected].focus({preventScroll: true}));
+    dialog.querySelector('.prev')!.addEventListener('click', () => show(selected - 1));
+    dialog.querySelector('.next')!.addEventListener('click', () => show(selected + 1));
+    dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog || e.target === viewport) dialog.close(); });
+    image.addEventListener('click', () => viewport.classList.toggle('actual'));
+    let start: Touch | undefined;
+    viewport.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : undefined; }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      if (!start || viewport.classList.contains('actual')) return;
+      const end = e.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(52, Math.abs(end.clientY - start.clientY) * 1.5)) show(selected - Math.sign(dx));
+      start = undefined;
+    }, { passive: true });
+  }
 </script>
 
 <style>
-  .gallery-wrap {
-    margin-top: 16px;
+  .gallery { min-width: 0; }
+  .stage {
+    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.65;
+    border-radius: var(--round);
+    background:
+      radial-gradient(circle at 7% -30%, transparent 41%, #ffffff4a 41.15%, transparent 41.3%),
+      radial-gradient(circle at 81% 140%, transparent 34%, #ffffff48 34.15%, transparent 34.3%),
+      radial-gradient(ellipse at 76% 5%, color-mix(in srgb, var(--tint) 38%, transparent), transparent 66%),
+      linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--surface) 74%, var(--tint)));
   }
-
-  .shot-tabs {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 14px;
+  .frame { position: absolute; inset: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); display: grid; place-items: center; cursor: zoom-in; }
+  .frame:focus-visible { outline-offset: -4px; border-radius: inherit; }
+  .frame img {
+    grid-area: 1/1; width: auto; max-width: 88%; max-height: 84%; min-width: 0; min-height: 0;
+    border-radius: 7px; box-shadow: 0 16px 36px -10px #11152c48, 0 1px 3px #141a3521;
   }
-
-  .shot-tab {
-    position: relative;
-    padding: 8px 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink-faint);
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: color 160ms var(--ease);
+  [data-gallery="codexmaster"] .frame:first-child img:first-child { max-width: 79%; max-height: 81%; transform: translate(-7%,-3%); }
+  [data-gallery="codexmaster"] .frame:not(:first-child) img, .frame .phone, [data-gallery="readingmaster"] .frame img {
+    border: 3px solid #21232c; border-radius: 16px; max-height: 88%;
   }
-
-  .shot-tab::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 200ms var(--ease);
+  [data-gallery="codexmaster"] .frame .phone { position: absolute; bottom: 7%; right: 7%; max-height: 71%; max-width: 26%; }
+  [data-gallery="readingmaster"] .frame img:first-child { z-index: 1; }
+  [data-gallery="readingmaster"] .frame .side { max-height: 75%; z-index: 0; opacity: .94; }
+  .left { transform: translateX(-89%) rotate(-7deg); }
+  .right { transform: translateX(89%) rotate(7deg); }
+  [data-gallery="promptmaster"] .frame img { box-shadow: none; border-radius: 0; width: auto; max-width: 90%; max-height: 92%; }
+  .expand {
+    position: absolute; z-index: 2; bottom: 10px; right: 10px; display: grid; place-items: center; width: 31px;
+    height: 31px; border-radius: 50%; background: #111723aa; color: white; transition: background-color .15s;
   }
-
-  .shot-tab:hover {
-    color: var(--ink);
-  }
-
-  .shot-tab.active {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .shot-tab.active::after {
-    transform: scaleX(1);
-  }
-
-  .stage-slide {
-    display: none;
-    margin: 0;
-  }
-
-  .stage-slide.active {
-    display: block;
-  }
-
-  .shot-trigger {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--bg-subtle);
-    overflow: hidden;
-    cursor: zoom-in;
-    transition: border-color 180ms var(--ease);
-  }
-
-  .shot-trigger:hover {
-    border-color: var(--accent-line);
-  }
-
-  .stage-slide img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .stage-compact .shot-trigger {
-    display: flex;
-    justify-content: center;
-    padding: 20px;
-    background: var(--bg-subtle);
-  }
-
-  .stage-compact .stage-slide img {
-    width: auto;
-    max-width: 100%;
-    max-height: 460px;
-    object-fit: contain;
-    border-radius: 6px;
-  }
-
-  .slide-caption {
-    margin-top: 10px;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-    line-height: 1.65;
-  }
-
-  .zoom-hint {
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-
-  /* 3-up portrait mobile screenshots */
-  .mobile-trio {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .mobile-shot {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .mobile-shot .shot-trigger {
-    background: var(--bg-subtle);
-  }
-
-  .mobile-shot img {
-    width: 100%;
-    height: auto;
-  }
-
-  .mobile-shot figcaption {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 0.82rem;
-    color: var(--ink-muted);
-    line-height: 1.55;
-    text-align: justify;
-    text-justify: inter-ideograph;
-  }
-
-  .mobile-shot figcaption strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  /* CLI Demo Block */
-  .demo-block {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--line);
-  }
-
-  .demo-label {
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-    margin-bottom: 6px;
-  }
-
-  .demo-pre {
-    margin: 0;
-    padding: 12px 14px;
-    border-radius: var(--radius);
-    background: var(--bg-subtle);
-    border: 1px solid var(--line);
-    overflow-x: auto;
-    font-size: 0.82rem;
-    line-height: 1.65;
-    color: var(--ink);
-  }
-
-  /* Lightbox dialog */
-  .lightbox {
-    padding: 0;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: var(--bg);
-    color: var(--ink);
-    max-width: min(94vw, 1180px);
-    max-height: 92vh;
-  }
-
-  .lightbox::backdrop {
-    background: rgba(15, 23, 42, 0.72);
-  }
-
-  .lb-inner {
-    display: flex;
-    flex-direction: column;
-    max-height: 90vh;
-  }
-
-  .lb-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-  }
-
-  .lb-close {
-    padding: 4px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 2px;
-    background: transparent;
-    color: var(--ink);
-    font-size: 0.78rem;
-    font-family: inherit;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .lb-close:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .lightbox img {
-    max-width: 100%;
-    max-height: calc(90vh - 54px);
-    object-fit: contain;
-    margin: 0 auto;
-    padding: 12px;
-  }
-
-  @media (max-width: 720px) {
-    .mobile-trio {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .mobile-shot .shot-trigger {
-      max-width: 280px;
-    }
-
-    .slide-caption {
-      flex-direction: column;
-      gap: 4px;
-    }
+  .frame:hover .expand { background: #111723; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; margin: 16px 0 0; }
+  .tabs button { font-size: .83rem; min-height: 34px; padding: 5px 12px; border-radius: 8px; color: var(--ink-muted); }
+  .tabs button:hover { background: var(--bg-hover); }
+  .tabs [aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 600; }
+  .caption { margin: 8px auto 0; color: var(--ink-muted); font-size: .85rem; line-height: 1.64; text-align: center; text-wrap: balance; }
+  dialog { background: transparent; color: #fff; border: 0; padding: 0; width: min(96vw, 1600px); max-width: none; max-height: none; }
+  dialog::backdrop { background: #070b13ef; }
+  .viewer { height: 95vh; height: 95dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .viewer-head, .viewer-foot { display: flex; align-items: center; gap: 16px; padding: 8px 1vw; }
+  .name { font-weight: 650; font-size: 1.05rem; }
+  .count { color: #c0c9d8; }
+  .viewer-foot { justify-content: center; font-size: .91rem; }
+  .viewer-foot span { text-align: center; text-wrap: balance; }
+  .viewer button { display: grid; place-items: center; border-radius: 50%; background: #ffffff1f; width: 44px; height: 44px; flex: none; }
+  .viewer button:hover { background: #ffffff35; }
+  .viewer .close { margin-left: auto; }
+  .viewport { display: flex; overflow: auto; overscroll-behavior: contain; }
+  .viewport img { max-height: 100%; max-width: 100%; margin: auto; cursor: zoom-in; flex: none; }
+  .actual img { max-width: none; max-height: none; cursor: zoom-out; }
+  @media (max-width: 640px) {
+    .stage { aspect-ratio: 1.47; }
+    .tabs { margin-top: 10px; gap: 0; }
+    .tabs button { font-size: .79rem; padding: 5px 8px; }
+    .viewer-foot, .caption { font-size: .8rem; }
+    .viewer-foot { gap: 8px; justify-content: space-between; }
+    .expand { height: 27px; width: 27px; bottom: 6px; right: 6px; }
+    .frame .phone { border-radius: 10px; }
   }
 </style>

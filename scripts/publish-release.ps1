@@ -1,93 +1,104 @@
 param(
-  [Parameter(Mandatory = $true)]
-  [ValidateSet('papermaster', 'revisemaster', 'promptmaster', 'readingmaster', 'codexmaster')]
+  [Parameter(Mandatory)]
+  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster','codexmaster')]
   [string]$Tool,
-
-  [Parameter(Mandatory = $true)]
+  [Parameter(Mandatory)]
+  [ValidatePattern('^v?\d+\.\d+\.\d+$')]
   [string]$Version,
-
-  [Parameter(Mandatory = $true)]
+  [Parameter(Mandatory)]
   [string[]]$Files,
-
-  [string]$Notes = "",
-  [switch]$DryRun
+  [string]$Notes = '',
+  [switch]$DryRun,
+  [switch]$SyncOnly
 )
 
 $ErrorActionPreference = 'Stop'
-
-$displayNames = @{
-  papermaster   = 'PaperMaster'
-  revisemaster  = 'ReviseMaster'
-  promptmaster  = 'PromptMaster'
-  readingmaster = 'ReadingMaster'
-  codexmaster   = 'CodexMaster'
-}
-
-$verTag = if ($Version.StartsWith('v')) { $Version } else { "v$Version" }
-$releasesPath = Join-Path $PSScriptRoot '..\src\data\releases.json'
-$releases = Get-Content $releasesPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$entry = $releases.$Tool
-if (-not $entry) { throw "Unknown tool key: $Tool" }
-
+$versionNumber = $Version -replace '^v', ''
+$tag = "v$versionNumber"
+$path = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\src\data\releases.json'))
+$entry = ([IO.File]::ReadAllText($path) | ConvertFrom-Json).$Tool
 $repo = $entry.repo
-$stageDir = Join-Path $env:TEMP ("master-release-$Tool-$verTag")
-if (Test-Path $stageDir) { Remove-Item -Recurse -Force $stageDir }
-New-Item -ItemType Directory -Path $stageDir | Out-Null
-
-$sumLines = @()
-$uploadFiles = @()
-$computed = @()
-
+if (!$entry -or $repo -ine "wyz0903/$Tool") { throw "Invalid repository for $Tool" }
+if ($Files.Count -ne $entry.downloads.Count) { throw "Expected $($entry.downloads.Count) assets for $Tool" }
+$expected = @($entry.downloads | ForEach-Object { $_.filename.Replace($entry.version.Substring(1), $versionNumber) })
+$computed = @{}
+$utf8 = [Text.UTF8Encoding]::new($false)
 foreach ($spec in $Files) {
   $parts = $spec -split '\|', 2
-  $srcPath = $parts[0]
-  if (-not (Test-Path $srcPath)) { throw "File not found: $srcPath" }
-  $item = Get-Item $srcPath
-  $cleanName = if ($parts.Count -eq 2 -and $parts[1]) { $parts[1] } else { $item.Name -replace '\s+', '-' }
-  $dest = Join-Path $stageDir $cleanName
-  Copy-Item -Path $item.FullName -Destination $dest -Force
-
-  $hash = (Get-FileHash -Path $dest -Algorithm SHA256).Hash.ToLowerInvariant()
-  $sizeStr = if ($item.Length -ge 1MB) {
-    "{0:N2} MB" -f ($item.Length / 1MB)
-  } else {
-    "{0:N0} KB" -f [Math]::Ceiling($item.Length / 1KB)
+  $item = Get-Item -LiteralPath $parts[0]
+  $name = if ($parts[1]) { $parts[1] } else { $item.Name -replace '\s+', '-' }
+  if (!$item.Length -or $name -cnotin $expected -or $computed.ContainsKey($name) -or $name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]+$') {
+    throw "Empty, unexpected or duplicate asset $name. Expected $($expected -join ', ')"
   }
-
-  $sumLines += "$hash  $cleanName"
-  $uploadFiles += $dest
-  $computed += [PSCustomObject]@{
-    Name   = $cleanName
-    Size   = $sizeStr
-    Sha256 = $hash
-    Url    = "https://github.com/$repo/releases/download/$verTag/$cleanName"
+  if ($name.EndsWith('.exe') -and $item.VersionInfo.ProductVersion -notin @($versionNumber, "$versionNumber.0")) {
+    throw "Windows installer version mismatch for $name"
+  }
+  $computed[$name] = [pscustomobject]@{
+    Name = $name
+    Source = $item.FullName
+    Bytes = $item.Length
+    Hash = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
   }
 }
+$checksums = @($expected | ForEach-Object { "$($computed[$_].Hash)  $_" })
+$computed.Values | Format-Table Name, Bytes, Hash -AutoSize
+if ($DryRun) { return }
 
-$sumsFile = Join-Path $stageDir 'SHA256SUMS.txt'
-[System.IO.File]::WriteAllText($sumsFile, ($sumLines -join "`n") + "`n", [System.Text.UTF8Encoding]::new($false))
-$uploadFiles += $sumsFile
-
-Write-Host "Prepared release $verTag for $repo :"
-$computed | Format-Table Name, Size, Sha256 -AutoSize
-
-if (-not $DryRun) {
-  $releaseNotes = if ($Notes) { $Notes } else { "Release $verTag" }
-  $title = "$($displayNames[$Tool]) $verTag"
-  $ghArgs = @('release', 'create', $verTag, '-R', $repo, '--title', $title, '--notes', $releaseNotes) + $uploadFiles
-  & gh @ghArgs
-  if ($LASTEXITCODE -ne 0) { throw "gh release create failed for $repo $verTag" }
-
-  $entry.version = $verTag
-  $entry.updatedAt = (Get-Date).ToString('yyyy-MM-dd')
-  for ($i = 0; $i -lt $entry.downloads.Count -and $i -lt $computed.Count; $i++) {
-    $entry.downloads[$i].filename = $computed[$i].Name
-    $entry.downloads[$i].size = $computed[$i].Size
-    $entry.downloads[$i].sha256 = $computed[$i].Sha256
-    $entry.downloads[$i].url = $computed[$i].Url
+$stage = Join-Path ([IO.Path]::GetTempPath()) ("master-release-" + [guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory($stage)
+try {
+  $sums = Join-Path $stage 'SHA256SUMS.txt'
+  [IO.File]::WriteAllLines($sums, [string[]]$checksums, $utf8)
+  $computed['SHA256SUMS.txt'] = @{
+    Bytes = (Get-Item -LiteralPath $sums).Length
+    Hash = (Get-FileHash -LiteralPath $sums -Algorithm SHA256).Hash.ToLowerInvariant()
+  }
+  if (!$SyncOnly) {
+    $uploads = @(foreach ($name in $expected) {
+      $src = $computed[$name].Source
+      if ([IO.Path]::GetFileName($src) -cne $name) {
+        $dest = Join-Path $stage $name
+        [IO.File]::Copy($src, $dest)
+        $dest
+      } else { $src }
+    })
+    $notesFile = Join-Path $stage 'notes.md'
+    if (!$Notes) { $Notes = "Release $tag" }
+    [IO.File]::WriteAllText($notesFile, $Notes, $utf8)
+    $title = "$($repo.Split('/')[1]) $tag"
+    & gh release create $tag -R $repo --verify-tag --title $title --notes-file $notesFile @uploads $sums
+    if ($LASTEXITCODE) { throw "Release creation failed for $repo $tag" }
+  }
+  $response = & gh api "repos/$repo/releases/tags/$tag"
+  if ($LASTEXITCODE) { throw "Release lookup failed for $repo $tag" }
+  $release = $response | ConvertFrom-Json
+  if ($release.draft -or $release.prerelease -or $release.tag_name -cne $tag) { throw "$tag is not a public stable release" }
+  foreach ($name in $computed.Keys) {
+    $asset = $release.assets | Where-Object name -CEQ $name
+    $local = $computed[$name]
+    if ($asset.state -ne 'uploaded' -or $asset.size -ne $local.Bytes -or $asset.digest -cne "sha256:$($local.Hash)") {
+      throw "Remote asset verification failed for $repo $tag $name"
+    }
   }
 
-  $jsonOut = $releases | ConvertTo-Json -Depth 10
-  [System.IO.File]::WriteAllText($releasesPath, $jsonOut + "`n", [System.Text.UTF8Encoding]::new($false))
-  Write-Host "Updated src/data/releases.json for $Tool ($verTag)."
+  # Read again after the upload so changes to other products are preserved.
+  $catalog = [IO.File]::ReadAllText($path) | ConvertFrom-Json
+  $new = $catalog.$Tool
+  if ($new.version -ne $entry.version) { throw "The $Tool entry changed during the upload" }
+  $new.version = $tag
+  $new.updatedAt = ([DateTimeOffset]$release.published_at).ToOffset([TimeSpan]::FromHours(8)).ToString('yyyy-MM-dd')
+  foreach ($download in $new.downloads) {
+    $name = $download.filename.Replace($entry.version.Substring(1), $versionNumber)
+    $local = $computed[$name]
+    $asset = $release.assets | Where-Object name -CEQ $name
+    $download.filename = $name
+    $download.sha256 = $local.Hash
+    $download.url = $asset.browser_download_url
+    $download.bytes = $local.Bytes
+  }
+  [IO.File]::WriteAllText($path, ($catalog | ConvertTo-Json -Depth 10) + "`n", $utf8)
+  Write-Host "Verified and synced $repo $tag"
+} finally {
+  foreach ($file in [IO.Directory]::GetFiles($stage)) { Remove-Item -LiteralPath $file }
+  [IO.Directory]::Delete($stage)
 }

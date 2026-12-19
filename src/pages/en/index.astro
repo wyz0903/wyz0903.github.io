@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config/site';
 import { PROFILE_EN } from '../../data/profile';
-import releases from '../../data/releases.json';
+import ToolIndex from '../../components/ToolIndex.astro';
 
 function isSelfAuthor(author: string): boolean {
   return author.startsWith('Y. Wang') || author.startsWith('Yanze Wang');
@@ -284,48 +284,7 @@ function tagClass(tag: string): string {
     </ul>
   </section>
 
-  <!-- 07 Software -->
-  <section class="sec" id="tools">
-    <div class="sec-head">
-      <h2 class="sec-title">
-        <span class="sec-index">07</span>
-        <span>Software · Master Series</span>
-      </h2>
-      <a class="sec-more" href="/en/tools/">
-        <span>Showcase &amp; Previews</span>
-        <span class="arrow">→</span>
-      </a>
-    </div>
-
-    <p class="tools-lead">
-      Local-first desktop and mobile software built for research workflows and everyday productivity.
-    </p>
-
-    <ul class="tool-index">
-      {PROFILE_EN.tools.map((tool) => {
-        const rel = releases[tool.slug];
-        return (
-          <li>
-            <a href={`/en/tools/${tool.slug}/`} class="tool-row">
-              <div class="tr-main">
-                <div class="tr-title-line">
-                  <span class="tr-name">{tool.title}</span>
-                  <span class="tr-platforms">
-                    {tool.platforms.map((platform) => (
-                      <span class="tag">{platform}</span>
-                    ))}
-                  </span>
-                </div>
-                <p class="tr-desc">{tool.tagline}</p>
-              </div>
-              <span class="tr-ver mono">{rel.version}</span>
-              <span class="tr-arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
+  <ToolIndex lang="en" />
 </BaseLayout>
 
 <style>
@@ -676,86 +635,6 @@ function tagClass(tag: string): string {
     line-height: 1.6;
   }
 
-  .tools-lead {
-    margin: -8px 0 20px;
-    font-size: 0.92rem;
-    color: var(--ink-muted);
-  }
-
-  .tool-index {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .tool-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 62px 20px;
-    gap: 14px;
-    align-items: center;
-    padding: 18px 8px;
-    border-bottom: 1px solid var(--line);
-    transition: background-color 180ms var(--ease);
-  }
-
-  .tool-row:hover {
-    background: var(--bg-subtle);
-  }
-
-  .tr-title-line {
-    display: grid;
-    grid-template-columns: 122px auto;
-    justify-content: start;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 5px;
-  }
-
-  .tr-platforms {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .tr-name {
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--ink);
-    transition: color 180ms var(--ease);
-  }
-
-  .tool-row:hover .tr-name {
-    color: var(--accent);
-  }
-
-  .tr-desc {
-    margin: 0;
-    font-size: 0.87rem;
-    color: var(--ink-muted);
-    line-height: 1.6;
-    text-wrap: pretty;
-  }
-
-  .tr-ver {
-    font-size: 0.76rem;
-    color: var(--ink-faint);
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .tr-arrow {
-    font-size: 0.95rem;
-    color: var(--ink-faint);
-    text-align: right;
-    transition: transform 180ms var(--ease), color 180ms var(--ease);
-  }
-
-  .tool-row:hover .tr-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-  }
-
   @media (max-width: 760px) {
     .masthead-edu-wrap {
       grid-template-columns: 1fr;
@@ -797,17 +676,5 @@ function tagClass(tag: string): string {
       grid-column: 1 / -1;
     }
 
-    .tool-row {
-      grid-template-columns: minmax(0, 1fr) 18px;
-      gap: 10px;
-    }
-
-    .tr-title-line {
-      grid-template-columns: auto auto;
-    }
-
-    .tr-ver {
-      display: none;
-    }
   }
 </style>

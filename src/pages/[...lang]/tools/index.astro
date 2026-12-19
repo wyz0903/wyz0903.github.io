@@ -1,0 +1,311 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PreviewGallery from '../../../components/PreviewGallery.astro';
+import Icon from '../../../components/Icon.astro';
+import { catalog, size } from '../../../data/previews';
+import type { Lang } from '../../../config/site';
+
+export function getStaticPaths() {
+  return ['zh', 'en'].map(lang => ({ params: { lang: lang === 'en' ? 'en' : undefined }, props: { lang } }));
+}
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const tools = await catalog(lang);
+const highlights = [...tools].sort((a, b) => Number(b.slug === 'codexmaster') - Number(a.slug === 'codexmaster'));
+const filters = ['all', 'Windows', 'Android'];
+const heading = zh ? 'Master 系列开源软件' : 'Master Series · Open-source software';
+const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具，管理文献、修订论文、整理提示词、离线读书，或在手机上跟进 Codex。' :
+'Explore five open-source apps for Windows and Android. Manage papers, revise manuscripts, draft prompts, read offline or follow Codex from your phone.';
+---
+<BaseLayout {lang} title={heading} {description} image={highlights[0].shots[0].src}>
+  <h1 class="sr-only">{heading}</h1>
+  <div class="picker" role="tablist" aria-label={zh ? '选择软件预览' : 'Select an app to preview'}>
+    {highlights.map((tool, i) => (
+      <button type="button" role="tab" id={'tab-' + tool.slug} aria-selected={i === 0 ? 'true' : 'false'}
+              title={tool.title} aria-controls={tool.slug} tabindex={i === 0 ? 0 : -1} data-product={tool.slug}>
+        <img src={tool.icon} alt="" width="31" height="31"/><span class="full">{tool.title}</span><span class="short" aria-hidden="true">{tool.title.replace('Master','')}</span>
+      </button>
+    ))}
+  </div>
+  {highlights.map((tool, i) => (
+    <section class="spotlight" data-product={tool.slug} id={tool.slug} role="tabpanel" aria-labelledby={'tab-' + tool.slug} hidden={i !== 0}>
+      <div class="intro">
+        <div class="eyebrow">{tool.category} <span>·</span> {tool.format}</div>
+        <h2><a href={tool.href}>{tool.title}</a><span aria-hidden="true">.</span></h2>
+        <p>{tool.tagline}</p>
+        <div class="downloads">
+          <a href={tool.primary.url} class="btn primary"><Icon name="download" /> {tool.download}</a>
+          <a href={tool.href} class="btn">{zh ? '详情与校验' : 'Details & checksums'} <Icon name="arrow" size={16}/></a>
+        </div>
+        <div class="release meta">
+          <span class="mono">{tool.release.version}</span><span>·</span>{size(tool.primary.bytes)}
+          {tool.slug === 'codexmaster' ? (
+            <><span>·</span><a class="accent-link" href={tool.release.downloads[1].url}>{zh ? '仅下载手机 APK' : 'Android APK only'}</a></>
+          ) : (<><span>·</span><a class="accent-link" href={tool.repo + '/releases'}>{zh ? '全部版本' : 'All releases'}</a></>)}
+        </div>
+        <p class="requirement">{tool.slug === 'codexmaster' ? (zh ? '完整包已含 APK。手机端需配合电脑端使用。' : 'The ZIP includes the APK. The phone app needs the PC app.') : tool.capabilities[0]}</p>
+      </div>
+      <PreviewGallery {tool} {lang} eager={i === 0}/>
+    </section>
+  ))}
+
+  <section class="catalog" id="downloads" aria-labelledby="catalog-heading">
+    <div class="catalog-head">
+      <h2 class="section-title" id="catalog-heading">{zh ? '全部软件' : 'All apps'}</h2>
+      <div class="filters" role="group" aria-label={zh ? '按平台筛选' : 'Filter by platform'}>
+        {filters.map((platform, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-platform={platform}>
+            {i === 0 ? (zh ? '全部' : 'All') : platform}
+            <span>{tools.filter(t => !i || t.platforms.includes(platform)).length}</span>
+          </button>
+        ))}
+      </div>
+      <label class="query">
+        <Icon name="search"/>
+        <input type="search" placeholder={zh ? '查找软件或功能' : 'Find apps or features'} aria-label={zh ? '查找软件或功能' : 'Find apps or features'} maxlength="120"/>
+        <kbd>/</kbd>
+      </label>
+    </div>
+    <ul class="apps">
+      {tools.map(tool => (
+        <li data-product={tool.slug} data-platforms={tool.platforms.join(',')}
+            data-search={[tool.category, tool.overview, ...tool.capabilities].join(' ')}>
+          <a class="summary" href={tool.href}>
+            <img class="icon-app" src={tool.icon} alt="" width="52" height="52" loading="lazy"/>
+            <div>
+              <h3>{tool.title} <span class="mono">{tool.release.version}</span></h3>
+              <p>{tool.tagline}</p>
+            </div>
+          </a>
+          <div class="platform">{tool.format}<div class="meta">{size(tool.primary.bytes)}</div></div>
+          <div class="resources">
+            <a class="sub-link" href={tool.repo} target="_blank" rel="noopener noreferrer">{zh ? '源码' : 'Source'} <Icon name="external" size={13}/></a>
+            <a class="sub-link" href={tool.repo + '/releases'} target="_blank" rel="noopener noreferrer">{zh ? '全部版本' : 'All releases'} <Icon name="history" size={15}/></a>
+          </div>
+          <div class="actions">
+            <a class="btn" href={tool.href} aria-label={(zh ? '查看详情与校验值 · ' : 'Details and checksums · ') + tool.title}>{zh ? '详情' : 'Details'}</a>
+            <a class="btn primary" href={tool.primary.url} aria-label={tool.title + ' · ' + tool.download}>
+              <Icon name="download" size={16}/>{zh ? '下载' : 'Download'}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <span class="sr-only" role="status" aria-live="polite"></span>
+    <div class="empty" hidden>
+      {zh ? '没有匹配的软件' : 'No matching apps'}
+      <button type="button" class="btn">{zh ? '清除筛选' : 'Reset filters'}</button>
+    </div>
+    <p class="notice"><Icon name="shield"/>{zh ? '安装包托管于 GitHub。在软件详情页可查看历史版本、复制 SHA-256 或在本机校验文件。' : 'Downloads are hosted on GitHub. Open Details to browse previous versions, copy SHA-256 or verify a download on this device.'}</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.picker button')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.spotlight')];
+  const language = document.querySelector<HTMLAnchorElement>('.switch')!;
+  function activate(index: number, update = false) {
+    const n = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === n));
+      tab.tabIndex = n === i ? 0 : -1;
+      panels[i].hidden = n !== i;
+    });
+    const hash = '#' + panels[n].id;
+    language.hash = hash;
+    if (update) {
+      history.replaceState(null, '', hash);
+      tabs[n].focus({preventScroll:true});
+      if (tabs[n].parentElement!.scrollWidth > tabs[n].parentElement!.clientWidth)
+        tabs[n].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+  function readSelection() {
+    const n = panels.findIndex(el => '#' + el.id === location.hash);
+    if (n >= 0 || !location.hash) activate(Math.max(0, n));
+  }
+  readSelection();
+  window.addEventListener('hashchange', readSelection);
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(i, true));
+    tab.addEventListener('keydown', event => {
+      const keys: Record<string, number> = { ArrowLeft: i-1, ArrowRight: i+1, Home: 0, End: tabs.length-1 };
+      if (Object.hasOwn(keys, event.key)) {
+        event.preventDefault();
+        activate(keys[event.key], true);
+      }
+    });
+  });
+
+  const search = document.querySelector<HTMLInputElement>('.query input')!;
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  const empty = document.querySelector<HTMLElement>('.empty')!;
+  const fold = (text: string) => text.normalize('NFKC').toLowerCase().trim();
+  const apps = [...document.querySelectorAll<HTMLElement>('.apps li')].map(row => ({
+    row, platforms: row.dataset.platforms!.split(','), terms: fold(row.innerText + ' ' + row.dataset.search),
+  }));
+  let platform = 'all';
+  function filter() {
+    const words = fold(search.value).split(/\s+/);
+    let count = 0;
+    for (const {row, platforms, terms} of apps) {
+      row.hidden = (platform !== 'all' && !platforms.includes(platform)) || words.some(w => !terms.includes(w));
+      if (!row.hidden) count++;
+    }
+    empty.hidden = count !== 0;
+    document.querySelector('.catalog [role="status"]')!.textContent = document.documentElement.lang === 'en' ? count + ' results' : '找到 ' + count + ' 款软件';
+  }
+  for (const button of filters) button.addEventListener('click', () => {
+    platform = button.dataset.platform!;
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    filter();
+  });
+  search.addEventListener('input', filter);
+  empty.querySelector('button')!.addEventListener('click', () => {
+    search.value = '';
+    filters[0].click();
+    search.focus();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || document.querySelector('dialog[open]') ||
+        (e.target as HTMLElement)?.closest('input,textarea,[contenteditable]')) return;
+    e.preventDefault();
+    search.focus();
+  });
+</script>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin: 28px 0 30px; }
+  .picker button {
+    display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px;
+    min-height: 59px; font-size: .98rem; color: var(--ink-muted); font-weight: 590; letter-spacing: -.02em;
+    border: 1px solid transparent; transition: color .16s, background-color .16s;
+  }
+  .picker button:hover { background: var(--bg-hover); }
+  .picker button[aria-selected=true] {
+    background: var(--panel); color: var(--accent); border-color: var(--line);
+    box-shadow: 0 2px 8px #171d2e06, inset 0 -3px var(--accent);
+  }
+  .picker .short { display: none; }
+  .spotlight[id] { scroll-margin-top: 230px; }
+  .spotlight { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); align-items: start; gap: 4%; }
+  .intro { align-self: center; padding: 18px 0 52px; min-width: 0; }
+  .eyebrow span { color: var(--ink-faint); }
+  .intro h2 { font-size: clamp(2.4rem, 4.15vw, 3.46rem); line-height: 1.12; letter-spacing: -.05em; margin: 16px 0; font-weight: 740; }
+  .intro h2 span { color: var(--accent); margin-left: .025em; }
+  .intro p { margin: 0; max-width: 24em; line-height: 1.7; font-size: clamp(1.06rem, 1.45vw, 1.22rem); text-wrap: pretty; font-weight: 460; }
+  .intro .requirement { color: var(--ink-muted); font-size: .87rem; margin-top: 18px; max-width: 30em; }
+  .downloads, .release { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .downloads { margin: 30px 0 12px; }
+  .release { gap: 9px; }
+  .release .accent-link { font-weight: 550; }
+  .catalog { margin-top: clamp(42px, 5vw, 70px); }
+  .catalog-head { display: flex; align-items: center; gap: 32px; padding-bottom: 17px; border-bottom: 1px solid var(--line-strong); }
+  .filters, .query, .notice { display: flex; align-items: center; }
+  .filters { gap: 4px; }
+  .filters button { font-size: .875rem; padding: 8px 13px; border-radius: 40px; line-height: 1.5; color: var(--ink-muted); }
+  .filters button:hover { background: var(--bg-hover); }
+  .filters button[aria-pressed=true] { background: var(--ink); color: var(--panel); }
+  .filters span { font-size: .75rem; margin-left: 5px; font-variant-numeric: tabular-nums; }
+  .query { margin-left: auto; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--panel); gap: 8px; color: var(--ink-muted); cursor: text; }
+  .query:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
+  .query input { background: transparent; border: 0; height: 38px; padding: 0; outline: 0; width: 170px; color: var(--ink); font-size: .88rem; }
+  .query input::placeholder { color: var(--ink-faint); }
+  kbd { border-radius: 4px; border: 1px solid var(--line); padding: 0 6px; font-size: .76rem; }
+  ul { padding: 0; margin: 0; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) 16% auto auto; align-items: center; gap: clamp(14px, 2.6vw, 36px); border-bottom: 1px solid var(--line); padding: 22px 0; }
+  .summary { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 18px; align-items: center; }
+  .summary:hover h3 { color: var(--accent); }
+  .summary h3 { margin: 0; letter-spacing: -.03em; font-size: 1.12rem; font-weight: 660; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; line-height: 1.4; }
+  .summary span { font-size: .78rem; font-weight: 400; color: var(--ink-faint); letter-spacing: 0; }
+  .summary p { margin: 5px 0 0; font-size: .88rem; color: var(--ink-muted); line-height: 1.6; text-wrap: pretty; }
+  .platform { color: var(--ink); font-size: .875rem; font-weight: 520; }
+  .platform .meta { font-weight: 400; margin-top: 3px; }
+  .resources { display: flex; gap: 18px; }
+  .resources a { gap: 4px; }
+  .actions { display: flex; gap: 8px; }
+  .actions .btn { min-height: 39px; padding: 8px 14px; font-size: .865rem; }
+  .actions .primary { background: var(--surface); color: var(--accent); }
+  .actions .primary:hover { background: var(--accent); color: var(--panel); }
+  .empty { padding: 42px 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; color: var(--ink-muted); }
+  .notice { gap: 10px; align-items: flex-start; font-size: .84rem; line-height: 1.75; color: var(--ink-muted); margin: 24px 0 0; }
+  .notice :global(svg) { margin-top: 3px; }
+  @media (max-width: 1040px) {
+    .picker button { font-size: .92rem; gap: 7px; }
+    .picker img { width: 27px; height: 27px; }
+    .spotlight { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 3%; }
+    .downloads { gap: 6px; }
+    .intro .btn { padding-inline: 11px; font-size: .84rem; }
+    .intro { padding: 0 0 22px; }
+    .catalog-head { gap: 15px; }
+    .resources { display: grid; gap: 0; justify-items: start; }
+    .resources a { min-height: 30px; }
+  }
+  @media (max-width: 850px) {
+    .picker { gap: 3px; margin: 18px 0 26px; }
+    .picker button { flex-direction: column; min-height: 74px; gap: 3px; font-size: .8rem; }
+    .picker img { width: 32px; height: 32px; }
+    .spotlight { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+    .intro { padding: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 20px; width: 100%; }
+    .intro h2 { grid-area: 2 / 1; margin: 0; }
+    .intro p { grid-area: 3 / 1; font-size: 1rem; }
+    .intro .downloads { margin: 0; grid-area: 1 / 2 / 3; align-self: center; }
+    .intro .release { grid-area: 3 / 2; align-self: start; }
+    .intro .requirement { display: none; }
+    .spotlight[data-product=codexmaster] .requirement { display: block; grid-area: 4/1/5/-1; margin: 0; max-width: none; font-size: .8rem; }
+    .catalog-head { flex-wrap: wrap; }
+    .query input { width: 145px; }
+    li { grid-template-columns: minmax(0, 1fr) 130px auto; gap: 8px 24px; }
+    .summary { grid-area: 1 / 1 / 3; gap: 12px; }
+    .actions { grid-area: 1 / 3 / 3; }
+    .resources { grid-area: 2 / 2; display: flex; gap: 10px; }
+    .resources a { font-size: .8rem; }
+    .platform { font-size: .82rem; }
+  }
+  @media (max-width: 720px) {
+    .picker { margin: 16px -5px 22px; gap: 2px; }
+    .picker button { font-size: clamp(.61rem, 2.35vw, .78rem); letter-spacing: -.045em; min-height: 72px; }
+    .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .intro h2 { font-size: clamp(2.1rem, 9.6vw, 2.68rem); }
+    .intro p { max-width: 100%; font-size: 1rem; }
+    .intro .requirement { line-height: 1.5; }
+    .intro .downloads { margin-top: 8px; align-self: start; gap: 8px; }
+    .intro .release { gap: 7px; }
+    .intro .btn { font-size: .85rem; padding-inline: 13px; }
+    .intro .eyebrow { font-size: .8rem; }
+    .catalog-head { flex-wrap: wrap; display: grid; grid-template-columns: 1fr auto; gap: 14px 8px; }
+    .query { grid-column: 1/-1; width: 100%; }
+    .query input { width: 100%; flex: 1; font-size: 1rem; }
+    .filters { gap: 0; }
+    .filters button { padding: 7px 10px; font-size: .83rem; }
+    .filters span { display: none; }
+    li { grid-template-columns: minmax(0,1fr) auto; gap: 14px 12px; }
+    .summary { grid-area: 1 / 1 / 2 / -1; }
+    .summary img { width: 43px; height: 43px; }
+    .summary p { font-size: .855rem; }
+    .platform { grid-area: 2/1; }
+    .resources { grid-area: 3/1; gap: 16px; }
+    .actions { grid-area: 3/2; }
+    .platform .meta { display: inline; margin-left: 10px; }
+    .actions .btn { font-size: .83rem; padding: 8px 12px; }
+  }
+  @media (max-width: 420px) {
+    .picker .short { display: block; font-size: .7rem; letter-spacing: -.02em; }
+    .picker button { min-height: 65px; }
+    .picker button .full { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .resources { gap: 9px; }
+
+    .resources :global(svg) { display: none; }
+    .actions { gap: 5px; }
+    .catalog-head .section-title { font-size: 1.08rem; }
+    .filters button { padding: 7px 8px; }
+  }
+  @media (max-width: 375px) {
+    .actions .btn { padding-inline: 9px; }
+    .intro .btn { padding-inline: 10px; font-size: .8rem; }
+    .intro .release { font-size: .76rem; }
+    .filters button { font-size: .8rem; padding-inline: 7px; }
+    .actions :global(svg) { display: none; }
+  }
+</style>

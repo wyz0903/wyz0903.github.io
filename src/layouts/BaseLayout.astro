@@ -1,59 +1,141 @@
 ---
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
-import { SITE, type Lang } from '../config/site';
+import Icon from '../components/Icon.astro';
+import { SITE, getSwitchLangHref, type Lang } from '../config/site';
 
 interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  image?: string;
 }
 
-const { lang = 'zh' } = Astro.props;
+const { lang = 'zh', image } = Astro.props;
 const cfg = SITE[lang];
 const { title = cfg.title, description = cfg.tagline } = Astro.props;
 const currentPath = Astro.url.pathname;
 const pageTitle = title === cfg.title ? title : `${title} · ${cfg.author}`;
+const zh = lang === 'zh';
+const home = zh ? '/' : '/en/';
+const software = currentPath.includes('/tools/');
+const alternate = getSwitchLangHref(currentPath, lang);
+const absolute = (path: string) => new URL(path, Astro.site || Astro.url).href;
 ---
 
 <!doctype html>
-<html lang={lang === 'en' ? 'en' : 'zh-CN'}>
+<html lang={zh ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={absolute(currentPath)} />
+    {image && <meta property="og:image" content={absolute(image)} />}
+    {(software || currentPath === home) && (
+      <>
+        <link rel="canonical" href={absolute(currentPath)} />
+        <link rel="alternate" hreflang="zh-CN" href={absolute(zh ? currentPath : alternate)} />
+        <link rel="alternate" hreflang="en" href={absolute(zh ? alternate : currentPath)} />
+      </>
+    )}
     <title>{pageTitle}</title>
     <script is:inline>
-      (function () {
-        let theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (_) {}
-        if (!theme) {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
+      (() => {
+        let mode;
+        try { mode = localStorage.getItem('theme'); } catch {}
+        document.documentElement.dataset.theme = mode === 'dark' || mode === 'light' ? mode :
+          matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       })();
     </script>
   </head>
-  <body>
-    <div class="shell">
-      <Sidebar currentPath={currentPath} lang={lang} />
-      <div class="content-column">
-        <main class="reveal">
-          <slot />
-        </main>
+  <body class:list={{ software }}>
+    {software ? (
+      <>
+        <a class="skip" href="#main">{zh ? '跳至正文' : 'Skip to content'}</a>
+        <header class="suite-top">
+          <nav class="wide" aria-label={zh ? '站点导航' : 'Site navigation'}>
+            <a class="wordmark" href={home + 'tools/'}>
+              <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+                <rect x="1" y="1" width="34" height="34" rx="9" fill="#211e1b" stroke="#ffffff" stroke-opacity=".18" />
+                <path d="M7.5 25V11h3.3l5.6 8 5.6-8h3.3v14h-3.4v-8.6l-5.5 7.5-5.5-7.5V25z" fill="#fff9ef"/>
+                <circle cx="29" cy="23.4" r="1.85" fill="#b899ff"/>
+              </svg>
+              Master <span>{zh ? '系列' : 'Series'}</span>
+            </a>
+            <div class="suite-controls">
+              <a href={home + '#tools'}>{cfg.author}<span class="home-label">{zh ? '的主页' : '’s homepage'}</span></a>
+              <a class="git" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={14} /></a>
+              <i></i>
+              <a class="switch" href={alternate} lang={zh ? 'en' : 'zh-CN'} hreflang={zh ? 'en' : 'zh-CN'}>{cfg.langSwitchLabel}</a>
+              <button id="theme-toggle" aria-label={zh ? '切换明暗主题' : 'Toggle light and dark themes'} title={zh ? '切换主题' : 'Switch theme'}>
+                <span class="when-light"><Icon name="moon" size={18}/></span>
+                <span class="when-dark"><Icon name="sun" size={18}/></span>
+              </button>
+            </div>
+          </nav>
+        </header>
+        <main id="main" class="wide"><slot /></main>
+        <footer class="wide suite-footer">
+          <a href={home}>{cfg.author}</a>
+          <span>·</span>
+          <a href={home + 'tools/'}>{zh ? 'Master 系列' : 'Master Series'}</a>
+          <a href="#main">{zh ? '回到顶部' : 'Back to top'} ↑</a>
+        </footer>
+      </>
+    ) : (
+      <div class="shell">
+        <Sidebar currentPath={currentPath} lang={lang} />
+        <div class="content-column"><main class="reveal"><slot /></main></div>
       </div>
-    </div>
+    )}
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+    </script>
   </body>
 </html>
+
+<style>
+  .skip { position: fixed; z-index: 10; top: -90px; padding: 10px; background: var(--bg); }
+  .skip:focus { top: 8px; left: 8px; }
+  .wide { max-width: 1220px; padding-inline: clamp(16px, 4vw, 56px); margin: 0 auto; }
+  .suite-top { border-bottom: 1px solid var(--line); background: var(--panel); }
+  .suite-top nav, .wordmark, .suite-controls, .git, .suite-footer { display: flex; align-items: center; }
+  .suite-top nav { justify-content: space-between; height: 74px; gap: 12px; }
+  .wordmark { color: var(--ink); font-weight: 730; font-size: 1.23rem; letter-spacing: -.045em; line-height: 1; }
+  .wordmark svg { margin-right: 10px; }
+  .wordmark span { margin-left: .22em; font-weight: 500; color: var(--ink-muted); }
+  :global(html[lang="zh-CN"]) .wordmark span { font-size: .95rem; letter-spacing: .015em; margin-left: 7px; }
+  .suite-controls, .suite-footer { gap: clamp(12px, 2.4vw, 30px); font-size: .875rem; font-weight: 500; color: var(--ink-muted); }
+  .git { gap: 3px; }
+  .suite-controls i { width: 1px; height: 17px; background: var(--line-strong); }
+  .suite-controls a, .suite-footer a { line-height: 42px; }
+  .suite-controls a:hover, .suite-footer a:hover { color: var(--accent); }
+  #theme-toggle { width: 36px; height: 36px; display: grid; place-items: center; background: var(--bg-subtle); color: var(--ink); border-radius: 50%; border: 0; cursor: pointer; margin-left: -6px; }
+  #theme-toggle:hover { background: var(--bg-hover); }
+  .when-light, :global([data-theme=dark]) .when-dark { display: flex; }
+  .when-dark, :global([data-theme=dark]) .when-light { display: none; }
+  .suite-footer { margin-top: 72px; padding-block: 24px 36px; gap: 12px; color: var(--ink-muted); font-size: .8rem; }
+  .suite-footer a:last-child { margin-left: auto; }
+  @media (max-width: 660px) {
+    .suite-top nav { height: 62px; }
+    .suite-controls { font-size: .82rem; gap: 14px; }
+    .suite-controls .git, .home-label { display: none; }
+    .wordmark { font-size: 1.1rem; }
+    .wordmark svg { margin-right: 7px; width: 29px; }
+    #theme-toggle { width: 32px; height: 32px; }
+    .suite-footer { margin-top: 32px; }
+  }
+  @media (max-width: 405px) {
+    .wordmark span, .suite-controls i { display: none; }
+    .suite-controls { gap: 12px; }
+  }
+</style>

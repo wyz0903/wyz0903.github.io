@@ -1,0 +1,347 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PreviewGallery from '../../../components/PreviewGallery.astro';
+import Icon from '../../../components/Icon.astro';
+import { catalog, size, type Product } from '../../../data/previews';
+import type { Lang } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of ['zh', 'en'] as const) {
+    const tools = await catalog(lang);
+    for (const tool of tools) paths.push({
+      params: { lang: lang === 'en' ? 'en' : undefined, id: tool.slug },
+      props: { lang, tool, others: tools.filter(other => other.slug !== tool.slug) },
+    });
+  }
+  return paths;
+}
+
+interface Props { lang: Lang; tool: Product; others: Product[] }
+const { lang, tool, others } = Astro.props;
+const zh = lang === 'zh';
+const home = zh ? '/tools/' : '/en/tools/';
+const { release, title, repo, primary, slug } = tool;
+const history = repo + '/releases';
+const titleText = zh ? title + ' 下载与使用说明' : title + ' downloads and guide';
+const version = release.version;
+const notes = tool.changelog.find(entry => entry.version === version);
+const copy = zh ? '复制' : 'Copy';
+const multi = release.downloads.length > 1;
+---
+<BaseLayout {lang} title={titleText} description={tool.overview} image={tool.shots[0].src}>
+  <article data-product={slug}>
+    <nav class="crumb" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>
+      <a class="sub-link" href={home + '#' + slug}><Icon name="back" size={15}/>{zh ? '全部软件' : 'All apps'}</a>
+      <span>/</span>{title}
+    </nav>
+    <header class="lead">
+      <div class="intro">
+        <div class="identity">
+          <img class="icon-app" src={tool.icon} width="66" height="66" alt=""/>
+          <div>
+            <div class="eyebrow">{tool.category}</div>
+            <div class="meta">{tool.format}</div>
+          </div>
+        </div>
+        <h1>{title}</h1>
+        <p>{tool.overview}</p>
+        <div class="actions">
+          <a href={primary.url} class="btn primary"><Icon name="download" /> {tool.download}</a>
+          <a href="#downloads" class="btn">{zh ? (multi ? '全部文件与校验' : '安装包校验') : (multi ? 'Files & checksums' : 'Verify file')}</a>
+        </div>
+        <div class="info meta"><span class="mono">{version}</span> · {size(primary.bytes)} · <time datetime={release.updatedAt}>{release.updatedAt}</time></div>
+        {slug === 'codexmaster' && (
+          <p class="note">{zh ? '完整包内含 APK，手机需配合电脑使用。' : 'The ZIP includes the APK. A PC is required.'}
+            <a class="accent-link" href={release.downloads[1].url}>{zh ? '仅下载手机 APK' : 'Get APK only'}</a></p>
+        )}
+        <div class="links">
+          <a class="sub-link" href={repo} target="_blank" rel="noopener noreferrer"><Icon name="code" /> {zh ? '源码' : 'Source'}</a>
+          <a class="sub-link" href={tool.guide} target="_blank" rel="noopener noreferrer"><Icon name="file" /> {zh ? '使用指南' : 'Guide'}</a>
+          <a class="sub-link" href={history} target="_blank" rel="noopener noreferrer"><Icon name="history" /> {zh ? '全部版本' : 'All releases'}</a>
+          <a class="sub-link" href={repo + '/issues'} target="_blank" rel="noopener noreferrer">{zh ? '反馈问题' : 'Issues'}<Icon name="external" size={14}/></a>
+        </div>
+      </div>
+      <PreviewGallery {tool} {lang} eager />
+    </header>
+
+    {notes && (
+      <aside class="whats-new">
+        <strong>{zh ? '本次更新' : 'What’s new'}</strong>
+        <p>{notes.notes.join(' ')}</p>
+        <a class="accent-link" href="#versions">{zh ? '历史版本' : 'Earlier releases'} ↓</a>
+      </aside>
+    )}
+
+    <section id="downloads" aria-labelledby="packages">
+      <div class="section-head">
+        <h2 class="section-title" id="packages">{zh ? '下载与校验' : 'Downloads and verification'}</h2>
+        <a class="sub-link" href={history + '/download/' + version + '/SHA256SUMS.txt'}>SHA256SUMS.txt <Icon name="download" size={15}/></a>
+      </div>
+      <div class="files">
+        {release.downloads.map(file => (
+          <div class="package" data-bytes={file.bytes} data-filename={file.filename}>
+            <div class="file">
+              <strong>{zh ? file.labelZh : file.labelEn}</strong>
+              <span class="meta">{size(file.bytes)}</span>
+              <div class="filename mono">{file.filename}</div>
+            </div>
+            <div class="digest">
+              <div class="digest-label">SHA-256
+                <button class="copy" type="button" aria-label={(zh ? '复制 SHA-256 · ' : 'Copy SHA-256 · ') + file.filename}>
+                  <Icon name="copy" size={14}/><span aria-live="polite">{copy}</span>
+                </button>
+              </div>
+              <code class="mono">{file.sha256}</code>
+            </div>
+            <a class:list={['btn', {primary:file.primary}]} href={file.url} aria-label={(zh ? '下载 ' : 'Download ') + file.filename}>
+              <Icon name="download" size={16}/>{zh ? '下载' : 'Download'}
+            </a>
+          </div>
+        ))}
+      </div>
+      <div id="verify" hidden>
+        <div class="explain">
+          <Icon name="shield" size={22}/>
+          <div><strong>{zh ? '在本机校验文件' : 'Verify a local file'}</strong>
+            <p>{zh ? '选择上方下载的任一文件，与此版本的 SHA-256 比对。文件只在浏览器内读取。' :
+              'Select a file from this release to compare its SHA-256. The file stays in your browser.'}</p>
+          </div>
+        </div>
+        <input type="file" hidden/>
+        <button type="button" class="btn">{zh ? '选择文件' : 'Choose file'}</button>
+        <output role="status" aria-live="polite" hidden></output>
+      </div>
+    </section>
+
+    <div class="guides">
+      <section>
+        <h2 class="section-title">{zh ? '主要功能' : 'Features'}</h2>
+        <ul>{tool.capabilities.map(feature => <li>{feature}</li>)}</ul>
+      </section>
+      <section>
+        <h2 class="section-title">{zh ? '安装与更新' : 'Installation and updates'}</h2>
+        <ol>{tool.usage.map(step => <li>{step}</li>)}</ol>
+        {tool.demo && <details>
+          <summary>{slug === 'revisemaster' ? (zh ? '从源码仓库检查更新' : 'Check for updates from the source tree') :
+            (zh ? '命令行示例' : 'Command line examples')}</summary>
+          <pre><code class="mono">{tool.demo}</code></pre>
+        </details>}
+      </section>
+    </div>
+
+    <section id="versions">
+      <div class="section-head">
+        <h2 class="section-title">{zh ? '历史版本' : 'Release history'}</h2>
+        <a class="sub-link" href={history} target="_blank" rel="noopener noreferrer">{zh ? '全部版本' : 'All releases'}<Icon name="external" size={15}/></a>
+      </div>
+      <ul class="history">
+        {tool.changelog.map(entry => (
+          <li>
+            <div>
+              <a href={history + '/tag/' + entry.version} class="version" target="_blank" rel="noopener noreferrer">
+                <strong class="mono">{entry.version}</strong><Icon name="external" size={13}/>
+              </a>
+              <time class="meta" datetime={entry.date}>{entry.date}</time>
+            </div>
+            <p>{entry.notes.join(' ')}</p>
+            <a href={history + '/tag/' + entry.version} target="_blank" rel="noopener noreferrer" class="sub-link">
+              {entry.version === version ? (zh ? '当前版本' : 'Current release') : (zh ? '下载此版本' : 'Get this release')} <Icon name="download" size={15}/>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <nav class="others" aria-label={zh ? '更多软件' : 'More software'}>
+      {others.map(app => (
+        <a href={app.href} data-product={app.slug}><img src={app.icon} alt="" width="36" height="36" loading="lazy"/>
+          <div>{app.title}<small>{app.category}</small></div><Icon name="arrow" size={16}/></a>
+      ))}
+    </nav>
+  </article>
+</BaseLayout>
+
+<script>
+  const zh = document.documentElement.lang === 'zh-CN';
+  const files = [...document.querySelectorAll<HTMLElement>('.package')].map(file => {
+    const code = file.querySelector('code')!;
+    const button = file.querySelector('button')!;
+    const state = button.querySelector('span')!;
+    const text = code.textContent!.trim();
+    const original = state.textContent;
+    let timer: number;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(text);
+        state.textContent = zh ? '已复制' : 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        state.textContent = zh ? '请手动复制' : 'Copy selection';
+      }
+      timer = window.setTimeout(() => state.textContent = original, 2000);
+    });
+    return {bytes: Number(file.dataset.bytes), name: file.dataset.filename, hash: text};
+  });
+  const area = document.getElementById('verify')!;
+  const picker = area.querySelector('input')!;
+  const choose = area.querySelector('button')!;
+  const result = area.querySelector('output')!;
+  function report(status: string, message: string) {
+    result.hidden = false;
+    result.dataset.status = status;
+    result.textContent = message;
+  }
+  if (window.crypto?.subtle && typeof File.prototype.arrayBuffer === 'function') area.hidden = false;
+  choose.addEventListener('click', () => picker.click());
+  picker.addEventListener('change', async () => {
+    const file = picker.files?.[0];
+    picker.value = '';
+    if (!file) return;
+    const candidates = files.filter(f => f.bytes === file.size);
+    const prefix = file.name + ' · ';
+    if (!candidates.length) {
+      report('error', prefix + (zh ? '大小与本版发布文件不符。请检查版本和下载是否完整。' : 'Size mismatch. Check the release version and whether the download finished.'));
+      return;
+    }
+    choose.disabled = true;
+    report('busy', prefix + (zh ? '正在校验…' : 'Checking…'));
+    try {
+      const buffer = await file.arrayBuffer();
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
+      const hex = Array.from(hash, n => n.toString(16).padStart(2,'0')).join('');
+      const hit = candidates.find(f => f.hash === hex);
+      if (hit) {
+        report('ok', prefix + (zh ? 'SHA-256 一致' : 'SHA-256 matches') + (hit.name !== file.name ? ' · ' + hit.name : ''));
+      } else {
+        report('error', prefix + (zh ? 'SHA-256 不一致。请勿安装，请从上方链接重新下载。' : 'SHA-256 mismatch. Do not install this file. Download a fresh copy using the link above.'));
+      }
+    } catch {
+      report('error', prefix + (zh ? '无法完成校验。请重新选择文件或手动核对 SHA-256。' : 'Unable to verify. Select the file again or compare SHA-256 manually.'));
+    } finally {
+      choose.disabled = false;
+    }
+  });
+</script>
+<style>
+  .crumb, .identity, .links, .actions, .section-head, .digest-label, .copy, .version, .explain, .others a { display: flex; align-items: center; }
+  .crumb { gap: 12px; margin: 21px 0 30px; font-size: .86rem; color: var(--ink-faint); }
+  .crumb span { color: var(--line-strong); }
+  .lead { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap: 5%; align-items: center; }
+  .identity { gap: 16px; }
+  .identity .meta { margin-top: 2px; }
+  h1 { margin: 19px 0 15px; font-size: clamp(2.3rem, 4vw, 3.3rem); font-weight: 740; letter-spacing: -.055em; line-height: 1.14; }
+  p { margin: 0; }
+  .intro p { font-size: 1.01rem; color: var(--ink-muted); line-height: 1.84; text-wrap: pretty; }
+  .actions { gap: 10px; flex-wrap: wrap; margin: 24px 0 9px; }
+  .info { word-spacing: 4px; }
+  .links { margin-top: 15px; flex-wrap: wrap; gap: 4px 20px; }
+  .links a { gap: 6px; }
+  .intro .note { font-size: .84rem; margin-top: 8px; max-width: 32em; }
+  .note a { margin-left: .4em; white-space: nowrap; }
+  .whats-new { display: flex; align-items: baseline; gap: 26px; font-size: .9rem; color: var(--ink-muted); margin-top: 38px; border-radius: 12px; padding: 19px 24px; background: color-mix(in srgb, var(--surface) 66%, var(--panel)); }
+  .whats-new strong, .whats-new a { color: var(--accent); flex: none; }
+  .whats-new a { margin-left: auto; font-size: .85rem; }
+  section { margin-top: 52px; }
+  .section-head { justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .files { background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
+  .package { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr) auto; gap: 32px; padding: 22px 26px; align-items: center; }
+  .package + .package { border-top: 1px solid var(--line); }
+  .file { font-size: .94rem; }
+  .file .meta { display: inline-block; margin-left: 5px; }
+  .filename { overflow-wrap: anywhere; color: var(--ink-muted); margin-top: 4px; }
+  .digest-label { gap: 14px; font-size: .78rem; color: var(--ink-muted); }
+  .copy { gap: 5px; min-height: 32px; padding-inline: 4px; font-size: .81rem; font-weight: 530; color: var(--accent); }
+  .copy:hover { text-decoration: underline; }
+  .digest code { display: block; color: var(--ink-muted); overflow-wrap: anywhere; font-size: .805rem; line-height: 1.55; user-select: all; }
+  #verify { margin-top: 14px; padding: 18px 26px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: center; border-radius: var(--round); background: var(--bg-subtle); }
+  .explain { gap: 15px; font-size: .93rem; }
+  .explain :global(svg) { color: var(--accent); }
+  .explain p { margin-top: 2px; font-size: .86rem; color: var(--ink-muted); }
+  #verify .btn:disabled { cursor: progress; opacity: .55; }
+  output { font-size: .85rem; background: var(--panel); font-weight: 530; padding: 10px 14px; grid-column: 1/-1; border-radius: 8px; overflow-wrap: anywhere; }
+  output[data-status=ok] { color: #0b704a; }
+  output[data-status=error] { color: #b6251a; }
+  :global([data-theme="dark"]) output[data-status=ok] { color: #70e4b1; }
+  :global([data-theme="dark"]) output[data-status=error] { color: #ff9d93; }
+  .guides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7%; }
+  .guides ul, .guides ol { padding-left: 1.2rem; margin: 22px 0 0; }
+  .guides li { padding-left: 6px; font-size: .95rem; line-height: 1.85; color: var(--ink-muted); text-wrap: pretty; }
+  .guides li + li { margin-top: 14px; }
+  .guides li::marker { color: var(--accent); font-weight: 650; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; font-size: .86rem; color: var(--accent); font-weight: 550; }
+  pre { max-width: 100%; padding: 12px 16px; overflow: auto; border-radius: 10px; background: var(--bg-subtle); }
+  .history { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .history li { display: grid; grid-template-columns: 9em minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 17px 0; color: var(--ink-muted); font-size: .91rem; border-bottom: 1px solid var(--line); }
+  .version { gap: 8px; color: var(--accent); width: fit-content; }
+  .version .mono { font-size: .93rem; }
+  .version:hover { text-decoration: underline; }
+  .others { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 52px; }
+  .others a { gap: 12px; padding: 17px; border-radius: 13px; border: 1px solid var(--line); font-weight: 620; color: var(--ink); line-height: 1.6; letter-spacing: -.02em; }
+  .others small { display: block; color: var(--ink-muted); font-size: .795rem; font-weight: 400; letter-spacing: 0; }
+  .others :global(svg) { margin-left: auto; color: var(--ink-faint); }
+  .others a:hover { color: var(--accent); background: var(--surface); border-color: transparent; }
+  @media (max-width: 1030px) {
+    .lead { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 3%; }
+    .actions .btn { padding-inline: 12px; font-size: .855rem; }
+    .links { gap: 0 12px; }
+    .links a { font-size: .8rem; }
+    .others a { padding: 12px; font-size: .9rem; gap: 9px; }
+    .others :global(svg) { display: none; }
+  }
+  @media (max-width: 850px) {
+    .lead, .guides { grid-template-columns: minmax(0,1fr); gap: 0; }
+    .intro { margin-bottom: 26px; }
+    .crumb { margin: 12px 0 20px; }
+    .identity img { width: 56px; height: 56px; }
+    h1 { margin: 14px 0 10px; }
+    .actions { margin-top: 18px; }
+    .links { margin-top: 10px; gap: 0 20px; }
+    .whats-new { margin-top: 28px; gap: 14px; }
+    .package { padding: 16px 18px; gap: 16px; grid-template-columns: minmax(0,1fr) auto; }
+    .digest { grid-column: 1/-1; }
+    .package .btn { grid-area: 1/2; }
+    .others { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    section, .others { margin-top: 36px; }
+  }
+  @media (max-width: 560px) {
+    .whats-new { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; padding: 15px 17px; }
+    .whats-new p { grid-area: 2/1/3/-1; }
+    .intro p, .guides li { font-size: .92rem; }
+    .intro .links { gap: 0 13px; }
+    .section-head { gap: 4px 10px; margin-bottom: 12px; }
+    .section-head .sub-link { font-size: .78rem; }
+    .file .meta { margin: 1px 0 0; }
+    .file strong { display: block; }
+    .file { font-size: .895rem; }
+    .package { gap: 6px 10px; padding: 14px; }
+    .filename { font-size: .76rem; }
+    .package .btn { min-height: 40px; padding-inline: 11px; font-size: .8rem; }
+    .digest code { font-size: .76rem; }
+    #verify { grid-template-columns: minmax(0,1fr); padding: 16px; }
+    .explain { align-items: flex-start; gap: 10px; }
+    .explain :global(svg) { margin-top: 2px; }
+    .explain p { font-size: .82rem; }
+    .history li { grid-template-columns: minmax(0,1fr) auto; gap: 7px; padding-block: 15px; font-size: .87rem; }
+    .history li div { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .history li p { grid-area: 2/1/3/-1; }
+    .history li .sub-link { font-size: .8rem; }
+    .others { gap: 8px; }
+    .others img { width: 29px; height: 29px; }
+    .others a { padding: 10px 7px; font-size: .81rem; gap: 6px; min-width: 0; }
+    .others small { font-size: .73rem; }
+    .version .mono { font-size: .84rem; }
+  }
+  @media (max-width: 370px) {
+    .others { grid-template-columns: 1fr; }
+    .intro .btn { font-size: .8rem; padding-inline: 9px; }
+    .file .meta { display: block; }
+    .intro .links { gap: 0 10px; }
+    .intro .links :global(svg) { display: none; }
+  }
+</style>

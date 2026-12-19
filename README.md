@@ -1,47 +1,53 @@
 # wyz0903.github.io
 
-基于 **Astro** 构建的中英双语个人学术主页与 Master 系列开源软件发布站，使用 GitHub Actions 自动部署至 GitHub Pages（`https://wyz0903.github.io`）。
+[个人主页](https://wyz0903.github.io/) · [Master 系列](https://wyz0903.github.io/tools/) · [English](https://wyz0903.github.io/en/tools/)
+
+Astro 生成中英双语静态页面，推送到 `main` 后由 GitHub Actions 部署到 GitHub Pages。软件安装包和旧版本都由对应的公开 GitHub 仓库托管。
 
 ## 本地开发
 
-```bash
-npm install
-npm run dev      # 启动本地开发预览 (http://localhost:4321)
-npm run build    # 构建静态站点至 dist/
-npm run preview  # 预览构建产物
+使用 Node.js 24，在站点目录运行以下命令。
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-## 日常维护指南
+## 更新内容
 
-### 1. 修改个人资料与学术信息
-- 站点全局配置与左侧目录导航：编辑 `src/config/site.ts`
-- 中英文个人经历、研究方向、论文成果、项目与专利、荣誉奖项、学术交流及英文软件详情：编辑 `src/data/profile.ts`
+- 站点信息与栏目在 `src/config/site.ts`。中英文个人经历和英文软件说明在 `src/data/profile.ts`。
+- 中文软件说明在 `src/content/tools/<id>.md`。两个语言版本的更新日志使用相同的标签和日期，日期按北京时间填写。每个标签都链接到发布该版本的仓库页面。
+- 把已去除个人信息的 WebP 界面截图放入 `public/previews/<id>/`，在 `src/data/previews.ts` 填写截图名称、标签和说明。第一张用于总览。软件图标放在 `public/icons/<id>.svg`。
+- `src/data/releases.json` 集中保存下载地址、标签、文件名、字节数和 SHA-256。页面在构建时读取同一份数据。用户选择的文件只在本机浏览器内校验。
 
-### 2. 更新软件说明与界面预览
-- 中文软件详情页结构化数据：编辑 `src/content/tools/<id>.md`
-- 软件界面预览图与演示命令：将截图放入 `public/previews/<id>/` 并在 `src/data/previews.ts` 中配置
+## 发布新版
 
-### 3. 发布软件新版本与同步本地技能
-所有软件发行包均托管在对应开源仓库的 **GitHub Releases**，本站通过 `src/data/releases.json` 统一同步版本号、下载链接与 SHA-256 校验值。日常版本维护可直接使用以下脚本：
+各应用仓库与站点目录并列。使用 PowerShell 和已登录的 GitHub CLI。以下命令用 PromptMaster 演示，`$version` 为待发布的三段版本号，不带 v。
 
 ```powershell
-# 1) 一键同步某款软件仓库内的全部版本号文件（package.json / lock / pyproject / skill）
-.\scripts\bump-version.ps1 -Tool revisemaster -Version 1.1.1
-
-# 2) 构建安装包后发布 GitHub Release 并同步 src/data/releases.json
-.\scripts\publish-release.ps1 -Tool papermaster -Version 0.10.1 -Files @('...')
-
-# 3) 仅在 skill 协议或 CLI 命令变更时，一键同步本机 Claude Code / Codex / Antigravity 技能副本
-.\scripts\sync-skills.ps1
+$version = Read-Host 'Version'
+.\scripts\bump-version.ps1 -Tool promptmaster -Version $version -DryRun
+.\scripts\bump-version.ps1 -Tool promptmaster -Version $version
 ```
 
-### 4. 自动上线
-修改完成后提交并推送至 `main` 分支：
+在应用仓库中完成构建、测试和提交，把对应的 `v<版本号>` 标签推送到 GitHub，再回到站点目录。
 
-```bash
-git add .
-git commit -m "Update site content"
-git push
+```powershell
+$package = "..\PromptMaster\release\PromptMaster-$version-win-x64-setup.exe"
+$release = @{
+  Tool = 'promptmaster'
+  Version = $version
+  Files = @($package)
+  Notes = (Read-Host 'Release notes')
+}
+.\scripts\publish-release.ps1 @release -DryRun
+.\scripts\publish-release.ps1 @release
 ```
 
-GitHub Actions 会自动构建并更新 `https://wyz0903.github.io`。
+- `-DryRun` 只在本地检查文件名、大小和摘要。正式发布会验证远程标签，上传安装包及 `SHA256SUMS.txt`，核对 GitHub 的文件大小和摘要后写回站点数据。
+- `-Files` 传入当前应用的全部文件。PaperMaster 和 ReviseMaster 还需提供同版的技能包。CodexMaster 需提供 ZIP 和 APK，允许用 `本地路径|发布文件名` 指定上传名称。
+- 发布成功而站点数据写入失败时，可用同一批文件加 `-SyncOnly` 重新核对并同步，不重复创建发行版。
+- 更新两种语言的说明并运行 `npm run build`。检查中英文总览、下载、旧版链接和校验值后，提交站点改动并推送至 `main`。
+- `scripts/sync-skills.ps1` 用于在 Windows 上从已安装的 PaperMaster 或 ReviseMaster 同步本机技能。它会写入用户技能目录，使用前先核对目标位置和自定义修改。

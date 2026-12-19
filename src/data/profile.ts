@@ -364,6 +364,7 @@ export const PROFILE_EN = {
       usage: [
         'Run the Windows x64 installer. Press Ctrl + O to import your first PDFs. Upgrades preserve the library.',
         'Open Help to check for updates or install the bundled agent skill. The standalone skill requires PaperMaster.',
+        'For version 0.9.2, choose 打开发行页 (Open release page) in the update dialog and run the .exe installer.',
       ],
       changelog: [
         { version: 'v0.11.1', date: '2026-12-20', notes: ['Reduced installer size and cleaned up partial downloads after interrupted updates.'] },

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import type { Lang } from '../config/site';
 import { PROFILE_EN, type EnToolDetail } from './profile';
@@ -102,13 +103,20 @@ export async function catalog(lang: Lang) {
     const rel = releases[slug];
     if (!rel || !english || data.title !== english.title || data.title !== rel.repo.split('/')[1] ||
         data.platforms.join() !== english.platforms.join() ||
+        data.changelog[0]?.version !== rel.version || data.changelog[0]?.date !== rel.updatedAt ||
+        new Set(data.changelog.map(c => c.version)).size !== data.changelog.length ||
         data.changelog.map(x => x.version + x.date).join() !== english.changelog.map(x => x.version + x.date).join() ||
         rel.downloads.filter(d => d.primary).length !== 1 ||
+        new Set(rel.downloads.map(d => d.filename)).size !== rel.downloads.length ||
         rel.downloads.some(d => d.url !== `https://github.com/${rel.repo}/releases/download/${rel.version}/${d.filename}` ||
-          !/^[a-f0-9]{64}$/.test(d.sha256) || !(d.bytes > 0))) {
+          !/^[a-f0-9]{64}$/.test(d.sha256) || !Number.isSafeInteger(d.bytes) || d.bytes < 1)) {
       throw new Error('Inconsistent software release data for ' + id);
     }
-    return product(lang === 'en' ? english : { ...data, slug }, lang);
+    const app = product(lang === 'en' ? english : { ...data, slug }, lang);
+    for (const asset of [app.icon, ...app.shots.map(s => s.src)]) {
+      if (!existsSync('public' + asset)) throw new Error('Missing software asset ' + asset);
+    }
+    return app;
   });
   if (products.length !== Object.keys(releases).length) throw new Error('Missing software entry');
   return products;

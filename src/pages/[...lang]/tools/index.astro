@@ -154,7 +154,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
       if (!row.hidden) count++;
     }
     empty.hidden = count !== 0;
-    document.querySelector('.catalog [role="status"]')!.textContent = document.documentElement.lang === 'en' ? count + ' results' : '找到 ' + count + ' 款软件';
+    document.querySelector('.catalog [role="status"]')!.textContent = document.documentElement.lang === 'en' ? count + (count === 1 ? ' result' : ' results') : '找到 ' + count + ' 款软件';
   }
   for (const button of filters) button.addEventListener('click', () => {
     platform = button.dataset.platform!;

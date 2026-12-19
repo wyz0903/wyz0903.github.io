@@ -104,8 +104,8 @@ const multi = release.downloads.length > 1;
         <div class="explain">
           <Icon name="shield" size={22}/>
           <div><strong>{zh ? '在本机校验文件' : 'Verify a local file'}</strong>
-            <p>{zh ? '选择上方下载的任一文件，与此版本的 SHA-256 比对。文件只在浏览器内读取。' :
-              'Select a file from this release to compare its SHA-256. The file stays in your browser.'}</p>
+            <p>{zh ? '选择文件或将它拖到这里，与此版本的 SHA-256 比对。文件只在浏览器内读取。' :
+              'Choose a file or drop it here to compare its SHA-256. The file stays in your browser.'}</p>
           </div>
         </div>
         <input type="file" hidden/>
@@ -198,10 +198,30 @@ const multi = release.downloads.length > 1;
   }
   if (window.crypto?.subtle && typeof File.prototype.arrayBuffer === 'function') area.hidden = false;
   choose.addEventListener('click', () => picker.click());
-  picker.addEventListener('change', async () => {
-    const file = picker.files?.[0];
+  picker.addEventListener('change', () => {
+    verify(picker.files?.[0]);
     picker.value = '';
-    if (!file) return;
+  });
+  area.addEventListener('dragover', event => {
+    const data = event.dataTransfer;
+    if (!data?.types.includes('Files')) return;
+    event.preventDefault();
+    data.dropEffect = choose.disabled ? 'none' : 'copy';
+    area.classList.toggle('dragging', !choose.disabled);
+  });
+  area.addEventListener('dragleave', event => {
+    if (!area.contains(event.relatedTarget as Node | null)) area.classList.remove('dragging');
+  });
+  area.addEventListener('drop', event => {
+    event.preventDefault();
+    area.classList.remove('dragging');
+    const dropped = event.dataTransfer?.files;
+    if (choose.disabled || !dropped?.length) return;
+    if (dropped.length === 1) verify(dropped[0]);
+    else report('error', zh ? '请一次校验一个文件。' : 'Drop one file at a time.');
+  });
+  async function verify(file?: File) {
+    if (!file || choose.disabled) return;
     const candidates = files.filter(f => f.bytes === file.size);
     const prefix = file.name + ' · ';
     if (!candidates.length) {
@@ -225,7 +245,7 @@ const multi = release.downloads.length > 1;
     } finally {
       choose.disabled = false;
     }
-  });
+  }
 </script>
 <style>
   .crumb, .identity, .links, .actions, .section-head, .digest-label, .copy, .version, .explain, .others a { display: flex; align-items: center; }
@@ -262,6 +282,7 @@ const multi = release.downloads.length > 1;
   .explain { gap: 15px; font-size: .93rem; }
   .explain :global(svg) { color: var(--accent); }
   .explain p { margin-top: 2px; font-size: .86rem; color: var(--ink-muted); }
+  #verify.dragging { background: var(--surface); outline: 2px dashed var(--accent); outline-offset: -3px; }
   #verify .btn:disabled { cursor: progress; opacity: .55; }
   output { font-size: .85rem; background: var(--panel); font-weight: 530; padding: 10px 14px; grid-column: 1/-1; border-radius: 8px; overflow-wrap: anywhere; }
   output[data-status=ok] { color: #0b704a; }

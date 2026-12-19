@@ -59,7 +59,7 @@
   },
   "promptmaster": {
     "repo": "wyz0903/PromptMaster",
-    "version": "v0.11.0",
+    "version": "v0.11.1",
     "statusZh": "正式版",
     "statusEn": "Stable",
     "updatedAt": "2026-12-20",
@@ -68,11 +68,11 @@
         "labelZh": "Windows 64 位安装程序 (.exe)",
         "labelEn": "Windows x64 Installer (.exe)",
         "platform": "Windows",
-        "filename": "PromptMaster-0.11.0-win-x64-setup.exe",
-        "sha256": "73e9d63222865bd01108747d2be729db646b3f81e2ea16547f640613c58a4429",
-        "url": "https://github.com/wyz0903/PromptMaster/releases/download/v0.11.0/PromptMaster-0.11.0-win-x64-setup.exe",
+        "filename": "PromptMaster-0.11.1-win-x64-setup.exe",
+        "sha256": "a6475cd15d3f6ec75d57ee6d22f5746f7feadf7ca4af9746f553ba0b8e7ae38a",
+        "url": "https://github.com/wyz0903/PromptMaster/releases/download/v0.11.1/PromptMaster-0.11.1-win-x64-setup.exe",
         "primary": true,
-        "bytes": 113076225
+        "bytes": 113076278
       }
     ]
   },

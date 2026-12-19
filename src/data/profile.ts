@@ -412,6 +412,7 @@ export const PROFILE_EN = {
         'Model-assisted editing sends the draft to your configured provider. Choose DeepSeek or a compatible endpoint and optionally keep the key for this session only. Check for updates in Settings or the tray.',
       ],
       changelog: [
+        { version: 'v0.11.1', date: '2026-12-20', notes: ['Fixed a pause when comparing drafts with long final paragraphs and no trailing newline.'] },
         { version: 'v0.11.0', date: '2026-12-20', notes: ['Deferred editor startup and added field navigation, ordered template selection and draft recovery. Improved long diffs, streaming and multi-display placement.'] },
         { version: 'v0.10.0', date: '2026-12-18', notes: ['Updated themes, the floating editor and Windows installer while keeping preferences and personal templates.'] },
         { version: 'v0.9.1', date: '2026-12-17', notes: ['First open-source release with verified downloads and update checks from Settings and the tray.'] },

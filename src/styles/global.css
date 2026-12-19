@@ -138,6 +138,8 @@ img {
 
 /* Shared software pages */
 .software {
+  font-size: .97rem;
+  overflow-wrap: anywhere;
   --panel: #fff;
   --bg: #fbfbfc;
   --bg-subtle: #f2f3f5;
@@ -187,9 +189,10 @@ img {
   font-size: .91rem;
   font-weight: 580;
   line-height: 1.45;
-  white-space: nowrap;
+  max-width: 100%;
 }
 .software .btn {
+  text-align: center;
   min-height: 44px;
   padding: 10px 17px;
   border-radius: 10px;
@@ -211,10 +214,13 @@ img {
 .software [id] { scroll-margin-top: 22px; }
 .software .mono { font-size: .82rem; }
 body:has(dialog[open]) { overflow: hidden; }
+@media (scripting: none) {
+  .software :is(#theme-toggle, .picker, .filters, .query, .tabs, .copy) { display: none !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .software *, .software *::before, .software *::after { animation: none !important; transition: none !important; }
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .software { --round: 13px; }
   .software .btn { padding-inline: 14px; font-size: .86rem; }
 }

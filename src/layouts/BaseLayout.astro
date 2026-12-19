@@ -64,7 +64,7 @@ const absolute = (path: string) => new URL(path, Astro.site || Astro.url).href;
                 <path d="M7.5 25V11h3.3l5.6 8 5.6-8h3.3v14h-3.4v-8.6l-5.5 7.5-5.5-7.5V25z" fill="#fff9ef"/>
                 <circle cx="29" cy="23.4" r="1.85" fill="#b899ff"/>
               </svg>
-              Master <span>{zh ? '系列' : 'Series'}</span>
+              <b>Master</b> <span>{zh ? '系列' : 'Series'}</span>
             </a>
             <div class="suite-controls">
               <a href={home + '#tools'}>{cfg.author}<span class="home-label">{zh ? '的主页' : '’s homepage'}</span></a>
@@ -111,6 +111,7 @@ const absolute = (path: string) => new URL(path, Astro.site || Astro.url).href;
   .suite-top nav, .wordmark, .suite-controls, .git, .suite-footer { display: flex; align-items: center; }
   .suite-top nav { justify-content: space-between; height: 74px; gap: 12px; }
   .wordmark { color: var(--ink); font-weight: 730; font-size: 1.23rem; letter-spacing: -.045em; line-height: 1; }
+  .wordmark b { font-weight: inherit; }
   .wordmark svg { margin-right: 10px; }
   .wordmark span { margin-left: .22em; font-weight: 500; color: var(--ink-muted); }
   :global(html[lang="zh-CN"]) .wordmark span { font-size: .95rem; letter-spacing: .015em; margin-left: 7px; }
@@ -125,17 +126,22 @@ const absolute = (path: string) => new URL(path, Astro.site || Astro.url).href;
   .when-dark, :global([data-theme=dark]) .when-light { display: none; }
   .suite-footer { margin-top: 72px; padding-block: 24px 36px; gap: 12px; color: var(--ink-muted); font-size: .8rem; }
   .suite-footer a:last-child { margin-left: auto; }
-  @media (max-width: 660px) {
+  @media (max-width: 41.25em) {
     .suite-top nav { height: 62px; }
     .suite-controls { font-size: .82rem; gap: 14px; }
     .suite-controls .git, .home-label { display: none; }
-    .wordmark { font-size: 1.1rem; }
+    .wordmark { font-size: min(1.1rem, 8vw); }
     .wordmark svg { margin-right: 7px; width: 29px; }
     #theme-toggle { width: 32px; height: 32px; }
-    .suite-footer { margin-top: 32px; }
+    .suite-footer { flex-wrap: wrap; margin-top: 32px; }
   }
-  @media (max-width: 405px) {
+  @media (max-width: 25.3125em) {
     .wordmark span, .suite-controls i { display: none; }
     .suite-controls { gap: 12px; }
+  }
+  @media (max-width: 16em) {
+    .wordmark b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .wordmark svg { margin: 0; }
+    .suite-controls { font-size: min(.82rem, 7vw); gap: 10px; }
   }
 </style>

@@ -3,16 +3,11 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreviewGallery from '../../components/PreviewGallery.astro';
 import releases from '../../data/releases.json';
-import { PREVIEWS, type ToolKey } from '../../data/previews';
+import { TOOL_ICONS, PREVIEWS, type ToolKey } from '../../data/previews';
 
 const allTools = await getCollection('tools');
 const sortedTools = [...allTools].sort((a, b) => a.data.order - b.data.order);
 const platforms = Array.from(new Set(sortedTools.flatMap((t) => t.data.platforms)));
-const TOOL_ICONS: Partial<Record<ToolKey, string>> = {
-  papermaster: '/icons/papermaster.svg',
-  revisemaster: '/icons/revisemaster.svg',
-  promptmaster: '/icons/promptmaster.svg',
-};
 ---
 
 <BaseLayout lang="zh" title="软件工具" description="Master 系列开源软件总览、界面演示与下载入口">
@@ -24,7 +19,7 @@ const TOOL_ICONS: Partial<Record<ToolKey, string>> = {
     </nav>
     <h1>软件工具</h1>
     <p class="page-lead">
-      围绕科研文献管理、LaTeX 论文返修、提示词整理与离线阅读开发的开源软件集合。全部项目均支持软件内检测更新，面向智能体的工具亦支持 AI 自动发现新版本。
+      这里收录了我为文献管理、LaTeX 论文返修、提示词整理、离线阅读和跨设备使用 Codex 开发的开源工具。各项目均提供源码、发行包和校验值。
     </p>
   </header>
 

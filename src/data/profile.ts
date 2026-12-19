@@ -1,3 +1,5 @@
+import type { ToolKey } from './previews';
+
 export interface TimelineAffiliation {
   years: string;
   institution: string;
@@ -45,7 +47,7 @@ export interface ResearchInterestItem {
 }
 
 export interface EnToolDetail {
-  slug: 'papermaster' | 'revisemaster' | 'promptmaster' | 'readingmaster';
+  slug: ToolKey;
   title: string;
   tagline: string;
   category: string;
@@ -492,6 +494,36 @@ export const PROFILE_EN = {
           notes: [
             'Open-sourced on GitHub with standardized signed APK releases and SHA-256 checksums.',
             'Added manual "Check for Updates" in Settings to detect new GitHub Releases and launch updates.',
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'codexmaster',
+      title: 'CodexMaster',
+      tagline: 'Follow Codex tasks on Android and queue replies on your Windows PC over a trusted local network.',
+      category: 'Developer tools',
+      platforms: ['Windows', 'Android'],
+      overview:
+        'CodexMaster lets you check a running task from your phone and send a follow-up without interrupting it. Choose which conversations to share on your Windows PC, then pair your Android device over the same local network. Your phone connects directly to your PC and needs no ChatGPT sign-in.',
+      capabilities: [
+        'Group conversations by project on the PC. Search titles, filter unread messages and receive optional reply notifications on Android.',
+        'Read progress updates and final answers with Markdown, syntax highlighting and equations. Switch to the original text to copy it.',
+        'Grant read-only access or allow queued replies. A separate permission lets a device browse local titles, select conversations and start new tasks when sending is enabled.',
+        'Choose a project, model and reasoning effort for a new task. Approvals for existing tasks stay on the PC.',
+      ],
+      usage: [
+        'Sign in to Codex on Windows x64 and keep the PC awake and online. Extract the entire ZIP, run CodexMaster.exe and install the included APK on Android 9 or later. The separate APK download is identical.',
+        'Connect both devices to the same trusted IPv4 subnet. Select conversations, enable forwarding, scan the pairing code and confirm the six digits on your PC. Do not expose the ports to the internet.',
+        'A queued message may wait until the desktop conversation is open. Check the queue before resending. Updates are available on GitHub Releases.',
+      ],
+      changelog: [
+        {
+          version: 'v1.2.1',
+          date: '2026-12-20',
+          notes: [
+            'First public release with the Windows tray app, signed Android package and SHA-256 checksums.',
+            'Desktop multiple-choice replies appear as questions and answers on the phone. The original conversation stays intact.',
           ],
         },
       ],

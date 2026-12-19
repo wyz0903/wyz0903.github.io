@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PreviewGallery from '../../../components/PreviewGallery.astro';
 import { PROFILE_EN, type EnToolDetail } from '../../../data/profile';
 import releases from '../../../data/releases.json';
-import { PREVIEWS } from '../../../data/previews';
+import { TOOL_ICONS, PREVIEWS } from '../../../data/previews';
 
 export function getStaticPaths() {
   return PROFILE_EN.tools.map((tool) => ({
@@ -22,11 +22,6 @@ const preview = PREVIEWS[tool.slug];
 const repoUrl = rel?.repo ? `https://github.com/${rel.repo}` : '';
 const releasesUrl = repoUrl ? `${repoUrl}/releases` : '';
 const issuesUrl = repoUrl ? `${repoUrl}/issues` : '';
-const TOOL_ICONS: Record<string, string> = {
-  papermaster: '/icons/papermaster.svg',
-  revisemaster: '/icons/revisemaster.svg',
-  promptmaster: '/icons/promptmaster.svg',
-};
 const toolIcon = TOOL_ICONS[tool.slug];
 ---
 
@@ -46,9 +41,11 @@ const toolIcon = TOOL_ICONS[tool.slug];
           <img src={toolIcon} alt="" class="tool-brand-icon" width="32" height="32" />
         )}
         <h1>{tool.title}</h1>
-        {tool.platforms.map((platform) => (
-          <span class="tag">{platform}</span>
-        ))}
+        <span class="tool-platforms">
+          {tool.platforms.map((platform) => (
+            <span class="tag">{platform}</span>
+          ))}
+        </span>
       </div>
       <p class="tool-lead">{tool.tagline}</p>
 
@@ -287,6 +284,11 @@ const toolIcon = TOOL_ICONS[tool.slug];
     margin-bottom: 10px;
   }
 
+  .tool-platforms {
+    display: inline-flex;
+    gap: 6px;
+  }
+
   .tool-brand-icon {
     width: 32px;
     height: 32px;
@@ -492,8 +494,27 @@ const toolIcon = TOOL_ICONS[tool.slug];
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .dl-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .dl-file {
+      overflow-wrap: anywhere;
+    }
+
     .sha-val {
-      max-width: 190px;
+      order: 1;
+      flex-basis: 100%;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .dl-action .action-btn {
+      width: 100%;
+      justify-content: center;
     }
   }
 </style>

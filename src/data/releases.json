@@ -94,5 +94,34 @@
                                                 "primary":  true
                                             }
                                         ]
-                      }
+                      },
+    "codexmaster":  {
+                        "repo":  "wyz0903/CodexMaster",
+                        "version":  "v1.2.1",
+                        "statusZh":  "正式版",
+                        "statusEn":  "Stable",
+                        "updatedAt":  "2026-12-20",
+                        "downloads":  [
+                                          {
+                                              "labelZh":  "Windows x64 便携包，含 APK (.zip)",
+                                              "labelEn":  "Windows x64 bundle with APK (.zip)",
+                                              "platform":  "Windows + Android",
+                                              "filename":  "CodexMaster-1.2.1-Windows-Android.zip",
+                                              "size":  "35.76 MB",
+                                              "sha256":  "0aaab08f0479d49e788fc8bd0af69797378470ed48a80aef64860119a52599ea",
+                                              "url":  "https://github.com/wyz0903/CodexMaster/releases/download/v1.2.1/CodexMaster-1.2.1-Windows-Android.zip",
+                                              "primary":  true
+                                          },
+                                          {
+                                              "labelZh":  "Android 客户端，需电脑端配合 (.apk)",
+                                              "labelEn":  "Android client for the PC app (.apk)",
+                                              "platform":  "Android",
+                                              "filename":  "CodexMaster-1.2.1-android.apk",
+                                              "size":  "766 KB",
+                                              "sha256":  "ef7f0a6b55d0120b750ca67896c4cdd9362a637c9d35c2c7e704f83a88758996",
+                                              "url":  "https://github.com/wyz0903/CodexMaster/releases/download/v1.2.1/CodexMaster-1.2.1-android.apk",
+                                              "primary":  false
+                                          }
+                                      ]
+                    }
 }

@@ -3,15 +3,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PreviewGallery from '../../../components/PreviewGallery.astro';
 import { PROFILE_EN } from '../../../data/profile';
 import releases from '../../../data/releases.json';
-import { PREVIEWS } from '../../../data/previews';
+import { TOOL_ICONS, PREVIEWS } from '../../../data/previews';
 
 const tools = PROFILE_EN.tools;
 const platforms = Array.from(new Set(tools.flatMap((t) => t.platforms)));
-const TOOL_ICONS: Record<string, string> = {
-  papermaster: '/icons/papermaster.svg',
-  revisemaster: '/icons/revisemaster.svg',
-  promptmaster: '/icons/promptmaster.svg',
-};
 ---
 
 <BaseLayout lang="en" title="Software" description="Master Series open-source software showcase, previews, and downloads">
@@ -23,7 +18,7 @@ const TOOL_ICONS: Record<string, string> = {
     </nav>
     <h1>Software · Master Series</h1>
     <p class="page-lead">
-      Open-source local-first applications for literature management, LaTeX manuscript revision, prompt organization, and offline reading. Every release supports in-app update checking, and agent-enabled tools allow AI assistants to discover new releases automatically.
+      Open-source tools for managing papers, revising LaTeX manuscripts, organizing prompts, reading offline and following Codex tasks on a phone. Each project includes source code, downloads and checksums.
     </p>
   </header>
 

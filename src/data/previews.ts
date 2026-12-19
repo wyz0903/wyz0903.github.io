@@ -1,4 +1,13 @@
-export type ToolKey = 'papermaster' | 'revisemaster' | 'promptmaster' | 'readingmaster';
+import type releases from './releases.json';
+
+export type ToolKey = keyof typeof releases;
+
+export const TOOL_ICONS: Partial<Record<ToolKey, string>> = {
+  papermaster: '/icons/papermaster.svg',
+  revisemaster: '/icons/revisemaster.svg',
+  promptmaster: '/icons/promptmaster.svg',
+  codexmaster: '/icons/codexmaster.svg',
+};
 
 export interface PreviewShot {
   src: string;
@@ -138,6 +147,39 @@ export const PREVIEWS: Record<ToolKey, ToolPreviewConfig> = {
         labelEn: 'Night Mode',
         captionZh: '低眩光深色夜间阅读主题，配合独立窗口亮度与防息屏常亮，适合长时间专注阅读。',
         captionEn: 'Low-glare dark reading mode with per-window brightness control for long offline sessions.',
+      },
+    ],
+  },
+  codexmaster: {
+    layout: 'compact',
+    shots: [
+      {
+        src: '/previews/codexmaster/desktop.png',
+        labelZh: '电脑控制台',
+        labelEn: 'PC console',
+        captionZh: '按项目勾选要共享的会话，在右侧单独设置每台设备的发送和新建权限。',
+        captionEn: 'Select conversations by project and set messaging and creation permissions for each device.',
+      },
+      {
+        src: '/previews/codexmaster/phone.png',
+        labelZh: '手机会话',
+        labelEn: 'Conversations',
+        captionZh: '在手机上查看最近回复，按项目或标题搜索，也可以只看未读消息。',
+        captionEn: 'Browse recent replies on your phone, search by project or title, or filter for unread conversations.',
+      },
+      {
+        src: '/previews/codexmaster/chat-dark.png',
+        labelZh: '阅读与追问',
+        labelEn: 'Follow-ups',
+        captionZh: '在深色模式下查看进度、代码、表格和公式。发送的追问会在原会话中排队。',
+        captionEn: 'Read progress updates, code, tables and equations in dark mode. Follow-ups enter the original conversation’s queue.',
+      },
+      {
+        src: '/previews/codexmaster/new-thread.png',
+        labelZh: '新建会话',
+        labelEn: 'New conversation',
+        captionZh: '获得授权后，可选择电脑上的项目、模型和思考强度，发起独立任务。',
+        captionEn: 'With permission, choose a project, model and reasoning effort to start a separate task on the PC.',
       },
     ],
   },

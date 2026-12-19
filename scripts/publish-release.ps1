@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('papermaster', 'revisemaster', 'promptmaster', 'readingmaster')]
+  [ValidateSet('papermaster', 'revisemaster', 'promptmaster', 'readingmaster', 'codexmaster')]
   [string]$Tool,
 
   [Parameter(Mandatory = $true)]
@@ -20,6 +20,7 @@ $displayNames = @{
   revisemaster  = 'ReviseMaster'
   promptmaster  = 'PromptMaster'
   readingmaster = 'ReadingMaster'
+  codexmaster   = 'CodexMaster'
 }
 
 $verTag = if ($Version.StartsWith('v')) { $Version } else { "v$Version" }

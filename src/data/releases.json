@@ -1,126 +1,126 @@
 {
   "papermaster": {
     "repo": "wyz0903/PaperMaster",
-    "version": "v0.11.1",
+    "version": "v0.12.0",
     "statusZh": "正式版",
     "statusEn": "Stable",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-21",
     "downloads": [
       {
         "labelZh": "Windows 64 位安装程序 (.exe)",
         "labelEn": "Windows x64 Installer (.exe)",
         "platform": "Windows",
-        "filename": "PaperMaster-0.11.1-win-x64-setup.exe",
-        "sha256": "a868508641ae5f64d17727a3beaddd928c2e8eadd16e951f5c4486f54fa6a65c",
-        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v0.11.1/PaperMaster-0.11.1-win-x64-setup.exe",
+        "filename": "PaperMaster-0.12.0-win-x64-setup.exe",
+        "sha256": "9011962400effb94d84393e41e784eb722953237e470c8af89300495558f67a9",
+        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v0.12.0/PaperMaster-0.12.0-win-x64-setup.exe",
         "primary": true,
-        "bytes": 136822277
+        "bytes": 136837023
       },
       {
         "labelZh": "科研智能体技能包 (.skill)",
         "labelEn": "Research Agent Skill (.skill)",
         "platform": "Windows",
         "filename": "papermaster.skill",
-        "sha256": "5859ca36deaf561bc38df8ebd963f38100cf42defaab16d5be7492ac52bcfd47",
-        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v0.11.1/papermaster.skill",
+        "sha256": "3e2d98036e9579f5b0ecd5c5e7b2de928d0820db9435b18f80f1cde66d18d19d",
+        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v0.12.0/papermaster.skill",
         "primary": false,
-        "bytes": 5315
+        "bytes": 5780
       }
     ]
   },
   "revisemaster": {
     "repo": "wyz0903/ReviseMaster",
-    "version": "v1.2.0",
+    "version": "v1.3.0",
     "statusZh": "正式版",
     "statusEn": "Stable",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-21",
     "downloads": [
       {
         "labelZh": "Windows 64 位安装程序 (.exe)",
         "labelEn": "Windows x64 Installer (.exe)",
         "platform": "Windows",
-        "filename": "ReviseMaster-1.2.0-win-x64-setup.exe",
-        "sha256": "99bc7a9867cb76f839e7117b6cd1f8e5abe505de7fb1b58ccda1aa16add1d57b",
-        "url": "https://github.com/wyz0903/ReviseMaster/releases/download/v1.2.0/ReviseMaster-1.2.0-win-x64-setup.exe",
+        "filename": "ReviseMaster-1.3.0-win-x64-setup.exe",
+        "sha256": "f364962ec61fd12e518ccaf71ad1fd5f3fcd1f9eee315b28546d702bd323e598",
+        "url": "https://github.com/wyz0903/ReviseMaster/releases/download/v1.3.0/ReviseMaster-1.3.0-win-x64-setup.exe",
         "primary": true,
-        "bytes": 117851685
+        "bytes": 117852108
       },
       {
         "labelZh": "智能体协作技能包 (.skill)",
         "labelEn": "Agent Connector Skill (.skill)",
         "platform": "Windows",
         "filename": "revisemaster.skill",
-        "sha256": "c1733afdf214b8ff3303307573e3b12aa93d02e1b2153bae6cb7ea02cf8069dc",
-        "url": "https://github.com/wyz0903/ReviseMaster/releases/download/v1.2.0/revisemaster.skill",
+        "sha256": "bfb60ec465c36ecfbff3f9bfdb1a82576a1b67249323e24775dbb5c1c5c67216",
+        "url": "https://github.com/wyz0903/ReviseMaster/releases/download/v1.3.0/revisemaster.skill",
         "primary": false,
-        "bytes": 7825
+        "bytes": 8015
       }
     ]
   },
   "promptmaster": {
     "repo": "wyz0903/PromptMaster",
-    "version": "v0.11.1",
+    "version": "v0.12.0",
     "statusZh": "正式版",
     "statusEn": "Stable",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-21",
     "downloads": [
       {
         "labelZh": "Windows 64 位安装程序 (.exe)",
         "labelEn": "Windows x64 Installer (.exe)",
         "platform": "Windows",
-        "filename": "PromptMaster-0.11.1-win-x64-setup.exe",
-        "sha256": "a6475cd15d3f6ec75d57ee6d22f5746f7feadf7ca4af9746f553ba0b8e7ae38a",
-        "url": "https://github.com/wyz0903/PromptMaster/releases/download/v0.11.1/PromptMaster-0.11.1-win-x64-setup.exe",
+        "filename": "PromptMaster-0.12.0-win-x64-setup.exe",
+        "sha256": "d0b2e7f5c29e162208e73cc1e81206bfe6c76e97c861d5ad934848093b8afa0e",
+        "url": "https://github.com/wyz0903/PromptMaster/releases/download/v0.12.0/PromptMaster-0.12.0-win-x64-setup.exe",
         "primary": true,
-        "bytes": 113076278
+        "bytes": 113076890
       }
     ]
   },
   "readingmaster": {
     "repo": "wyz0903/ReadingMaster",
-    "version": "v1.2.0",
+    "version": "v1.3.0",
     "statusZh": "正式版",
     "statusEn": "Stable",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-21",
     "downloads": [
       {
         "labelZh": "Android 安装包 (.apk)",
         "labelEn": "Android Package (.apk)",
         "platform": "Android",
-        "filename": "ReadingMaster-1.2.0-android.apk",
-        "sha256": "91bc70e5da9ad63b57aae1f38c74f327cb4d5a4e2821573ba89310be417c28b0",
-        "url": "https://github.com/wyz0903/ReadingMaster/releases/download/v1.2.0/ReadingMaster-1.2.0-android.apk",
+        "filename": "ReadingMaster-1.3.0-android.apk",
+        "sha256": "2fcd206df12224fb4b4b42f57afe4c6121ec18816d0a6681d8ecf0db79744581",
+        "url": "https://github.com/wyz0903/ReadingMaster/releases/download/v1.3.0/ReadingMaster-1.3.0-android.apk",
         "primary": true,
-        "bytes": 82072
+        "bytes": 82452
       }
     ]
   },
   "codexmaster": {
     "repo": "wyz0903/CodexMaster",
-    "version": "v1.3.0",
+    "version": "v1.4.0",
     "statusZh": "正式版",
     "statusEn": "Stable",
-    "updatedAt": "2026-12-20",
+    "updatedAt": "2026-12-21",
     "downloads": [
       {
         "labelZh": "Windows x64 便携包，含 APK (.zip)",
         "labelEn": "Windows x64 bundle with APK (.zip)",
         "platform": "Windows + Android",
-        "filename": "CodexMaster-1.3.0-Windows-Android.zip",
-        "sha256": "d6728f32834bb26b08b130f7115e7e5207a61d67b8cedc4a7f809d8aab22cd9a",
-        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.3.0/CodexMaster-1.3.0-Windows-Android.zip",
+        "filename": "CodexMaster-1.4.0-Windows-Android.zip",
+        "sha256": "1e2dd8aa5e110e9effaa18d3b6739c5d4954e69899c2d7eb06a3585e150cc80c",
+        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.4.0/CodexMaster-1.4.0-Windows-Android.zip",
         "primary": true,
-        "bytes": 34326565
+        "bytes": 37279563
       },
       {
         "labelZh": "Android 客户端，需电脑端配合 (.apk)",
         "labelEn": "Android client for the PC app (.apk)",
         "platform": "Android",
-        "filename": "CodexMaster-1.3.0-android.apk",
-        "sha256": "134e222f6e0eabd5e10c3d561f08e8367fafea7c70116c5211e589c1a2cc8440",
-        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.3.0/CodexMaster-1.3.0-android.apk",
+        "filename": "CodexMaster-1.4.0-android.apk",
+        "sha256": "c8f22d4673a401235d09976e48499f7ad5102d0f15fdc0bce04853acd1265649",
+        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.4.0/CodexMaster-1.4.0-android.apk",
         "primary": false,
-        "bytes": 591296
+        "bytes": 595392
       }
     ]
   }

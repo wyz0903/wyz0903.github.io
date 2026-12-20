@@ -352,12 +352,12 @@ export const PROFILE_EN = {
     {
       slug: 'papermaster',
       title: 'PaperMaster',
-      tagline: 'Find a passage and open the exact page in your PDF.',
+      tagline: 'Trace a passage back to the page you need to cite.',
       category: 'Reference manager',
       platforms: ['Windows'],
       overview: 'Drop PDFs into a local library. Search titles, authors, page text or reading notes, then inspect the passage in context. Copy one citation or export a selection as BibTeX.',
       capabilities: [
-        'Press Ctrl + K to search. Use the arrow keys to move between papers and Space to select them. Matches are highlighted in page text and notes.',
+        'Start with a research question, follow indirect links across fields and check the original passages.',
         'Review recent imports, filter papers awaiting analysis and jump from a reading note to its source page.',
         'The desktop app, CLI and optional agent skill share one local index. Original PDFs are stored separately. You can back up and restore the library using snapshots.',
       ],
@@ -367,6 +367,7 @@ export const PROFILE_EN = {
         'For version 0.9.2, choose 打开发行页 (Open release page) in the update dialog and run the .exe installer.',
       ],
       changelog: [
+        { version: 'v0.12.0', date: '2026-12-21', notes: ['Explore ideas across fields from a question or paper. Filter indirect connections and inspect the intermediate paper behind each lead.'] },
         { version: 'v0.11.1', date: '2026-12-20', notes: ['Reduced installer size and cleaned up partial downloads after interrupted updates.'] },
         { version: 'v0.11.0', date: '2026-12-20', notes: ['Added drag and drop, highlighted page matches and batch citation export. Made indexing and broad searches faster and deferred loading full records and analyses.'] },
         { version: 'v0.10.0', date: '2026-12-18', notes: ['Added light, dark and system themes and a Windows installer that preserves local libraries.'] },
@@ -376,20 +377,21 @@ export const PROFILE_EN = {
     {
       slug: 'revisemaster',
       title: 'ReviseMaster',
-      tagline: 'Annotate the PDF and review each change against the LaTeX source.',
+      tagline: 'Mark up the PDF and approve each LaTeX edit.',
       category: 'Manuscript review',
       platforms: ['Windows'],
       overview: 'Keep the source, compiled pages and proposed edits side by side. Collect comments, send them to a connected agent in a batch and review the changes before accepting them.',
       capabilities: [
-        'Use Ctrl + K to jump to a section, file, recent project or command. Select a search result to reveal the matching text.',
+        'Compare proposals against the original and preview the typeset result before accepting an edit.',
         'Press Ctrl + Enter to save a draft, or Ctrl + Shift + Enter to send the current comment with all drafts. Track the active note, elapsed time and progress in the review panel.',
         'Compare snapshots and Git revisions, restore files and optionally connect a PaperMaster library.',
       ],
       usage: [
         'Install the app on Windows x64. Git is included. Select or set up a TeX distribution before compiling.',
-        'Install or update the connector in the Agent panel and connect your existing chat. Check for updates in the workbench or the tray menu.',
+        'Install the skill in the Agent panel. Copy the connection instructions to your Antigravity, Codex or Claude chat and grant access to the current project.',
       ],
       changelog: [
+        { version: 'v1.3.0', date: '2026-12-21', notes: ['Added Antigravity connection instructions, a batch view with locations and files, and a copyable review record.'] },
         { version: 'v1.2.0', date: '2026-12-20', notes: ['Added quick navigation, paged search, batch feedback and a wider review panel. See when a task is picked up, which files were read and the reported stage. Improved large projects and theme persistence.'] },
         { version: 'v1.1.0', date: '2026-12-18', notes: ['Added system-aware themes for the editor and PDF canvas, plus an installer that preserves settings and history.'] },
         { version: 'v1.0.3', date: '2026-12-18', notes: ['First open-source release with update checks in the workbench, tray and agent connector.'] },
@@ -398,12 +400,12 @@ export const PROFILE_EN = {
     {
       slug: 'promptmaster',
       title: 'PromptMaster',
-      tagline: 'Press Alt + P to draft a prompt, combine templates and check edits.',
+      tagline: 'Save a prompt as a template and fill in just what changes.',
       category: 'Prompt editor',
       platforms: ['Windows'],
       overview: 'Open a small editor over the app you are using. Type a slash to find a template, fill in the fields and copy your draft. Connect a model to refine the text and compare edits with the original.',
       capabilities: [
-        'Open the library with Ctrl + K. Use Space to select templates and insert them in order. Keep favorites, recent items and personal templates.',
+        'Combine reusable instructions, fill in the details and preview the entire prompt. Templates and drafts work offline.',
         'Use Tab or Shift + Tab to jump between fields and Ctrl + Shift + C to copy. Press Ctrl + Shift + T in an empty new task to recover the previous draft.',
         'Choose fast or deep mode. If a response stops partway through, the text received so far stays available.',
       ],
@@ -412,6 +414,7 @@ export const PROFILE_EN = {
         'Model-assisted editing sends the draft to your configured provider. Choose DeepSeek or a compatible endpoint and optionally keep the key for this session only. Check for updates in Settings or the tray.',
       ],
       changelog: [
+        { version: 'v0.12.0', date: '2026-12-21', notes: ['Preview a combined prompt before inserting it. Fill repeated fields once and leave the rest for later.'] },
         { version: 'v0.11.1', date: '2026-12-20', notes: ['Fixed a pause when comparing drafts with long final paragraphs and no trailing newline.'] },
         { version: 'v0.11.0', date: '2026-12-20', notes: ['Deferred editor startup and added field navigation, ordered template selection and draft recovery. Improved long diffs, streaming and multi-display placement.'] },
         { version: 'v0.10.0', date: '2026-12-18', notes: ['Updated themes, the floating editor and Windows installer while keeping preferences and personal templates.'] },
@@ -421,12 +424,12 @@ export const PROFILE_EN = {
     {
       slug: 'readingmaster',
       title: 'ReadingMaster',
-      tagline: 'Read local TXT books offline with custom type, search and excerpts.',
+      tagline: 'Pick up where you left off, even offline.',
       category: 'Offline reader',
       platforms: ['Android'],
       overview: 'Import several TXT files at once. Find a book by reading status or title, adjust the type and paper color, then return to your place after following a bookmark or search result.',
       capabilities: [
-        'Detect common Chinese and Unicode encodings or switch manually. Skip duplicate content and search the shelf by title or author.',
+        'Filter your local TXT library by reading status and adjust type size, line spacing and paper color.',
         'Search a chapter or the whole book and move between highlighted matches. Copy a passage or a full page, optionally including title, author and chapter.',
         'Import fonts and adjust type size, spacing, indentation and margins. Turn pages with volume keys or a keyboard and keep your position when switching themes.',
       ],
@@ -435,6 +438,7 @@ export const PROFILE_EN = {
         'Check for updates manually in Settings. Install over the existing app to retain your shelf. Uninstalling or clearing app data removes imported copies, bookmarks and progress. Original files stay on your device.',
       ],
       changelog: [
+        { version: 'v1.3.0', date: '2026-12-21', notes: ['Updated the launcher icon and added reading status controls to the shelf. Search by title and author together.'] },
         { version: 'v1.2.0', date: '2026-12-20', notes: ['Added bulk import, shelf filters, chapter search and excerpts with source details. Removed the 1,000-result limit and improved long-text layout, page turns and progress saving.'] },
         { version: 'v1.1.1', date: '2026-12-17', notes: ['First open-source release with a signed APK, checksums and manual update checks.'] },
       ],
@@ -442,12 +446,12 @@ export const PROFILE_EN = {
     {
       slug: 'codexmaster',
       title: 'CodexMaster',
-      tagline: 'Follow Codex on your phone and queue a reply while a task runs.',
+      tagline: 'Step away from your PC and keep talking to Codex on your phone.',
       category: 'PC companion',
       platforms: ['Windows', 'Android'],
       overview: 'Choose conversations on Windows and pair your Android phone over a trusted local network. Read replies, code and equations, or queue a follow-up in the same conversation. Your phone connects directly to the PC and requires no ChatGPT sign-in.',
       capabilities: [
-        'Group shared conversations by project. Pin favorites, filter unread replies, enable notifications and search loaded messages on your phone.',
+        'Group shared conversations by project. Pin favorites, filter unread replies, enable notifications and search loaded messages. Grant a phone permission to see usage limits and reset times in Settings.',
         'Copy a code block or toggle between formatted and original text. Drafts survive switching conversations and stay in memory only until you reload or close the app.',
         'Control read access, queued replies and conversation selection per device. Selection exposes local conversation titles. With both selection and sending enabled, a phone can start a task with a chosen project, model and reasoning effort.',
       ],
@@ -457,6 +461,7 @@ export const PROFILE_EN = {
         'A reply may wait until the original conversation is open. Check the queue before resending. Approvals stay on the PC. When upgrading, let phone-created tasks finish before exiting the tray app and launching the new copy.',
       ],
       changelog: [
+        { version: 'v1.4.0', date: '2026-12-21', notes: ['Check remaining Codex usage and reset times in Settings. Access on a paired phone requires separate permission on the PC.'] },
         { version: 'v1.3.0', date: '2026-12-20', notes: ['Added pinned conversations, message search and in-memory drafts. Improved startup, concurrent reads, pairing and queue confirmation while reducing repeat transfers.'] },
         { version: 'v1.2.1', date: '2026-12-20', notes: ['First public release with a Windows tray app, signed Android client and a readable view of multiple-choice answers.'] },
       ],

@@ -17,11 +17,12 @@ const previews: Record<ToolKey, Preview> = {
   papermaster: {
     shots: [
       ['search', '正文检索', 'Page search', '选中结果时，右侧会打开命中的 PDF 物理页并高亮原文。', 'Select a result to open the matching PDF page and highlight the passage.'],
+      ['indirect', '间接关联', 'Related ideas', '选择一条线索，打开中间文献，核对两个研究问题的联系。图中为示例文献。', 'Open an intermediate paper to inspect the connection between two problems. The records shown are examples.'],
       ['library', '本地文献库', 'Library', '按题名、作者或年份筛选，查看题录和摘要。', 'Filter the library and inspect the citation record and abstract.'],
       ['analysis', '精读笔记', 'Reading notes', '限定在分析中检索，沿页码回到原文。', 'Search within your notes and follow a page reference back to the source.'],
       ['compact', '批量导出', 'Batch export', '在窄窗口多选论文，批量导出 BibTeX。', 'Select papers in a compact window and export them together as BibTeX.'],
     ],
-    demo: 'papermaster search "action chunking" --phrase --rank evidence\npapermaster doctor',
+    demo: 'papermaster discover "delayed feedback" --limit 12\npapermaster search "action chunking" --phrase --rank evidence',
   },
   revisemaster: {
     shots: [
@@ -37,6 +38,7 @@ const previews: Record<ToolKey, Preview> = {
   promptmaster: {
     shots: [
       ['library', '模板词库', 'Templates', '按类别浏览，搜索关键词并预览完整模板。', 'Browse by category, search and preview the full template.'],
+      ['template', '填写模板', 'Fill in fields', '同名项只填一次，预览中所有对应位置都会更新。', 'Fill in a field once to update every occurrence in the preview.'],
       ['multi', '组合模板', 'Combine', '按选择顺序组合多个模板，一次加入草稿。', 'Add several templates to a draft in the order you selected them.'],
       ['slash', '斜杠搜索', 'Slash search', '输入斜杠和关键词，用方向键选取词条。', 'Type a slash and a keyword, then select a result with the arrow keys.'],
       ['diff', '差异对照', 'Compare', '对照原稿检查新增和删除的文字。', 'Check additions and deletions against your draft.'],
@@ -55,6 +57,7 @@ const previews: Record<ToolKey, Preview> = {
     shots: [
       ['desktop', '电脑控制台', 'PC console', '按项目勾选共享会话，再按右侧步骤连接手机。', 'Select conversations by project and follow the steps to connect your phone.'],
       ['phone', '手机会话', 'Inbox', '置顶常用会话，筛选未读，跟进最新进度。', 'Pin conversations, filter unread replies and follow recent progress.'],
+      ['limits', '查看额度', 'Usage limits', '在电脑上为手机授权后，按周期查看剩余额度和重置时间。图中为模拟数据。', 'Allow a paired phone to see the remaining allowance and reset time for each window. Usage figures are simulated.'],
       ['find', '消息查找', 'Find', '在已载入的消息间切换，定位高亮文字。', 'Jump between matching messages and see the highlighted text.'],
       ['dark', '排版与追问', 'Follow-ups', '阅读表格、代码和公式，在原会话里排队追问。', 'Read tables, code and equations, then queue a follow-up in the same conversation.'],
     ],

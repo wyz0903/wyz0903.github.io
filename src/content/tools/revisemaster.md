@@ -1,19 +1,23 @@
 ---
 title: "ReviseMaster"
-tagline: "在 PDF 上批注，对照 LaTeX 源码逐条审阅修改。"
-description: "ReviseMaster · 在 PDF 上批注，对照 LaTeX 源码逐条审阅修改。 Windows 版本下载、界面预览和文件校验。"
+tagline: "在 PDF 上做批注，在 LaTeX 里逐条定稿。"
+description: "ReviseMaster · 在 PDF 上做批注，在 LaTeX 里逐条定稿。 Windows 版本下载、界面预览和文件校验。"
 category: "论文修订"
 platforms: ["Windows"]
 order: 2
 overview: "把源码、编译后的版面和待审建议放在一起。可以先攒下一组批注，交给已连接的智能体处理，再对照差异决定采纳哪些修改。"
 capabilities:
-  - "按 Ctrl + K 跳转到章节、文件、最近项目或命令。在全文搜索中选中结果可定位到原文。"
+  - "对照原文和修改方案，试编译看排版，确认后再写入论文。"
   - "按 Ctrl + Enter 存为草稿，按 Ctrl + Shift + Enter 连同现有草稿一起发送。修订栏显示当前批注、已用时间和协作进度。"
   - "对比本地历史和 Git 版本，按需恢复文件。可连接 PaperMaster 查找关联文献。"
 usage:
   - "在 Windows x64 安装工作台。已包含 Git，编译前要在环境管理中选择或配置 TeX 发行版。"
-  - "从「Agent」面板安装或更新协作技能，连接原聊天。工作台和托盘菜单都可以检查更新。"
+  - "在「Agent」面板安装配套技能，复制连接指令到 Antigravity、Codex 或 Claude 原聊天中，再授权当前项目。"
 changelog:
+  - version: "v1.3.0"
+    date: "2026-12-21"
+    notes:
+      - "新增 Antigravity 连接指令。按批查看批注位置、涉及文件和采纳进度，支持复制审阅记录。"
   - version: "v1.2.0"
     date: "2026-12-20"
     notes:

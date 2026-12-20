@@ -1,7 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 15 74 74" width="256" height="256">
-  <rect x="19.3" y="17.3" width="69.4" height="69.4" rx="16.2" fill="#154E44"/>
-  <path fill="#F5BB74" d="M63,36m-7,0a7,7 0,1 0,14 0a7,7 0,1 0,-14 0"/>
-  <path fill="#FBF6E4" d="M28,41 Q41,42 52.5,51 L52.5,76 Q41,67 28,66 Z M55.5,51 Q67,42 80,41 L80,66 Q67,67 55.5,76 Z"/>
-  <path fill="#418875" d="M28,51 L36,47 L49,61 L52.5,59 L52.5,75 Q42,67 28,66 Z M55.5,58 L67,48 L80,54 L80,66 Q66,67 55.5,75 Z"/>
-  <path fill="#154E44" d="M28,58 L35,55 L52.5,64 L52.5,71 Q40,63 28,62 Z M55.5,64 L70,55 L80,59 L80,62 Q68,63 55.5,71 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg-rd" x1="0.28" y1="0" x2="0.72" y2="1">
+      <stop offset="0%" stop-color="#2c2722"/>
+      <stop offset="100%" stop-color="#181512"/>
+    </linearGradient>
+    <linearGradient id="rim-rd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fffaf2" stop-opacity="0.055"/>
+    </linearGradient>
+    <linearGradient id="ivory-rd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfaf4"/>
+      <stop offset="100%" stop-color="#f1ebe0"/>
+    </linearGradient>
+    <linearGradient id="dot-rd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#efbc64"/>
+      <stop offset="100%" stop-color="#d4842c"/>
+    </linearGradient>
+  </defs>
+  <path d="M 64 8 L 192 8 C 226.72 8 248 29.28 248 64 L 248 192 C 248 226.72 226.72 248 192 248 L 64 248 C 29.28 248 8 226.72 8 192 L 8 64 C 8 29.28 29.28 8 64 8 Z" fill="url(#bg-rd)"/>
+  <g transform="translate(128 128) scale(1.06) translate(-128 -128)">
+    <g fill="url(#ivory-rd)">
+  <g transform="translate(128 128) scale(0.95) translate(-128 -128)">
+    <path fill-rule="evenodd" d="M34 73 H73 A33 33 0 0 1 82 137.8 L107 181 H81.5 L59.5 140 H57 V181 H34 Z M57 93.5 V119.5 H72 A13 13 0 0 0 72 93.5 Z"/>
+    <path fill-rule="evenodd" d="M164 71 H186 V181 H165 V173 Q157 183 143 183 C123 183 111 166 111 143 C111 119 124 102 144 102 Q157 102 164 111 Z M165 142 C165 129 159 121 149 121 C139 121 133 129 133 143 C133 156 139 164 149 164 C159 164 165 156 165 142 Z"/>
+  </g>
+    </g>
+    <circle cx="208" cy="166.5" r="12" fill="url(#dot-rd)"/>
+  </g>
 </svg>

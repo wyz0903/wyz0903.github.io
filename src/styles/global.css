@@ -158,7 +158,7 @@ img {
 [data-product=papermaster] { --accent: #18664e; --surface: #deede6; --tint: #68ac92; }
 [data-product=revisemaster] { --accent: #2851c4; --surface: #e1e9fd; --tint: #789cf7; }
 [data-product=promptmaster] { --accent: #b43627; --surface: #fae6de; --tint: #ec8f67; }
-[data-product=readingmaster] { --accent: #146150; --surface: #e7efdf; --tint: #8ebfa3; }
+[data-product=readingmaster] { --accent: #794600; --surface: #fff1d5; --tint: #efab50; }
 [data-product=codexmaster] { --accent: #5a45ba; --surface: #eee8fd; --tint: #a58bea; }
 [data-theme=dark] .software {
   --panel: #1b1e25;
@@ -203,6 +203,13 @@ img {
 }
 .software .btn:hover { border-color: var(--ink-muted); }
 .software .primary { background: var(--accent); border-color: transparent; color: var(--panel); }
+.software [data-product=readingmaster] .btn.primary {
+  background: var(--tint); color: #2c1c0a; border-color: #ad6a164a;
+}
+.software [data-product=readingmaster] .btn.primary:hover {
+  background: #ffc270; color: #2c1c0a;
+}
+[data-theme=dark] [data-product=readingmaster] { --accent: #efab50; --surface: #392d1f; }
 .software .primary:hover { border-color: transparent; background: color-mix(in srgb, var(--accent) 84%, var(--ink)); }
 .software .sub-link { min-height: 36px; color: var(--ink-muted); font-size: .86rem; font-weight: 500; }
 .software .sub-link:hover { color: var(--accent); }

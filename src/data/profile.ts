@@ -438,6 +438,7 @@ export const PROFILE_EN = {
         'Check for updates manually in Settings. Install over the existing app to retain your shelf. Uninstalling or clearing app data removes imported copies, bookmarks and progress. Original files stay on your device.',
       ],
       changelog: [
+        { version: 'v1.3.1', date: '2026-12-21', notes: ['Matched the shelf, controls and progress indicators to the amber launcher icon, with darker text on light backgrounds.'] },
         { version: 'v1.3.0', date: '2026-12-21', notes: ['Updated the launcher icon and added reading status controls to the shelf. Search by title and author together.'] },
         { version: 'v1.2.0', date: '2026-12-20', notes: ['Added bulk import, shelf filters, chapter search and excerpts with source details. Removed the 1,000-result limit and improved long-text layout, page turns and progress saving.'] },
         { version: 'v1.1.1', date: '2026-12-17', notes: ['First open-source release with a signed APK, checksums and manual update checks.'] },
@@ -451,7 +452,7 @@ export const PROFILE_EN = {
       platforms: ['Windows', 'Android'],
       overview: 'Choose conversations on Windows and pair your Android phone over a trusted local network. Read replies, code and equations, or queue a follow-up in the same conversation. Your phone connects directly to the PC and requires no ChatGPT sign-in.',
       capabilities: [
-        'Group shared conversations by project. Pin favorites, filter unread replies, enable notifications and search loaded messages. Grant a phone permission to see usage limits and reset times in Settings.',
+        'Group shared conversations by project. Pin favorites, filter unread replies, enable notifications and search loaded messages. Grant a phone permission to see remaining usage and reset times above the conversation list.',
         'Copy a code block or toggle between formatted and original text. Drafts survive switching conversations and stay in memory only until you reload or close the app.',
         'Control read access, queued replies and conversation selection per device. Selection exposes local conversation titles. With both selection and sending enabled, a phone can start a task with a chosen project, model and reasoning effort.',
       ],
@@ -461,6 +462,7 @@ export const PROFILE_EN = {
         'A reply may wait until the original conversation is open. Check the queue before resending. Approvals stay on the PC. When upgrading, let phone-created tasks finish before exiting the tray app and launching the new copy.',
       ],
       changelog: [
+        { version: 'v1.4.1', date: '2026-12-21', notes: ['View remaining usage and reset times above the conversation list on the PC and authorized phones. Recover a stale usage connection independently and align both windows on narrow screens.'] },
         { version: 'v1.4.0', date: '2026-12-21', notes: ['Check remaining Codex usage and reset times in Settings. Access on a paired phone requires separate permission on the PC.'] },
         { version: 'v1.3.0', date: '2026-12-20', notes: ['Added pinned conversations, message search and in-memory drafts. Improved startup, concurrent reads, pairing and queue confirmation while reducing repeat transfers.'] },
         { version: 'v1.2.1', date: '2026-12-20', notes: ['First public release with a Windows tray app, signed Android client and a readable view of multiple-choice answers.'] },

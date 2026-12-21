@@ -78,7 +78,7 @@
   },
   "readingmaster": {
     "repo": "wyz0903/ReadingMaster",
-    "version": "v1.3.0",
+    "version": "v1.3.1",
     "statusZh": "正式版",
     "statusEn": "Stable",
     "updatedAt": "2026-12-21",
@@ -87,17 +87,17 @@
         "labelZh": "Android 安装包 (.apk)",
         "labelEn": "Android Package (.apk)",
         "platform": "Android",
-        "filename": "ReadingMaster-1.3.0-android.apk",
-        "sha256": "2fcd206df12224fb4b4b42f57afe4c6121ec18816d0a6681d8ecf0db79744581",
-        "url": "https://github.com/wyz0903/ReadingMaster/releases/download/v1.3.0/ReadingMaster-1.3.0-android.apk",
+        "filename": "ReadingMaster-1.3.1-android.apk",
+        "sha256": "f3d6941883c3dd3af241ade93956b41baab3eabb4be22d06ea6c6d8f900e03fb",
+        "url": "https://github.com/wyz0903/ReadingMaster/releases/download/v1.3.1/ReadingMaster-1.3.1-android.apk",
         "primary": true,
-        "bytes": 82452
+        "bytes": 82448
       }
     ]
   },
   "codexmaster": {
     "repo": "wyz0903/CodexMaster",
-    "version": "v1.4.0",
+    "version": "v1.4.1",
     "statusZh": "正式版",
     "statusEn": "Stable",
     "updatedAt": "2026-12-21",
@@ -106,19 +106,19 @@
         "labelZh": "Windows x64 便携包，含 APK (.zip)",
         "labelEn": "Windows x64 bundle with APK (.zip)",
         "platform": "Windows + Android",
-        "filename": "CodexMaster-1.4.0-Windows-Android.zip",
-        "sha256": "1e2dd8aa5e110e9effaa18d3b6739c5d4954e69899c2d7eb06a3585e150cc80c",
-        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.4.0/CodexMaster-1.4.0-Windows-Android.zip",
+        "filename": "CodexMaster-1.4.1-Windows-Android.zip",
+        "sha256": "ebb9d43205e7753e714c7cbb83ff5fc26c56ebd81114ca653bbfdc45856ab363",
+        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.4.1/CodexMaster-1.4.1-Windows-Android.zip",
         "primary": true,
-        "bytes": 37279563
+        "bytes": 37280498
       },
       {
         "labelZh": "Android 客户端，需电脑端配合 (.apk)",
         "labelEn": "Android client for the PC app (.apk)",
         "platform": "Android",
-        "filename": "CodexMaster-1.4.0-android.apk",
-        "sha256": "c8f22d4673a401235d09976e48499f7ad5102d0f15fdc0bce04853acd1265649",
-        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.4.0/CodexMaster-1.4.0-android.apk",
+        "filename": "CodexMaster-1.4.1-android.apk",
+        "sha256": "b7c53a02bd665b6aea0aa6eb0f4bf774351bf03054c84eae81059a10e6c64669",
+        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.4.1/CodexMaster-1.4.1-android.apk",
         "primary": false,
         "bytes": 595392
       }

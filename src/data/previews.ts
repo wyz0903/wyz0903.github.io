@@ -55,9 +55,9 @@ const previews: Record<ToolKey, Preview> = {
   },
   codexmaster: {
     shots: [
-      ['desktop', '电脑控制台', 'PC console', '按项目勾选共享会话，再按右侧步骤连接手机。', 'Select conversations by project and follow the steps to connect your phone.'],
+      ['desktop', '电脑控制台', 'PC console', '在会话列表上方查看剩余额度，按项目勾选要共享的会话。图中为示例数据。', 'Check remaining usage above the list and select conversations by project. The figures shown are examples.'],
       ['phone', '手机会话', 'Inbox', '置顶常用会话，筛选未读，跟进最新进度。', 'Pin conversations, filter unread replies and follow recent progress.'],
-      ['limits', '查看额度', 'Usage limits', '在电脑上为手机授权后，按周期查看剩余额度和重置时间。图中为模拟数据。', 'Allow a paired phone to see the remaining allowance and reset time for each window. Usage figures are simulated.'],
+      ['limits', '查看额度', 'Usage limits', '会话列表上方显示剩余额度和重置时间。手机需单独授权，图中为示例数据。', 'Usage and reset times appear above the conversation list on authorized phones. These figures are simulated.'],
       ['find', '消息查找', 'Find', '在已载入的消息间切换，定位高亮文字。', 'Jump between matching messages and see the highlighted text.'],
       ['dark', '排版与追问', 'Follow-ups', '阅读表格、代码和公式，在原会话里排队追问。', 'Read tables, code and equations, then queue a follow-up in the same conversation.'],
     ],

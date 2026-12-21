@@ -1,12 +1,14 @@
 ---
 import type { Lang } from '../config/site';
 import { catalog } from '../data/previews';
+import { skillCatalog } from '../data/skills';
 import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const products = await catalog(lang);
+const skills = skillCatalog(lang);
 ---
 <section class="sec" id="tools">
   <div class="sec-head">
@@ -27,10 +29,32 @@ const products = await catalog(lang);
       </li>
     ))}
   </ul>
+  {skills.length > 0 && (
+    <div class="skills-block">
+      <div class="subhead">{zh ? '智能体技能' : 'Agent Skills'}</div>
+      <ul>
+        {skills.map(skill => (
+          <li>
+            <a href={skill.href}>
+              <img src={skill.icon} width="44" height="44" alt="" loading="lazy" />
+              <div>
+                <div class="name"><strong>{skill.title}</strong><span class="mono">{skill.release.version}</span><small>{skill.agents.join(' · ')}</small></div>
+                <p>{skill.tagline}</p>
+              </div>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 </section>
 
 <style>
   ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .skills-block { margin-top: 24px; }
+  .subhead { font-size: 0.79rem; font-weight: 600; color: var(--ink-faint); letter-spacing: 0.04em; margin-bottom: 10px; }
+  :global(html[lang="en"]) .subhead { text-transform: uppercase; font-size: 0.76rem; }
   li a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 19px 6px; border-bottom: 1px solid var(--line); }
   li a:hover { background: var(--bg-subtle); color: var(--accent); }
   .name { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; line-height: 1.5; }

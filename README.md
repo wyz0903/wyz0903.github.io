@@ -20,7 +20,7 @@ npm run preview
 - 站点信息与栏目在 `src/config/site.ts`。中英文个人经历和英文软件说明在 `src/data/profile.ts`。
 - 中文软件说明在 `src/content/tools/<id>.md`。两个语言版本的更新日志使用相同的标签和日期，日期按北京时间填写。每个标签都链接到发布该版本的仓库页面。
 - 把已去除个人信息的 WebP 界面截图放入 `public/previews/<id>/`，在 `src/data/previews.ts` 填写截图名称、标签和说明。第一张用于总览。软件图标放在 `public/icons/<id>.svg`。
-- `src/data/releases.json` 集中保存下载地址、标签、文件名、字节数和 SHA-256。页面在构建时读取同一份数据。用户可选择或拖入单个文件，在本机浏览器内校验。构建时检查最新版本、两种语言的版本历史、图标、预览图与下载信息。
+- `src/data/releases.json` 集中保存桌面与移动软件的下载地址、标签、文件名、字节数和 SHA-256；独立智能体技能数据保存在 `src/data/skills.json` 与 `src/data/skills.ts`。页面在构建时读取同一份数据。用户可选择或拖入单个文件，在本机浏览器内校验。构建时检查最新版本、两种语言的版本历史、图标、预览图与下载信息。
 
 ## 发布新版
 

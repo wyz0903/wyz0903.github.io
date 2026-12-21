@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PreviewGallery from '../../../components/PreviewGallery.astro';
 import Icon from '../../../components/Icon.astro';
 import { catalog, size } from '../../../data/previews';
+import { skillCatalog } from '../../../data/skills';
 import type { Lang } from '../../../config/site';
 
 export function getStaticPaths() {
@@ -12,6 +13,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const tools = await catalog(lang);
+const skills = skillCatalog(lang);
 const highlights = [...tools].sort((a, b) => Number(b.slug === 'codexmaster') - Number(a.slug === 'codexmaster'));
 const filters = ['all', 'Windows', 'Android'];
 const heading = zh ? 'Master 系列开源软件' : 'Master Series · Open-source software';
@@ -99,6 +101,41 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
     </div>
     <p class="notice"><Icon name="shield"/>{zh ? '安装包托管于 GitHub。在软件详情页可查看历史版本、复制 SHA-256 或在本机校验文件。' : 'Downloads are hosted on GitHub. Open Details to browse previous versions, copy SHA-256 or verify a download on this device.'}</p>
   </section>
+
+  {skills.length > 0 && (
+    <section class="catalog skills-catalog" id="skills" aria-labelledby="skills-heading">
+      <div class="catalog-head skills-head">
+        <div>
+          <h2 class="section-title" id="skills-heading">{zh ? '智能体技能' : 'Agent Skills'}</h2>
+          <p class="skills-sub">{zh ? '不依赖桌面客户端的跨平台开源技能包，适用于 Antigravity、Claude Code 与 Codex。' : 'Standalone cross-platform skills for Antigravity, Claude Code, and Codex.'}</p>
+        </div>
+      </div>
+      <ul class="apps">
+        {skills.map(skill => (
+          <li data-product={skill.slug}>
+            <a class="summary" href={skill.href}>
+              <img class="icon-app" src={skill.icon} alt="" width="52" height="52" loading="lazy"/>
+              <div>
+                <h3>{skill.title} <span class="mono">{skill.release.version}</span></h3>
+                <p>{skill.tagline}</p>
+              </div>
+            </a>
+            <div class="platform">{skill.agents.join(' · ')}<div class="meta">{skill.runtime} · {size(skill.primary.bytes)}</div></div>
+            <div class="resources">
+              <a class="sub-link" href={skill.repo} target="_blank" rel="noopener noreferrer">{zh ? '源码' : 'Source'} <Icon name="external" size={13}/></a>
+              <a class="sub-link" href={skill.guide} target="_blank" rel="noopener noreferrer">SKILL.md <Icon name="external" size={13}/></a>
+            </div>
+            <div class="actions">
+              <a class="btn" href={skill.href} aria-label={(zh ? '查看简介与安装 · ' : 'Overview and install · ') + skill.title}>{zh ? '简介' : 'Overview'}</a>
+              <a class="btn primary" href={skill.primary.url} aria-label={skill.title + ' · ' + skill.download}>
+                <Icon name="download" size={16}/>{zh ? '下载' : 'Download'}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
 
 <script>
@@ -142,7 +179,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
   const filters = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
   const empty = document.querySelector<HTMLElement>('.empty')!;
   const fold = (text: string) => text.normalize('NFKC').toLowerCase().trim();
-  const apps = [...document.querySelectorAll<HTMLElement>('.apps li')].map(row => ({
+  const apps = [...document.querySelectorAll<HTMLElement>('#downloads .apps li')].map(row => ({
     row, platforms: row.dataset.platforms!.split(','), terms: fold(row.innerText + ' ' + row.dataset.search),
   }));
   let platform = 'all';
@@ -199,6 +236,9 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
   .release { gap: 9px; }
   .release .accent-link { font-weight: 550; }
   .catalog { margin-top: clamp(42px, 5vw, 70px); }
+  .skills-catalog { margin-top: clamp(36px, 4.5vw, 56px); }
+  .skills-head { align-items: flex-end; }
+  .skills-sub { margin: 5px 0 0; font-size: .875rem; color: var(--ink-muted); line-height: 1.6; }
   .catalog-head { display: flex; align-items: center; gap: 32px; padding-bottom: 17px; border-bottom: 1px solid var(--line-strong); }
   .filters, .query, .notice { display: flex; align-items: center; }
   .filters { gap: 4px; }

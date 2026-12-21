@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory)]
-  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster','codexmaster')]
+  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster','codexmaster','ieee-paper-writing')]
   [string]$Tool,
   [Parameter(Mandatory)]
   [ValidatePattern('^v?\d+\.\d+\.\d+$')]
@@ -15,7 +15,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $versionNumber = $Version -replace '^v', ''
 $tag = "v$versionNumber"
-$path = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\src\data\releases.json'))
+$isSkill = $Tool -eq 'ieee-paper-writing'
+$relFile = if ($isSkill) { '..\src\data\skills.json' } else { '..\src\data\releases.json' }
+$path = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot $relFile))
 $entry = ([IO.File]::ReadAllText($path) | ConvertFrom-Json).$Tool
 $repo = $entry.repo
 if (!$entry -or $repo -ine "wyz0903/$Tool") { throw "Invalid repository for $Tool" }

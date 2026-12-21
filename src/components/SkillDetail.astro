@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import { size } from '../data/previews';
+import type { SkillItem } from '../data/skills';
+import type { Lang } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  skill: SkillItem;
+}
+
+const { lang, skill } = Astro.props;
+const zh = lang === 'zh';
+const home = zh ? '/tools/' : '/en/tools/';
+const { release, title, repo, primary, slug } = skill;
+const history = repo + '/releases';
+const titleText = zh ? `${title} 简介与下载` : `${title} overview and download`;
+const version = release.version;
+const copy = zh ? '复制' : 'Copy';
+---
+<BaseLayout {lang} title={titleText} description={skill.overview}>
+  <article data-product={slug} class="skill-page">
+    <nav class="crumb" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>
+      <a class="sub-link" href={home + '#skills'}><Icon name="back" size={15} />{zh ? '全部工具与技能' : 'All apps & skills'}</a>
+      <span>/</span><bdi>{title}</bdi>
+    </nav>
+
+    <header class="lead">
+      <div class="intro">
+        <div class="identity">
+          <img class="icon-app" src={skill.icon} width="60" height="60" alt="" />
+          <div>
+            <div class="eyebrow">{skill.category}</div>
+            <div class="meta">{skill.runtime}</div>
+          </div>
+        </div>
+        <h1>{title}</h1>
+        <p>{skill.overview}</p>
+        <div class="actions">
+          <a href={primary.url} class="btn primary"><Icon name="download" /> {skill.download}</a>
+          <a href="#downloads" class="btn">{zh ? '校验文件' : 'Checksums'}</a>
+        </div>
+        <div class="info meta">
+          <span class="mono">{version}</span> · {size(primary.bytes)} · <time datetime={release.updatedAt}>{release.updatedAt}</time>
+        </div>
+        <div class="links">
+          <a class="sub-link" href={repo} target="_blank" rel="noopener noreferrer"><Icon name="code" /> {zh ? '源码' : 'Source'}</a>
+          <a class="sub-link" href={skill.guide} target="_blank" rel="noopener noreferrer"><Icon name="file" /> SKILL.md</a>
+          <a class="sub-link" href={history} target="_blank" rel="noopener noreferrer"><Icon name="history" /> {zh ? '全部版本' : 'All releases'}</a>
+          <a class="sub-link" href={repo + '/issues'} target="_blank" rel="noopener noreferrer">{zh ? '反馈问题' : 'Issues'}<Icon name="external" size={14} /></a>
+        </div>
+      </div>
+
+      <aside class="quickstart" aria-label={zh ? '快速安装与运行' : 'Quick install and usage'}>
+        <div class="qs-head">
+          <strong>{zh ? '快速上手' : 'Quick start'}</strong>
+          <div class="agents">
+            {skill.agents.map(agent => <span class="pill">{agent}</span>)}
+          </div>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">
+            <span>{zh ? '仓库安装（Windows PowerShell）' : 'Install from repo (Windows PowerShell)'}</span>
+            <button type="button" class="copy cmd-copy" data-copy={skill.installCmdWin} aria-label={zh ? '复制 Windows 安装命令' : 'Copy Windows install command'}>
+              <Icon name="copy" size={14} /><span aria-live="polite">{copy}</span>
+            </button>
+          </div>
+          <pre><code class="mono">{skill.installCmdWin}</code></pre>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">
+            <span>{zh ? '仓库安装（macOS / Linux）' : 'Install from repo (macOS / Linux)'}</span>
+            <button type="button" class="copy cmd-copy" data-copy={skill.installCmdUnix} aria-label={zh ? '复制 Unix 安装命令' : 'Copy Unix install command'}>
+              <Icon name="copy" size={14} /><span aria-live="polite">{copy}</span>
+            </button>
+          </div>
+          <pre><code class="mono">{skill.installCmdUnix}</code></pre>
+        </div>
+        <div class="cmd-block">
+          <div class="cmd-label">
+            <span>{zh ? '投稿前确定性脚本检查' : 'Deterministic pre-submission check'}</span>
+            <button type="button" class="copy cmd-copy" data-copy={skill.auditCmd} aria-label={zh ? '复制校验命令' : 'Copy check command'}>
+              <Icon name="copy" size={14} /><span aria-live="polite">{copy}</span>
+            </button>
+          </div>
+          <pre><code class="mono">{skill.auditCmd}</code></pre>
+        </div>
+        <p class="companion">{skill.companionNote}</p>
+      </aside>
+    </header>
+
+    <div class="guides">
+      <section>
+        <h2 class="section-title">{zh ? '内容概览' : 'Highlights'}</h2>
+        <ul>{skill.highlights.map(item => <li>{item}</li>)}</ul>
+      </section>
+      <section>
+        <h2 class="section-title">{zh ? '安装与使用' : 'Installation & usage'}</h2>
+        <ol>{skill.usage.map(step => <li>{step}</li>)}</ol>
+      </section>
+    </div>
+
+    <section id="downloads" aria-labelledby="packages">
+      <div class="section-head">
+        <h2 class="section-title" id="packages">{zh ? '下载与校验' : 'Downloads and verification'}</h2>
+        <a class="sub-link" href={history + '/download/' + version + '/SHA256SUMS.txt'}>SHA256SUMS.txt <Icon name="download" size={15} /></a>
+      </div>
+      <div class="files">
+        {release.downloads.map(file => (
+          <div class="package" data-bytes={file.bytes} data-filename={file.filename}>
+            <div class="file">
+              <strong>{zh ? file.labelZh : file.labelEn}</strong>
+              <span class="meta">{size(file.bytes)}</span>
+              <div class="filename mono">{file.filename}</div>
+            </div>
+            <div class="digest">
+              <div class="digest-label">SHA-256
+                <button class="copy" type="button" aria-label={(zh ? '复制 SHA-256 · ' : 'Copy SHA-256 · ') + file.filename}>
+                  <Icon name="copy" size={14} /><span aria-live="polite">{copy}</span>
+                </button>
+              </div>
+              <code class="mono">{file.sha256}</code>
+            </div>
+            <a class:list={['btn', { primary: file.primary }]} href={file.url} aria-label={(zh ? '下载 ' : 'Download ') + file.filename}>
+              <Icon name="download" size={16} />{zh ? '下载' : 'Download'}
+            </a>
+          </div>
+        ))}
+      </div>
+      <div id="verify" hidden>
+        <div class="explain">
+          <Icon name="shield" size={22} />
+          <div>
+            <strong>{zh ? '在本机校验文件' : 'Verify a local file'}</strong>
+            <p>{zh ? '选择文件或将它拖到这里，与此版本的 SHA-256 比对。文件只在浏览器内读取。' : 'Choose a file or drop it here to compare its SHA-256. The file stays in your browser.'}</p>
+          </div>
+        </div>
+        <input type="file" hidden />
+        <button type="button" class="btn">{zh ? '选择文件' : 'Choose file'}</button>
+        <output role="status" aria-live="polite" hidden></output>
+      </div>
+    </section>
+
+    <section id="versions">
+      <div class="section-head">
+        <h2 class="section-title">{zh ? '历史版本' : 'Release history'}</h2>
+        <a class="sub-link" href={history} target="_blank" rel="noopener noreferrer">{zh ? '全部版本' : 'All releases'}<Icon name="external" size={15} /></a>
+      </div>
+      <ul class="history">
+        {skill.changelog.map(entry => (
+          <li>
+            <div>
+              <a href={history + '/tag/' + entry.version} class="version" target="_blank" rel="noopener noreferrer">
+                <strong class="mono">{entry.version}</strong><Icon name="external" size={13} />
+              </a>
+              <time class="meta" datetime={entry.date}>{entry.date}</time>
+            </div>
+            <p>{entry.notes.join(' ')}</p>
+            <a href={history + '/tag/' + entry.version} target="_blank" rel="noopener noreferrer" class="sub-link">
+              {entry.version === version ? (zh ? '当前版本' : 'Current release') : (zh ? '下载此版本' : 'Get this release')} <Icon name="download" size={15} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('article.skill-page');
+  if (root) {
+  const zh = document.documentElement.lang === 'zh-CN';
+
+  function bindCopy(button: HTMLButtonElement, text: string, fallbackEl?: HTMLElement | null) {
+    const state = button.querySelector('span')!;
+    const original = state.textContent;
+    let timer: number;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(text);
+        state.textContent = zh ? '已复制' : 'Copied';
+      } catch {
+        if (fallbackEl) {
+          const range = document.createRange();
+          range.selectNodeContents(fallbackEl);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+        state.textContent = zh ? '请手动复制' : 'Copy selection';
+      }
+      timer = window.setTimeout(() => { state.textContent = original; }, 2000);
+    });
+  }
+
+  for (const button of root.querySelectorAll<HTMLButtonElement>('.cmd-copy')) {
+    const code = button.closest('.cmd-block')?.querySelector('code');
+    bindCopy(button, button.dataset.copy || code?.textContent?.trim() || '', code);
+  }
+
+  const files = [...root.querySelectorAll<HTMLElement>('.package')].map(file => {
+    const code = file.querySelector('code')!;
+    const button = file.querySelector<HTMLButtonElement>('button')!;
+    const text = code.textContent!.trim();
+    bindCopy(button, text, code);
+    return { bytes: Number(file.dataset.bytes), name: file.dataset.filename, hash: text };
+  });
+
+  const area = document.getElementById('verify')!;
+  const picker = area.querySelector('input')!;
+  const choose = area.querySelector('button')!;
+  const result = area.querySelector('output')!;
+  function report(status: string, message: string) {
+    result.hidden = false;
+    result.dataset.status = status;
+    result.textContent = message;
+  }
+  if (window.crypto?.subtle && typeof File.prototype.arrayBuffer === 'function') area.hidden = false;
+  choose.addEventListener('click', () => picker.click());
+  picker.addEventListener('change', () => {
+    verify(picker.files?.[0]);
+    picker.value = '';
+  });
+  area.addEventListener('dragover', event => {
+    const data = event.dataTransfer;
+    if (!data?.types.includes('Files')) return;
+    event.preventDefault();
+    data.dropEffect = choose.disabled ? 'none' : 'copy';
+    area.classList.toggle('dragging', !choose.disabled);
+  });
+  area.addEventListener('dragleave', event => {
+    if (!area.contains(event.relatedTarget as Node | null)) area.classList.remove('dragging');
+  });
+  area.addEventListener('drop', event => {
+    event.preventDefault();
+    area.classList.remove('dragging');
+    const dropped = event.dataTransfer?.files;
+    if (choose.disabled || !dropped?.length) return;
+    if (dropped.length === 1) verify(dropped[0]);
+    else report('error', zh ? '请一次校验一个文件。' : 'Drop one file at a time.');
+  });
+  async function verify(file?: File) {
+    if (!file || choose.disabled) return;
+    const candidates = files.filter(f => f.bytes === file.size);
+    const prefix = file.name + ' · ';
+    if (!candidates.length) {
+      report('error', prefix + (zh ? '大小与本版发布文件不符。请检查版本和下载是否完整。' : 'Size mismatch. Check the release version and whether the download finished.'));
+      return;
+    }
+    choose.disabled = true;
+    report('busy', prefix + (zh ? '正在校验…' : 'Checking…'));
+    try {
+      const buffer = await file.arrayBuffer();
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
+      const hex = Array.from(hash, n => n.toString(16).padStart(2, '0')).join('');
+      const hit = candidates.find(f => f.hash === hex);
+      if (hit) {
+        report('ok', prefix + (zh ? 'SHA-256 一致' : 'SHA-256 matches') + (hit.name !== file.name ? ' · ' + hit.name : ''));
+      } else {
+        report('error', prefix + (zh ? 'SHA-256 不一致。请勿使用，请从上方链接重新下载。' : 'SHA-256 mismatch. Do not use this file. Download a fresh copy using the link above.'));
+      }
+    } catch {
+      report('error', prefix + (zh ? '无法完成校验。请重新选择文件或手动核对 SHA-256。' : 'Unable to verify. Select the file again or compare SHA-256 manually.'));
+    } finally {
+      choose.disabled = false;
+    }
+  }
+  }
+</script>
+
+<style>
+  .crumb, .identity, .links, .actions, .section-head, .digest-label, .copy, .version, .explain, .qs-head, .agents, .cmd-label { display: flex; align-items: center; }
+  .crumb { gap: 12px; margin: 21px 0 28px; font-size: .86rem; color: var(--ink-faint); }
+  .crumb span { color: var(--line-strong); }
+  .lead { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 5%; align-items: start; }
+  .identity { gap: 15px; }
+  .identity .meta { margin-top: 2px; }
+  h1 { margin: 16px 0 12px; font-size: min(10vw, clamp(1.95rem, 3.2vw, 2.65rem)); font-weight: 740; letter-spacing: -.045em; line-height: 1.15; }
+  p { margin: 0; }
+  .intro p { font-size: .98rem; color: var(--ink-muted); line-height: 1.8; text-wrap: pretty; }
+  .actions { gap: 10px; flex-wrap: wrap; margin: 22px 0 9px; }
+  .info { word-spacing: 4px; }
+  .links { margin-top: 14px; flex-wrap: wrap; gap: 4px 20px; }
+  .links a { gap: 6px; }
+  .quickstart {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--round);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .qs-head { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .qs-head strong { font-size: .95rem; font-weight: 650; }
+  .agents { gap: 6px; flex-wrap: wrap; }
+  .pill {
+    font-size: .75rem;
+    font-weight: 560;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .cmd-block { display: flex; flex-direction: column; gap: 5px; }
+  .cmd-label { justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--ink-muted); }
+  .quickstart pre {
+    margin: 0;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    overflow-x: auto;
+    line-height: 1.55;
+  }
+  .quickstart code { color: var(--ink); font-size: .79rem; white-space: pre; }
+  .companion {
+    font-size: .83rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  section { margin-top: 44px; }
+  .guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7%; }
+  .guides ul, .guides ol { padding-left: 1.2rem; margin: 18px 0 0; }
+  .guides li { padding-left: 6px; font-size: .93rem; line-height: 1.8; color: var(--ink-muted); text-wrap: pretty; }
+  .guides li + li { margin-top: 12px; }
+  .guides li::marker { color: var(--accent); font-weight: 650; }
+  .section-head { justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .files { background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
+  .package { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 32px; padding: 20px 24px; align-items: center; }
+  .package + .package { border-top: 1px solid var(--line); }
+  .file { font-size: .93rem; }
+  .file .meta { display: inline-block; margin-left: 5px; }
+  .filename { overflow-wrap: anywhere; color: var(--ink-muted); margin-top: 4px; }
+  .digest-label { flex-wrap: wrap; gap: 14px; font-size: .78rem; color: var(--ink-muted); }
+  .copy { gap: 5px; min-height: 28px; padding-inline: 4px; font-size: .8rem; font-weight: 530; color: var(--accent); }
+  .copy:hover { text-decoration: underline; }
+  .digest code { display: block; color: var(--ink-muted); overflow-wrap: anywhere; font-size: .8rem; line-height: 1.55; user-select: all; }
+  #verify { margin-top: 14px; padding: 18px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; border-radius: var(--round); background: var(--bg-subtle); }
+  .explain { gap: 15px; font-size: .92rem; }
+  .explain :global(svg) { color: var(--accent); }
+  .explain p { margin-top: 2px; font-size: .85rem; color: var(--ink-muted); }
+  #verify.dragging { background: var(--surface); outline: 2px dashed var(--accent); outline-offset: -3px; }
+  #verify .btn:disabled { cursor: progress; opacity: .55; }
+  output { font-size: .85rem; background: var(--panel); font-weight: 530; padding: 10px 14px; grid-column: 1/-1; border-radius: 8px; overflow-wrap: anywhere; }
+  output[data-status=ok] { color: #0b704a; }
+  output[data-status=error] { color: #b6251a; }
+  :global([data-theme="dark"]) output[data-status=ok] { color: #70e4b1; }
+  :global([data-theme="dark"]) output[data-status=error] { color: #ff9d93; }
+  .history { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .history li { display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 16px 0; color: var(--ink-muted); font-size: .9rem; border-bottom: 1px solid var(--line); }
+  .version { gap: 8px; color: var(--accent); width: fit-content; }
+  .version .mono { font-size: .92rem; }
+  .version:hover { text-decoration: underline; }
+  @media (max-width: 53.125em) {
+    .lead, .guides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .crumb { margin: 12px 0 20px; }
+    .package { padding: 16px 18px; gap: 16px; grid-template-columns: minmax(0, 1fr) auto; }
+    .digest { grid-column: 1/-1; }
+    .package .btn { grid-area: 1/2; }
+    section { margin-top: 34px; }
+  }
+  @media (max-width: 35em) {
+    .quickstart { padding: 16px; }
+    .package { gap: 6px 10px; padding: 14px; }
+    .filename, .digest code { font-size: .76rem; }
+    .package .btn { min-height: 40px; padding-inline: 11px; font-size: .8rem; }
+    #verify { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .history li { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding-block: 15px; font-size: .87rem; }
+    .history li div { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .history li p { grid-area: 2/1/3/-1; }
+  }
+</style>

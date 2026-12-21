@@ -1,0 +1,31 @@
+{
+  "ieee-paper-writing": {
+    "repo": "wyz0903/ieee-paper-writing",
+    "version": "v2.0.0",
+    "statusZh": "正式版",
+    "statusEn": "Stable",
+    "updatedAt": "2026-12-21",
+    "downloads": [
+      {
+        "labelZh": "智能体技能包 (.skill)",
+        "labelEn": "Agent Skill Archive (.skill)",
+        "platform": "Cross-platform",
+        "filename": "ieee-paper-writing.skill",
+        "sha256": "24ec36e2a03535f0d6cf5b2aa390241ffe2453b23e6844cee6ece056a81af6e5",
+        "url": "https://github.com/wyz0903/ieee-paper-writing/releases/download/v2.0.0/ieee-paper-writing.skill",
+        "primary": true,
+        "bytes": 63762
+      },
+      {
+        "labelZh": "标准压缩包，内容相同 (.zip)",
+        "labelEn": "Standard ZIP archive, identical contents (.zip)",
+        "platform": "Cross-platform",
+        "filename": "ieee-paper-writing-2.0.0.zip",
+        "sha256": "24ec36e2a03535f0d6cf5b2aa390241ffe2453b23e6844cee6ece056a81af6e5",
+        "url": "https://github.com/wyz0903/ieee-paper-writing/releases/download/v2.0.0/ieee-paper-writing-2.0.0.zip",
+        "primary": false,
+        "bytes": 63762
+      }
+    ]
+  }
+}

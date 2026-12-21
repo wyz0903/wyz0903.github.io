@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PreviewGallery from '../../../components/PreviewGallery.astro';
+import SkillDetail from '../../../components/SkillDetail.astro';
 import Icon from '../../../components/Icon.astro';
 import { catalog, size, type Product } from '../../../data/previews';
+import { skillCatalog, type SkillItem } from '../../../data/skills';
 import type { Lang } from '../../../config/site';
 
 export async function getStaticPaths() {
@@ -13,22 +15,31 @@ export async function getStaticPaths() {
       params: { lang: lang === 'en' ? 'en' : undefined, id: tool.slug },
       props: { lang, tool, others: tools.filter(other => other.slug !== tool.slug) },
     });
+    for (const skill of skillCatalog(lang)) paths.push({
+      params: { lang: lang === 'en' ? 'en' : undefined, id: skill.slug },
+      props: { lang, skill },
+    });
   }
   return paths;
 }
 
-interface Props { lang: Lang; tool: Product; others: Product[] }
-const { lang, tool, others } = Astro.props;
+interface Props { lang: Lang; tool?: Product; others?: Product[]; skill?: SkillItem }
+const { lang, tool, others = [], skill } = Astro.props;
 const zh = lang === 'zh';
 const home = zh ? '/tools/' : '/en/tools/';
-const { release, title, repo, primary, slug } = tool;
+const release = tool?.release;
+const title = tool?.title ?? '';
+const repo = tool?.repo ?? '';
+const primary = tool?.primary;
+const slug = tool?.slug ?? '';
 const history = repo + '/releases';
 const titleText = zh ? title + ' 下载与使用说明' : title + ' downloads and guide';
-const version = release.version;
-const notes = tool.changelog.find(entry => entry.version === version);
+const version = release?.version ?? '';
+const notes = tool?.changelog.find(entry => entry.version === version);
 const copy = zh ? '复制' : 'Copy';
-const multi = release.downloads.length > 1;
+const multi = (release?.downloads.length ?? 0) > 1;
 ---
+{skill ? <SkillDetail {lang} {skill} /> : tool && release && primary && (
 <BaseLayout {lang} title={titleText} description={tool.overview} image={tool.shots[0].src}>
   <article data-product={slug}>
     <nav class="crumb" aria-label={zh ? '面包屑导航' : 'Breadcrumb'}>
@@ -160,10 +171,13 @@ const multi = release.downloads.length > 1;
     </nav>
   </article>
 </BaseLayout>
+)}
 
 <script>
+  const article = document.querySelector<HTMLElement>('article:not(.skill-page)');
+  if (article) {
   const zh = document.documentElement.lang === 'zh-CN';
-  const files = [...document.querySelectorAll<HTMLElement>('.package')].map(file => {
+  const files = [...article.querySelectorAll<HTMLElement>('.package')].map(file => {
     const code = file.querySelector('code')!;
     const button = file.querySelector('button')!;
     const state = button.querySelector('span')!;
@@ -245,6 +259,7 @@ const multi = release.downloads.length > 1;
     } finally {
       choose.disabled = false;
     }
+  }
   }
 </script>
 <style>

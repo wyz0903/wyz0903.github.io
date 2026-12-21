@@ -107,7 +107,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
       <div class="catalog-head skills-head">
         <div>
           <h2 class="section-title" id="skills-heading">{zh ? '智能体技能' : 'Agent Skills'}</h2>
-          <p class="skills-sub">{zh ? '不依赖桌面客户端的跨平台开源技能包，适用于 Antigravity、Claude Code 与 Codex。' : 'Standalone cross-platform skills for Antigravity, Claude Code, and Codex.'}</p>
+          <p class="skills-sub">{zh ? '跨平台开源技能包。' : 'Cross-platform open-source skills.'}</p>
         </div>
       </div>
       <ul class="apps">
@@ -120,7 +120,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
                 <p>{skill.tagline}</p>
               </div>
             </a>
-            <div class="platform">{skill.agents.join(' · ')}<div class="meta">{skill.runtime} · {size(skill.primary.bytes)}</div></div>
+            <div class="platform">Skill<div class="meta">{size(skill.primary.bytes)}</div></div>
             <div class="resources">
               <a class="sub-link" href={skill.repo} target="_blank" rel="noopener noreferrer">{zh ? '源码' : 'Source'} <Icon name="external" size={13}/></a>
               <a class="sub-link" href={skill.guide} target="_blank" rel="noopener noreferrer">SKILL.md <Icon name="external" size={13}/></a>

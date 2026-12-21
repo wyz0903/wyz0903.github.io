@@ -12,9 +12,10 @@ const skills = skillCatalog(lang);
 ---
 <section class="sec" id="tools">
   <div class="sec-head">
-    <h2 class="sec-title"><span class="sec-index">07</span>{zh ? '软件工具 · Master 系列' : 'Software · Master Series'}</h2>
+    <h2 class="sec-title"><span class="sec-index">07</span>{zh ? '开源工具' : 'Open-Source Tools'}</h2>
     <a class="sec-more" href={zh ? '/tools/' : '/en/tools/'}>{zh ? '浏览与下载' : 'Explore and download'} <Icon name="arrow" /></a>
   </div>
+  <div class="subhead">{zh ? '软件' : 'Software'}</div>
   <ul>
     {products.map(tool => (
       <li>
@@ -38,7 +39,7 @@ const skills = skillCatalog(lang);
             <a href={skill.href}>
               <img src={skill.icon} width="44" height="44" alt="" loading="lazy" />
               <div>
-                <div class="name"><strong>{skill.title}</strong><span class="mono">{skill.release.version}</span><small>{skill.agents.join(' · ')}</small></div>
+                <div class="name"><strong>{skill.title}</strong><span class="mono">{skill.release.version}</span><small>Skill</small></div>
                 <p>{skill.tagline}</p>
               </div>
               <Icon name="arrow" />

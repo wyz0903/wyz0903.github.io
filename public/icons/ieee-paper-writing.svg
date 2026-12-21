@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
     <linearGradient id="bg-ie" x1="0.28" y1="0" x2="0.72" y2="1">
-      <stop offset="0%" stop-color="#262b30"/>
-      <stop offset="100%" stop-color="#14181c"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f5f8"/>
     </linearGradient>
-    <linearGradient id="ivory-ie" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fdfaf4"/>
-      <stop offset="100%" stop-color="#eef3f5"/>
+    <linearGradient id="ink-ie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e242c"/>
+      <stop offset="100%" stop-color="#11151b"/>
     </linearGradient>
     <linearGradient id="dot-ie" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#62c2d2"/>
-      <stop offset="100%" stop-color="#197888"/>
+      <stop offset="0%" stop-color="#2299ad"/>
+      <stop offset="100%" stop-color="#0f6b7a"/>
     </linearGradient>
   </defs>
-  <path d="M 64 8 L 192 8 C 226.72 8 248 29.28 248 64 L 248 192 C 248 226.72 226.72 248 192 248 L 64 248 C 29.28 248 8 226.72 8 192 L 8 64 C 8 29.28 29.28 8 64 8 Z" fill="url(#bg-ie)"/>
+  <path d="M 66 11 L 190 11 C 223.8 11 245 32.2 245 66 L 245 190 C 245 223.8 223.8 245 190 245 L 66 245 C 32.2 245 11 223.8 11 190 L 11 66 C 11 32.2 32.2 11 66 11 Z" fill="url(#bg-ie)" stroke="#cbd5e1" stroke-width="6"/>
   <g transform="translate(128 128) scale(1.04) translate(-128 -128)">
-    <g fill="url(#ivory-ie)">
+    <g fill="url(#ink-ie)">
       <path d="M52 75 H98 V94 H85 V162 H98 V181 H52 V162 H65 V94 H52 Z"/>
       <path d="M114 75 H176 V95 H136 V118 H170 V137 H136 V161 H178 V181 H114 Z"/>
     </g>

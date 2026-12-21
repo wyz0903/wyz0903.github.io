@@ -31,7 +31,7 @@ export const SITE = {
       { code: '04', id: 'projects', label: '项目与专利' },
       { code: '05', id: 'honors', label: '荣誉与奖项' },
       { code: '06', id: 'exchange', label: '学术交流' },
-      { code: '07', id: 'tools', label: '软件工具' },
+      { code: '07', id: 'tools', label: '开源工具' },
     ] as SectionNavItem[],
   },
   en: {
@@ -52,7 +52,7 @@ export const SITE = {
       { code: '04', id: 'projects', label: 'Projects & Patent' },
       { code: '05', id: 'honors', label: 'Honors & Awards' },
       { code: '06', id: 'exchange', label: 'Exchange' },
-      { code: '07', id: 'tools', label: 'Software' },
+      { code: '07', id: 'tools', label: 'Open-Source Tools' },
     ] as SectionNavItem[],
   },
 };

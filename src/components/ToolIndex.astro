@@ -21,10 +21,11 @@ const skills = skillCatalog(lang);
       <li>
         <a href={tool.href}>
           <img src={tool.icon} width="44" height="44" alt="" loading="lazy" />
-          <div>
-            <div class="name"><strong>{tool.title}</strong><span class="mono">{tool.release.version}</span><small>{tool.platforms.join(' + ')}</small></div>
+          <div class="info">
+            <div class="name"><strong>{tool.title}</strong><span class="mono">{tool.release.version}</span></div>
             <p>{tool.tagline}</p>
           </div>
+          <small class="platform">{tool.platforms.join(' + ')}</small>
           <Icon name="arrow" />
         </a>
       </li>
@@ -38,10 +39,11 @@ const skills = skillCatalog(lang);
           <li>
             <a href={skill.href}>
               <img src={skill.icon} width="44" height="44" alt="" loading="lazy" />
-              <div>
-                <div class="name"><strong>{skill.title}</strong><span class="mono">{skill.release.version}</span><small>Skill</small></div>
+              <div class="info">
+                <div class="name"><strong>{skill.title}</strong><span class="mono">{skill.release.version}</span></div>
                 <p>{skill.tagline}</p>
               </div>
+              <small class="platform">Skill</small>
               <Icon name="arrow" />
             </a>
           </li>
@@ -56,20 +58,21 @@ const skills = skillCatalog(lang);
   .skills-block { margin-top: 24px; }
   .subhead { font-size: 0.79rem; font-weight: 600; color: var(--ink-faint); letter-spacing: 0.04em; margin-bottom: 10px; }
   :global(html[lang="en"]) .subhead { text-transform: uppercase; font-size: 0.76rem; }
-  li a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 19px 6px; border-bottom: 1px solid var(--line); }
+  li a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 16px; padding: 19px 6px; border-bottom: 1px solid var(--line); }
   li a:hover { background: var(--bg-subtle); color: var(--accent); }
+  .info { min-width: 0; }
   .name { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; line-height: 1.5; }
   strong { font-size: 1.04rem; letter-spacing: -.02em; }
   small, .mono { font-size: .78rem; color: var(--ink-muted); }
-  small { margin-left: auto; }
+  .platform { white-space: nowrap; text-align: right; }
   p { margin: 4px 0 0; color: var(--ink-muted); font-size: .89rem; line-height: 1.6; }
   li :global(svg) { color: var(--ink-faint); transition: transform .2s var(--ease); }
   li a:hover :global(svg) { color: var(--accent); transform: translateX(3px); }
   @media (max-width: 560px) {
-    li a { gap: 10px; align-items: start; padding: 16px 0; }
+    li a { grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 16px 0; }
     li :global(svg) { display: none; }
-    img { width: 36px; height: 36px; }
-    small { width: 100%; margin: 0; }
+    img { grid-row: 1 / 3; width: 36px; height: 36px; margin-top: 2px; }
+    .platform { grid-column: 2; text-align: left; }
     p { font-size: .85rem; }
   }
 </style>

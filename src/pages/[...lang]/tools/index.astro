@@ -104,15 +104,16 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
 
   {skills.length > 0 && (
     <section class="catalog skills-catalog" id="skills" aria-labelledby="skills-heading">
-      <div class="catalog-head skills-head">
-        <div>
-          <h2 class="section-title" id="skills-heading">{zh ? '智能体技能' : 'Agent Skills'}</h2>
-          <p class="skills-sub">{zh ? '跨平台开源技能包。' : 'Cross-platform open-source skills.'}</p>
-        </div>
+      <div class="catalog-head">
+        <h2 class="section-title" id="skills-heading">{zh ? '智能体技能' : 'Agent Skills'}</h2>
+        <label class="query">
+          <Icon name="search"/>
+          <input type="search" placeholder={zh ? '查找技能或功能' : 'Find skills'} aria-label={zh ? '查找技能或功能' : 'Find skills or features'} maxlength="120"/>
+        </label>
       </div>
       <ul class="apps">
         {skills.map(skill => (
-          <li data-product={skill.slug}>
+          <li data-product={skill.slug} data-search={[skill.category, skill.overview, ...skill.highlights, ...skill.agents, skill.runtime].join(' ')}>
             <a class="summary" href={skill.href}>
               <img class="icon-app" src={skill.icon} alt="" width="52" height="52" loading="lazy"/>
               <div>
@@ -123,10 +124,10 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
             <div class="platform">Skill<div class="meta">{size(skill.primary.bytes)}</div></div>
             <div class="resources">
               <a class="sub-link" href={skill.repo} target="_blank" rel="noopener noreferrer">{zh ? '源码' : 'Source'} <Icon name="external" size={13}/></a>
-              <a class="sub-link" href={skill.guide} target="_blank" rel="noopener noreferrer">SKILL.md <Icon name="external" size={13}/></a>
+              <a class="sub-link" href={skill.repo + '/releases'} target="_blank" rel="noopener noreferrer">{zh ? '全部版本' : 'All releases'} <Icon name="history" size={15}/></a>
             </div>
             <div class="actions">
-              <a class="btn" href={skill.href} aria-label={(zh ? '查看简介与安装 · ' : 'Overview and install · ') + skill.title}>{zh ? '简介' : 'Overview'}</a>
+              <a class="btn" href={skill.href} aria-label={(zh ? '查看详情与校验值 · ' : 'Details and checksums · ') + skill.title}>{zh ? '详情' : 'Details'}</a>
               <a class="btn primary" href={skill.primary.url} aria-label={skill.title + ' · ' + skill.download}>
                 <Icon name="download" size={16}/>{zh ? '下载' : 'Download'}
               </a>
@@ -134,6 +135,12 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
           </li>
         ))}
       </ul>
+      <span class="sr-only" role="status" aria-live="polite"></span>
+      <div class="empty" hidden>
+        {zh ? '没有匹配的技能' : 'No matching skills'}
+        <button type="button" class="btn">{zh ? '清除筛选' : 'Reset search'}</button>
+      </div>
+      <p class="notice"><Icon name="shield"/>{zh ? '技能包托管于 GitHub。在技能详情页可查看历史版本、复制 SHA-256 或在本机校验文件。' : 'Skill archives are hosted on GitHub. Open Details to browse previous versions, copy SHA-256 or verify a download on this device.'}</p>
     </section>
   )}
 </BaseLayout>
@@ -175,23 +182,23 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
     });
   });
 
-  const search = document.querySelector<HTMLInputElement>('.query input')!;
-  const filters = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
-  const empty = document.querySelector<HTMLElement>('.empty')!;
+  const search = document.querySelector<HTMLInputElement>('#downloads .query input')!;
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('#downloads .filters button')];
+  const empty = document.querySelector<HTMLElement>('#downloads .empty')!;
   const fold = (text: string) => text.normalize('NFKC').toLowerCase().trim();
   const apps = [...document.querySelectorAll<HTMLElement>('#downloads .apps li')].map(row => ({
     row, platforms: row.dataset.platforms!.split(','), terms: fold(row.innerText + ' ' + row.dataset.search),
   }));
   let platform = 'all';
   function filter() {
-    const words = fold(search.value).split(/\s+/);
+    const words = fold(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
     for (const {row, platforms, terms} of apps) {
       row.hidden = (platform !== 'all' && !platforms.includes(platform)) || words.some(w => !terms.includes(w));
       if (!row.hidden) count++;
     }
     empty.hidden = count !== 0;
-    document.querySelector('.catalog [role="status"]')!.textContent = document.documentElement.lang === 'en' ? count + (count === 1 ? ' result' : ' results') : '找到 ' + count + ' 款软件';
+    document.querySelector('#downloads [role="status"]')!.textContent = document.documentElement.lang === 'en' ? count + (count === 1 ? ' result' : ' results') : '找到 ' + count + ' 款软件';
   }
   for (const button of filters) button.addEventListener('click', () => {
     platform = button.dataset.platform!;
@@ -204,6 +211,34 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
     filters[0].click();
     search.focus();
   });
+
+  const skillSection = document.querySelector<HTMLElement>('#skills');
+  if (skillSection) {
+    const skillSearch = skillSection.querySelector<HTMLInputElement>('.query input')!;
+    const skillEmpty = skillSection.querySelector<HTMLElement>('.empty')!;
+    const skillStatus = skillSection.querySelector<HTMLElement>('[role="status"]')!;
+    const skillRows = [...skillSection.querySelectorAll<HTMLElement>('.apps li')].map(row => ({
+      row, terms: fold(row.innerText + ' ' + (row.dataset.search ?? '')),
+    }));
+    function filterSkills() {
+      const words = fold(skillSearch.value).split(/\s+/).filter(Boolean);
+      let count = 0;
+      for (const { row, terms } of skillRows) {
+        row.hidden = words.some(w => !terms.includes(w));
+        if (!row.hidden) count++;
+      }
+      skillEmpty.hidden = count !== 0;
+      skillStatus.textContent = document.documentElement.lang === 'en'
+        ? count + (count === 1 ? ' skill' : ' skills')
+        : '找到 ' + count + ' 个技能';
+    }
+    skillSearch.addEventListener('input', filterSkills);
+    skillEmpty.querySelector('button')!.addEventListener('click', () => {
+      skillSearch.value = '';
+      filterSkills();
+      skillSearch.focus();
+    });
+  }
   document.addEventListener('keydown', e => {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || document.querySelector('dialog[open]') ||
         (e.target as HTMLElement)?.closest('input,textarea,[contenteditable]')) return;
@@ -226,19 +261,18 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
   .picker .short { display: none; }
   .spotlight[id] { scroll-margin-top: 230px; }
   .spotlight { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); align-items: start; gap: 4%; }
-  .intro { align-self: center; padding: 18px 0 52px; min-width: 0; }
+  .intro { align-self: start; padding: 24px 0 0; min-width: 0; }
   .eyebrow span { color: var(--ink-faint); }
   .intro h2 { font-size: clamp(2.4rem, 4.15vw, 3.46rem); line-height: 1.12; letter-spacing: -.05em; margin: 16px 0; font-weight: 740; }
-  .intro p { margin: 0; max-width: 24em; line-height: 1.7; font-size: clamp(1.06rem, 1.45vw, 1.22rem); text-wrap: pretty; font-weight: 460; }
-  .intro .requirement { color: var(--ink-muted); font-size: .87rem; margin-top: 18px; max-width: 30em; }
+  .intro > p:not(.requirement) { margin: 0; max-width: 28em; min-height: calc(1.7em * 2); line-height: 1.7; font-size: clamp(1.06rem, 1.45vw, 1.22rem); text-wrap: pretty; font-weight: 460; }
+  :global(html[lang="en"]) .intro > p:not(.requirement) { min-height: calc(1.7em * 3); }
+  .intro .requirement { margin: 18px 0 0; max-width: 30em; min-height: calc(1.7em * 3); line-height: 1.7; color: var(--ink-muted); font-size: .87rem; font-weight: 460; }
   .downloads, .release { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .downloads { margin: 30px 0 12px; }
   .release { gap: 9px; }
   .release .accent-link { font-weight: 550; }
   .catalog { margin-top: clamp(42px, 5vw, 70px); }
-  .skills-catalog { margin-top: clamp(36px, 4.5vw, 56px); }
-  .skills-head { align-items: flex-end; }
-  .skills-sub { margin: 5px 0 0; font-size: .875rem; color: var(--ink-muted); line-height: 1.6; }
+  .skills-catalog { margin-top: clamp(42px, 5vw, 70px); }
   .catalog-head { display: flex; align-items: center; gap: 32px; padding-bottom: 17px; border-bottom: 1px solid var(--line-strong); }
   .filters, .query, .notice { display: flex; align-items: center; }
   .filters { gap: 4px; }
@@ -275,7 +309,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
     .spotlight { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 3%; }
     .downloads { gap: 6px; }
     .intro .btn { padding-inline: 11px; font-size: .84rem; }
-    .intro { padding: 0 0 22px; }
+    .intro { padding: 14px 0 0; }
     .catalog-head { gap: 15px; }
     .resources { display: grid; gap: 0; justify-items: start; }
     .resources a { min-height: 30px; }
@@ -287,11 +321,10 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
     .spotlight { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
     .intro { padding: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 20px; width: 100%; }
     .intro h2 { grid-area: 2 / 1; margin: 0; }
-    .intro p { grid-area: 3 / 1; font-size: 1rem; }
+    .intro > p:not(.requirement) { grid-area: 3 / 1; font-size: 1rem; min-height: calc(1.7em * 2); }
     .intro .downloads { margin: 0; grid-area: 1 / 2 / 3; align-self: center; }
     .intro .release { grid-area: 3 / 2; align-self: start; }
-    .intro .requirement { display: none; }
-    .spotlight[data-product=codexmaster] .requirement { display: block; grid-area: 4/1/5/-1; margin: 0; max-width: none; font-size: .8rem; }
+    .intro .requirement { display: none; min-height: 0; }
     .catalog-head { flex-wrap: wrap; }
     .query input { width: 145px; }
     li { grid-template-columns: minmax(0, 1fr) 130px auto; gap: 8px 24px; }
@@ -306,7 +339,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
     .picker button { font-size: clamp(.61rem, 2.35vw, .78rem); letter-spacing: -.045em; min-height: 72px; }
     .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
     .intro h2 { font-size: min(12.4vw, clamp(2.1rem, 9.6vw, 2.68rem)); }
-    .intro p { max-width: 100%; font-size: 1rem; }
+    .intro > p:not(.requirement) { max-width: 100%; font-size: 1rem; min-height: calc(1.7em * 2); }
     .intro .requirement { line-height: 1.5; }
     .intro .downloads { margin-top: 8px; align-self: start; gap: 8px; }
     .intro .release { gap: 7px; }

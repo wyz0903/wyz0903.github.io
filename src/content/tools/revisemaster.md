@@ -1,7 +1,7 @@
 ---
 title: "ReviseMaster"
-tagline: "在 PDF 上做批注，在 LaTeX 里逐条定稿。"
-description: "ReviseMaster · 在 PDF 上做批注，在 LaTeX 里逐条定稿。 Windows 版本下载、界面预览和文件校验。"
+tagline: "本地 LaTeX 论文审阅工作台，支持 PDF 批注、智能体协作修改与差异对照定稿。"
+description: "ReviseMaster · 本地 LaTeX 论文审阅工作台，支持 PDF 批注、智能体协作修改与差异对照定稿。Windows 版本下载、界面预览和文件校验。"
 category: "论文修订"
 platforms: ["Windows"]
 order: 2

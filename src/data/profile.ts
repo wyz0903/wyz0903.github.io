@@ -352,7 +352,7 @@ export const PROFILE_EN = {
     {
       slug: 'papermaster',
       title: 'PaperMaster',
-      tagline: 'Trace a passage back to the page you need to cite.',
+      tagline: 'Local PDF library with full-text search, page lookup, related-paper links, and BibTeX export.',
       category: 'Reference manager',
       platforms: ['Windows'],
       overview: 'Drop PDFs into a local library. Search titles, authors, page text or reading notes, then inspect the passage in context. Copy one citation or export a selection as BibTeX.',
@@ -377,7 +377,7 @@ export const PROFILE_EN = {
     {
       slug: 'revisemaster',
       title: 'ReviseMaster',
-      tagline: 'Mark up the PDF and approve each LaTeX edit.',
+      tagline: 'Local LaTeX review workbench for PDF annotations, agent edits, and side-by-side diff approval.',
       category: 'Manuscript review',
       platforms: ['Windows'],
       overview: 'Keep the source, compiled pages and proposed edits side by side. Collect comments, send them to a connected agent in a batch and review the changes before accepting them.',
@@ -400,7 +400,7 @@ export const PROFILE_EN = {
     {
       slug: 'promptmaster',
       title: 'PromptMaster',
-      tagline: 'Save a prompt as a template and fill in just what changes.',
+      tagline: 'Floating Windows prompt editor with variable templates, slash search, and model-assisted diffs.',
       category: 'Prompt editor',
       platforms: ['Windows'],
       overview: 'Open a small editor over the app you are using. Type a slash to find a template, fill in the fields and copy your draft. Connect a model to refine the text and compare edits with the original.',
@@ -424,7 +424,7 @@ export const PROFILE_EN = {
     {
       slug: 'readingmaster',
       title: 'ReadingMaster',
-      tagline: 'Pick up where you left off, even offline.',
+      tagline: 'Offline Android TXT reader with bulk import, shelf filters, full-text search, and excerpts.',
       category: 'Offline reader',
       platforms: ['Android'],
       overview: 'Import several TXT files at once. Find a book by reading status or title, adjust the type and paper color, then return to your place after following a bookmark or search result.',
@@ -447,7 +447,7 @@ export const PROFILE_EN = {
     {
       slug: 'codexmaster',
       title: 'CodexMaster',
-      tagline: 'Step away from your PC and keep talking to Codex on your phone.',
+      tagline: 'LAN-direct Android companion for Windows Codex with QR pairing, usage limits, and queued replies.',
       category: 'PC companion',
       platforms: ['Windows', 'Android'],
       overview: 'Choose conversations on Windows and pair your Android phone over a trusted local network. Read replies, code and equations, or queue a follow-up in the same conversation. Your phone connects directly to the PC and requires no ChatGPT sign-in.',

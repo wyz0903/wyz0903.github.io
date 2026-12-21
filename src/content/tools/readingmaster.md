@@ -1,7 +1,7 @@
 ---
 title: "ReadingMaster"
-tagline: "没信号，也能从上次读到的那一页接着看。"
-description: "ReadingMaster · 没信号，也能从上次读到的那一页接着看。 Android 版本下载、界面预览和文件校验。"
+tagline: "Android 本地 TXT 离线阅读器，支持批量导入、书架筛选、全文搜索与摘录。"
+description: "ReadingMaster · Android 本地 TXT 离线阅读器，支持批量导入、书架筛选、全文搜索与摘录。Android 版本下载、界面预览和文件校验。"
 category: "离线阅读"
 platforms: ["Android"]
 order: 4

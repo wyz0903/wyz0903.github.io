@@ -1,7 +1,7 @@
 ---
 title: "PaperMaster"
-tagline: "写论文时，从一句引文回到原文那一页。"
-description: "PaperMaster · 写论文时，从一句引文回到原文那一页。 Windows 版本下载、界面预览和文件校验。"
+tagline: "本地 PDF 文献库，支持全文检索、原文页码定位、跨文献关联与 BibTeX 导出。"
+description: "PaperMaster · 本地 PDF 文献库，支持全文检索、原文页码定位、跨文献关联与 BibTeX 导出。Windows 版本下载、界面预览和文件校验。"
 category: "文献管理"
 platforms: ["Windows"]
 order: 1

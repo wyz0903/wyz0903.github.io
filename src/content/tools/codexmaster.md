@@ -1,7 +1,7 @@
 ---
 title: "CodexMaster"
-tagline: "离开电脑，用手机接着和 Codex 对话。"
-description: "CodexMaster · 离开电脑，用手机接着和 Codex 对话。 Windows + Android 版本下载、界面预览和文件校验。"
+tagline: "局域网直连的 Codex 手机伴侣，支持扫码配对、查看回复与额度以及排队追问。"
+description: "CodexMaster · 局域网直连的 Codex 手机伴侣，支持扫码配对、查看回复与额度以及排队追问。Windows + Android 版本下载、界面预览和文件校验。"
 category: "跨设备协作"
 platforms: ["Windows","Android"]
 order: 5

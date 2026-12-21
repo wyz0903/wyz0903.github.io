@@ -1,7 +1,7 @@
 ---
 title: "PromptMaster"
-tagline: "把常用提示词存成模板，下次只填变化的部分。"
-description: "PromptMaster · 把常用提示词存成模板，下次只填变化的部分。 Windows 版本下载、界面预览和文件校验。"
+tagline: "Windows 悬浮提示词工具，支持模板变量填充、斜杠检索与模型润色对照。"
+description: "PromptMaster · Windows 悬浮提示词工具，支持模板变量填充、斜杠检索与模型润色对照。Windows 版本下载、界面预览和文件校验。"
 category: "提示词工具"
 platforms: ["Windows"]
 order: 3

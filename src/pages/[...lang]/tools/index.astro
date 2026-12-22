@@ -16,7 +16,7 @@ const tools = await catalog(lang);
 const skills = skillCatalog(lang);
 const highlights = [...tools].sort((a, b) => Number(b.slug === 'codexmaster') - Number(a.slug === 'codexmaster'));
 const filters = ['all', 'Windows', 'Android'];
-const heading = zh ? 'Master 系列开源软件' : 'Master Series · Open-source software';
+const heading = zh ? '开源工具' : 'Open-Source Tools';
 const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具，管理文献、修订论文、整理提示词、离线读书，或在手机上跟进 Codex。' :
 'Explore five open-source apps for Windows and Android. Manage papers, revise manuscripts, draft prompts, read offline or follow Codex from your phone.';
 ---

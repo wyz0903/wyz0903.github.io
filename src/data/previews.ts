@@ -16,13 +16,13 @@ interface Preview {
 const previews: Record<ToolKey, Preview> = {
   papermaster: {
     shots: [
-      ['search', '正文检索', 'Page search', '选中结果时，右侧会打开命中的 PDF 物理页并高亮原文。', 'Select a result to open the matching PDF page and highlight the passage.'],
-      ['indirect', '间接关联', 'Related ideas', '选择一条线索，打开中间文献，核对两个研究问题的联系。图中为示例文献。', 'Open an intermediate paper to inspect the connection between two problems. The records shown are examples.'],
-      ['library', '本地文献库', 'Library', '按题名、作者或年份筛选，查看题录和摘要。', 'Filter the library and inspect the citation record and abstract.'],
-      ['analysis', '精读笔记', 'Reading notes', '限定在分析中检索，沿页码回到原文。', 'Search within your notes and follow a page reference back to the source.'],
-      ['compact', '批量导出', 'Batch export', '在窄窗口多选论文，批量导出 BibTeX。', 'Select papers in a compact window and export them together as BibTeX.'],
+      ['question', '科研问题', 'Research questions', '用英文科研问题检索，查看匹配的原文片段和页码。图中为示例文献。', 'Search with an English research question and inspect matching passages and pages. The records shown are examples.'],
+      ['analysis', '结论与依据', 'Findings', '查看研究结论、支持前提与原文页码。图中为示例分析。', 'Inspect findings, supporting premises and source page links. The analysis shown is an example.'],
+      ['batch', '批量分析', 'Analysis batches', '创建智能体分析任务，预览已完成的结果，再确认导入。图中为示例批次。', 'Prepare agent assignments, preview completed results and confirm import. The batch shown is an example.'],
+      ['search', '正文检索', 'Page search', '选中结果时，右侧会打开命中的 PDF 物理页并高亮原文。图中为示例文献。', 'Select a result to open the matching PDF page and highlight the passage. The records shown are examples.'],
+      ['library', '本地文献库', 'Library', '按题名、作者或正文检索，查看题录和摘要。图中为示例文献。', 'Search titles, authors or full text and inspect bibliographic records and abstracts. The records shown are examples.'],
     ],
-    demo: 'papermaster discover "delayed feedback" --limit 12\npapermaster search "action chunking" --phrase --rank evidence',
+    demo: 'papermaster retrieve "How does impedance control handle uncertain contact?"\npapermaster search "impedance control" --scope fulltext --phrase\npapermaster batch plan --limit 20 --output analysis-batch',
   },
   revisemaster: {
     shots: [

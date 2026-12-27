@@ -39,13 +39,13 @@ const SKILLS_ZH: SkillCopy[] = [
     highlights: [
       '六模式按需路由：覆盖建项对标、故事线重构、逐句去 AI 味润色、公式图表审计、投稿前终检与本地盲审反驳。',
       '目标期刊动态校准：提供 project-writing-profile.md 与 venue-style-card.md，先研读 5–10 篇目标期刊范文再动笔。',
-      '九个零外部依赖的 Python 3 校验与微修脚本：覆盖行文规范、图表顺序、正文与表格数值一致性、术语漂移、IEEE BibTeX 及编译检查。',
-      '默认严格遵循 IEEE 规范，并在显式声明豁免前提下支持数学建模、实验报告与学位论文等非 IEEE 体裁的局部适配。',
+      '九个零外部依赖的 Python 3 校验与微修脚本：除 LaTeX 外还原生支持 Markdown、纯文本（含 --stdin）、DOCX、ODT、HTML 与 RTF，覆盖去 AI 味、表格小数、正文-表格数值一致性、术语漂移、IEEE BibTeX 及编译检查。',
+      '默认严格遵循 IEEE 规范，并在显式声明豁免前提下支持数学建模、实验报告与学位论文等非 IEEE 体裁的局部适配；遇到不支持的格式时要求模型先提取纯文本或转换格式再跑脚本校验。',
     ],
     usage: [
       '下载 ieee-paper-writing.skill（或 .zip），解压出 ieee-paper-writing/ 文件夹到所用智能体的技能目录（Antigravity 为 ~/.gemini/config/skills/，Claude Code 为 ~/.claude/skills/，Codex 为 ~/.codex/skills/）。',
       '若直接克隆仓库，可运行 scripts/install_skill.ps1（Windows）或 scripts/install_skill.sh（macOS / Linux）一键复制或链接安装。',
-      '对话中直接要求按 IEEE 规范写作、润色或审计即可自动触发，也可在本地手动运行 scripts/run_all_checks.py 做投稿前检查。',
+      '对话中直接要求按 IEEE 规范写作、润色或审计即可自动触发，也可在本地手动运行 scripts/run_all_checks.py 检查 .tex、.md、.txt、.docx 等文稿或 --stdin 纯文本。',
     ],
     companionNote: '可搭配 PaperMaster 检索校准范文文献，并与 ReviseMaster 配合完成 PDF 批注到 LaTeX 逐条定稿。',
     installCmdWin: 'powershell -ExecutionPolicy Bypass -File .\\scripts\\install_skill.ps1 -Target all',
@@ -53,6 +53,14 @@ const SKILLS_ZH: SkillCopy[] = [
     auditCmd: 'python ieee-paper-writing/scripts/run_all_checks.py --tex main.tex --bib references.bib',
     entryPath: 'blob/main/ieee-paper-writing/SKILL.md',
     changelog: [
+      {
+        version: 'v2.1.0',
+        date: '2026-12-27',
+        notes: [
+          '零依赖扩展多格式与纯文本校验：原生支持 Markdown（.md/.qmd/.rmd）、无格式纯文本（.txt/.rst/.org/.adoc 及 --stdin）、Word（.docx）、ODT、HTML 与 RTF，并支持非 LaTeX 表格的小数位与正文数值交叉审计。',
+          '在 SKILL.md 与工作流手册中新增强制格式兜底要求：遇到 .pdf/.doc 等不支持格式时不得跳过脚本，须提取纯文本或转格式后送检；同时加固 Windows UTF-8 标准输入输出兼容性。',
+        ],
+      },
       {
         version: 'v2.0.0',
         date: '2026-12-21',
@@ -77,13 +85,13 @@ const SKILLS_EN: SkillCopy[] = [
     highlights: [
       'Six on-demand modes covering project bootstrap, storyline restructuring, de-AI line polish, math/figure/table auditing, pre-submission checks, and blind local mock reviews.',
       'Empirical venue calibration via project-writing-profile.md and venue-style-card.md grounded in 5–10 published target-venue papers.',
-      'Nine deterministic Python 3 stdlib scripts for style lint, float order, prose-to-table numeric parity, terminology drift, IEEE BibTeX compliance, safe micro-fixes, and pdflatex build checks.',
-      'Strict IEEE mode by default, with an explicit-waiver gate for partial adaptation to non-IEEE technical manuscripts when requested.',
+      'Nine deterministic Python 3 stdlib scripts covering LaTeX plus Markdown, plain text (--stdin), DOCX, ODT, HTML, and RTF for style lint, table decimals, prose-to-table numeric parity, terminology drift, IEEE BibTeX compliance, safe micro-fixes, and pdflatex build checks.',
+      'Strict IEEE mode by default with an explicit-waiver gate for non-IEEE manuscripts, plus a mandatory fallback rule requiring plain-text extraction or format conversion when checking unsupported file types.',
     ],
     usage: [
       'Download ieee-paper-writing.skill (or the identical .zip) and extract the ieee-paper-writing/ folder into your agent’s skills directory (~/.gemini/config/skills/, ~/.claude/skills/, or ~/.codex/skills/).',
       'If installing from the Git repository, run scripts/install_skill.ps1 on Windows or scripts/install_skill.sh on macOS / Linux to copy or link the skill.',
-      'Ask your agent to draft, polish, or audit an IEEE manuscript, or run scripts/run_all_checks.py directly from the terminal before submission.',
+      'Ask your agent to draft, polish, or audit a manuscript, or run scripts/run_all_checks.py directly on .tex, .md, .txt, .docx, or piped --stdin text.',
     ],
     companionNote: 'Pairs naturally with PaperMaster for venue paper grounding and ReviseMaster for side-by-side PDF annotation review.',
     installCmdWin: 'powershell -ExecutionPolicy Bypass -File .\\scripts\\install_skill.ps1 -Target all',
@@ -91,6 +99,14 @@ const SKILLS_EN: SkillCopy[] = [
     auditCmd: 'python ieee-paper-writing/scripts/run_all_checks.py --tex main.tex --bib references.bib',
     entryPath: 'blob/main/ieee-paper-writing/SKILL.md',
     changelog: [
+      {
+        version: 'v2.1.0',
+        date: '2026-12-27',
+        notes: [
+          'Added zero-dependency multi-format and plain-text verification (.md, .txt, .docx, .odt, .html, .rtf, and --stdin), including table decimal and prose-to-table numeric checks on non-LaTeX documents.',
+          'Added a mandatory unsupported-format fallback rule in SKILL.md (extract plain text or convert unsupported files such as .pdf/.doc before running scripts) and hardened Windows UTF-8 stdio handling.',
+        ],
+      },
       {
         version: 'v2.0.0',
         date: '2026-12-21',

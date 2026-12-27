@@ -17,12 +17,13 @@ const previews: Record<ToolKey, Preview> = {
   papermaster: {
     shots: [
       ['question', '科研问题', 'Research questions', '用英文科研问题检索，查看匹配的原文片段和页码。图中为示例文献。', 'Search with an English research question and inspect matching passages and pages. The records shown are examples.'],
-      ['analysis', '结论与依据', 'Findings', '查看研究结论、支持前提与原文页码。图中为示例分析。', 'Inspect findings, supporting premises and source page links. The analysis shown is an example.'],
-      ['batch', '批量分析', 'Analysis batches', '创建智能体分析任务，预览已完成的结果，再确认导入。图中为示例批次。', 'Prepare agent assignments, preview completed results and confirm import. The batch shown is an example.'],
+      ['access', '学校访问', 'School access', '选择浏览器、学校和初始平台，安装扩展后前往机构登录。图中为示例设置。', 'Choose a browser, institution and initial platform, install the extension and proceed to institutional sign-in. The settings shown are examples.'],
+      ['filters', '组合筛选', 'Catalog filters', '组合发表年份、作者、出版来源和入库时间，缩小检索范围。图中为示例文献。', 'Combine publication year, author, venue and import date to narrow the catalog. The records shown are examples.'],
       ['search', '正文检索', 'Page search', '选中结果时，右侧会打开命中的 PDF 物理页并高亮原文。图中为示例文献。', 'Select a result to open the matching PDF page and highlight the passage. The records shown are examples.'],
-      ['library', '本地文献库', 'Library', '按题名、作者或正文检索，查看题录和摘要。图中为示例文献。', 'Search titles, authors or full text and inspect bibliographic records and abstracts. The records shown are examples.'],
+      ['library', '摘要与题录', 'Abstracts', '查看原文摘要与所在页，展开题录详情，按需调整阅读区宽度。图中为示例文献。', 'Inspect the source abstract and its page, expand bibliographic details and adjust the reader width. The records shown are examples.'],
     ],
-    demo: 'papermaster retrieve "How does impedance control handle uncertain contact?"\npapermaster search "impedance control" --scope fulltext --phrase\npapermaster batch plan --limit 20 --output analysis-batch',
+    demo: 'papermaster retrieve "How does impedance control handle uncertain contact?"\npapermaster search --year-from 2020 --year-to 2026 --author Chen\npapermaster outline 0001',
+    guide: 'blob/v1.8.0/browser/README.md',
   },
   revisemaster: {
     shots: [

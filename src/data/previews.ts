@@ -56,9 +56,10 @@ const previews: Record<ToolKey, Preview> = {
   },
   codexmaster: {
     shots: [
-      ['desktop', '电脑控制台', 'PC console', '在会话列表上方查看剩余额度，按项目勾选要共享的会话。图中为示例数据。', 'Check remaining usage above the list and select conversations by project. The figures shown are examples.'],
-      ['phone', '手机会话', 'Inbox', '置顶常用会话，筛选未读，跟进最新进度。', 'Pin conversations, filter unread replies and follow recent progress.'],
-      ['limits', '查看额度', 'Usage limits', '会话列表上方显示剩余额度和重置时间。手机需单独授权，图中为示例数据。', 'Usage and reset times appear above the conversation list on authorized phones. These figures are simulated.'],
+      ['desktop', '电脑控制台', 'PC console', '选择 Codex 或 Antigravity，按项目勾选要共享的会话。图中为示例数据。', 'Choose Codex or Antigravity and select chats to share by project. The preview uses sample data.'],
+      ['phone', '手机会话', 'Inbox', '按项目展开会话，筛选未读回复，查看最新进度。', 'Expand project groups, filter unread chats and follow recent progress.'],
+      ['limits', '查看额度', 'Usage', '切换到 Antigravity，按模型组查看剩余额度和重置时间。图中为示例数据。', 'Check remaining Antigravity usage and reset times by model group. The figures are examples.'],
+      ['notifications', '后台提醒', 'Alerts', '可只在本轮结束时接收提醒，也可同时接收进度更新。', 'Get alerts when a turn ends or include progress updates as well.'],
       ['find', '消息查找', 'Find', '在已载入的消息间切换，定位高亮文字。', 'Jump between matching messages and see the highlighted text.'],
       ['dark', '排版与追问', 'Follow-ups', '阅读表格、代码和公式，在原会话里排队追问。', 'Read tables, code and equations, then queue a follow-up in the same conversation.'],
     ],

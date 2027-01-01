@@ -21,10 +21,10 @@ const previews: Record<ToolKey, Preview> = {
       ['access', '学校访问', 'School access', '公开全文直链可直接下载；需要出版商登录时，在此配置扩展、检测连接并前往机构登录。图中为示例设置。', 'Direct public files need no extension. Configure the extension, check its connection and sign in here when publisher access is needed. The settings shown are examples.'],
       ['filters', '组合筛选', 'Catalog filters', '组合发表年份、作者、出版来源和入库时间，缩小检索范围。图中为示例文献。', 'Combine publication year, author, venue and import date to narrow the catalog. The records shown are examples.'],
       ['search', '正文检索', 'Page search', '选中结果时，右侧会打开命中的 PDF 物理页并高亮原文。图中为示例文献。', 'Select a result to open the matching PDF page and highlight the passage. The records shown are examples.'],
-      ['library', '摘要与题录', 'Abstracts', '查看原文摘要与所在页，展开题录详情，按需调整阅读区宽度。图中为示例文献。', 'Inspect the source abstract and its page, expand bibliographic details and adjust the reader width. The records shown are examples.'],
+      ['library', '摘要与题录', 'Abstracts', '查看原文摘要、题录与出处页码。图中为示例文献。', 'Inspect the source abstract, bibliographic record and original page. The records shown are examples.'],
     ],
     demo: 'papermaster find "impedance control" --limit 5\npapermaster retrieve "How does impedance control handle uncertain contact?"\npapermaster outline 0001',
-    guide: 'blob/v1.9.0/browser/README.md',
+    guide: 'blob/v1.9.0/README.md',
   },
   revisemaster: {
     shots: [

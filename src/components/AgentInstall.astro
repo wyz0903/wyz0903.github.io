@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  version: string;
+  kind: 'desktop' | 'android' | 'bundle' | 'skill';
+  hasSkill?: boolean;
+}
+
+const { lang, title, version, kind, hasSkill = false } = Astro.props;
+const zh = lang === 'zh';
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const action = zh ? {
+  desktop: `在当前 Windows 电脑安装 ${title} ${version}${hasSkill ? '，并为当前智能体配置随附技能' : ''}`,
+  android: `将 ${title} ${version} 安装到已连接并授权的 Android 设备；设备未连接时先下载 APK 并给我安装步骤`,
+  bundle: `在当前 Windows 电脑解压部署 ${title} ${version} 并准备配套 APK，Android 设备已连接且授权时一并安装，否则给我手机端安装步骤`,
+  skill: `将 ${title} ${version} 安装到当前智能体的技能目录，并按文档检查依赖`,
+}[kind] : {
+  desktop: `install ${title} ${version} on this Windows PC${hasSkill ? ' and configure its bundled skill for the current agent' : ''}`,
+  android: `install ${title} ${version} on a connected, authorized Android device; if none is connected, download the APK and give me installation steps`,
+  bundle: `extract and set up ${title} ${version} on this Windows PC and prepare its companion APK; install it on a connected, authorized Android device or give me the phone installation steps`,
+  skill: `install ${title} ${version} in the current agent's skills directory and check the documented dependencies`,
+}[kind];
+const prompt = zh
+  ? `请按 ${pageUrl} 的官方说明，${action}；从官方 GitHub 下载，保留已有数据和个人修改，完成后确认可以正常使用。`
+  : `Follow the official instructions at ${pageUrl} to ${action}; download from the official GitHub repository, preserve existing data and personal edits, and confirm it works.`;
+const hint = zh ? '复制这一行，粘贴给你的智能体。' : 'Copy this line and paste it into your agent.';
+const copy = zh ? '复制提示词' : 'Copy prompt';
+---
+<aside id="agent-install" class="agent-install" data-agent-install data-lang={lang}>
+  <div class="heading">
+    <label for="agent-install-prompt"><Icon name="code" /> {zh ? '让 Agent 安装' : 'Install with an agent'}</label>
+    <span class="hint" aria-live="polite">{hint}</span>
+  </div>
+  <div class="prompt-row">
+    <input id="agent-install-prompt" type="text" value={prompt} readonly spellcheck="false" autocomplete="off" aria-label={(zh ? '安装提示词 · ' : 'Installation prompt · ') + title} />
+    <button class="btn" type="button" aria-label={(zh ? '复制安装提示词 · ' : 'Copy installation prompt · ') + title}>
+      <Icon name="copy" size={16} /><span>{copy}</span>
+    </button>
+  </div>
+</aside>
+
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-agent-install]')) {
+    const input = panel.querySelector<HTMLInputElement>('input')!;
+    const button = panel.querySelector<HTMLButtonElement>('button')!;
+    const text = button.querySelector('span')!;
+    const hint = panel.querySelector<HTMLElement>('.hint')!;
+    const initialText = text.textContent;
+    const initialHint = hint.textContent;
+    const zh = panel.dataset.lang === 'zh';
+    let timer: number;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(input.value);
+        text.textContent = zh ? '已复制' : 'Copied';
+        hint.textContent = zh ? '已复制，粘贴给你的智能体即可。' : 'Copied. Paste it into your agent.';
+        timer = window.setTimeout(() => {
+          text.textContent = initialText;
+          hint.textContent = initialHint;
+        }, 2000);
+      } catch {
+        input.focus();
+        input.select();
+        text.textContent = zh ? '已选中' : 'Selected';
+        hint.textContent = zh ? '提示词已选中，复制后粘贴给智能体。' : 'The prompt is selected. Copy it and paste it into your agent.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .agent-install { margin-top: 28px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); scroll-margin-top: 88px; }
+  .heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+  label { display: inline-flex; align-items: center; gap: 7px; font-size: .91rem; font-weight: 600; color: var(--ink); cursor: text; }
+  .hint { font-size: .82rem; line-height: 1.6; color: var(--ink-muted); }
+  .prompt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; margin-top: 10px; }
+  input { min-width: 0; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-subtle); color: var(--ink); font: inherit; font-size: .86rem; line-height: 1.5; }
+  button { white-space: nowrap; min-width: 110px; }
+  @media (max-width: 35em) {
+    .agent-install { padding: 14px; }
+    .prompt-row { gap: 7px; }
+    button { min-width: 88px; }
+  }
+</style>

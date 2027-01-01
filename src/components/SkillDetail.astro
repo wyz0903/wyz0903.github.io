@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from './Icon.astro';
+import AgentInstall from './AgentInstall.astro';
 import { size } from '../data/previews';
 import type { SkillItem } from '../data/skills';
 import type { Lang } from '../config/site';
@@ -39,7 +40,7 @@ const copy = zh ? '复制' : 'Copy';
         <p>{skill.overview}</p>
         <div class="actions">
           <a href={primary.url} class="btn primary"><Icon name="download" /> {skill.download}</a>
-          <a href="#downloads" class="btn">{zh ? '校验文件' : 'Checksums'}</a>
+          <a href="#agent-install" class="btn">{zh ? 'Agent 安装' : 'Agent install'}</a>
         </div>
         <div class="info meta">
           <span class="mono">{version}</span> · {size(primary.bytes)} · <time datetime={release.updatedAt}>{release.updatedAt}</time>
@@ -47,7 +48,7 @@ const copy = zh ? '复制' : 'Copy';
         <div class="links">
           <a class="sub-link" href={repo} target="_blank" rel="noopener noreferrer"><Icon name="code" /> {zh ? '源码' : 'Source'}</a>
           <a class="sub-link" href={skill.guide} target="_blank" rel="noopener noreferrer"><Icon name="file" /> SKILL.md</a>
-          <a class="sub-link" href={history} target="_blank" rel="noopener noreferrer"><Icon name="history" /> {zh ? '全部版本' : 'All releases'}</a>
+          <a class="sub-link" href={history} target="_blank" rel="noopener noreferrer"><Icon name="history" /> {zh ? '历史版本' : 'Earlier releases'}</a>
           <a class="sub-link" href={repo + '/issues'} target="_blank" rel="noopener noreferrer">{zh ? '反馈问题' : 'Issues'}<Icon name="external" size={14} /></a>
         </div>
       </div>
@@ -90,6 +91,8 @@ const copy = zh ? '复制' : 'Copy';
       </aside>
     </header>
 
+    <AgentInstall {lang} {title} {version} kind="skill" />
+
     <div class="guides">
       <section>
         <h2 class="section-title">{zh ? '内容概览' : 'Highlights'}</h2>
@@ -101,53 +104,17 @@ const copy = zh ? '复制' : 'Copy';
       </section>
     </div>
 
-    <section id="downloads" aria-labelledby="packages">
-      <div class="section-head">
-        <h2 class="section-title" id="packages">{zh ? '下载与校验' : 'Downloads and verification'}</h2>
-        <a class="sub-link" href={history + '/download/' + version + '/SHA256SUMS.txt'}>SHA256SUMS.txt <Icon name="download" size={15} /></a>
-      </div>
-      <div class="files">
-        {release.downloads.map(file => (
-          <div class="package" data-bytes={file.bytes} data-filename={file.filename}>
-            <div class="file">
-              <strong>{zh ? file.labelZh : file.labelEn}</strong>
-              <span class="meta">{size(file.bytes)}</span>
-              <div class="filename mono">{file.filename}</div>
-            </div>
-            <div class="digest">
-              <div class="digest-label">SHA-256
-                <button class="copy" type="button" aria-label={(zh ? '复制 SHA-256 · ' : 'Copy SHA-256 · ') + file.filename}>
-                  <Icon name="copy" size={14} /><span aria-live="polite">{copy}</span>
-                </button>
-              </div>
-              <code class="mono">{file.sha256}</code>
-            </div>
-            <a class:list={['btn', { primary: file.primary }]} href={file.url} aria-label={(zh ? '下载 ' : 'Download ') + file.filename}>
-              <Icon name="download" size={16} />{zh ? '下载' : 'Download'}
-            </a>
-          </div>
+    {release.downloads.some(file => !file.primary) && (
+      <div id="downloads" class="extra-downloads">
+        <span>{zh ? '其他下载' : 'More downloads'}</span>
+        {release.downloads.filter(file => !file.primary).map(file => (
+          <a class="accent-link" href={file.url} aria-label={(zh ? '下载 ' : 'Download ') + file.filename}>
+            {zh ? file.labelZh : file.labelEn} <Icon name="download" size={14} />
+          </a>
         ))}
       </div>
-      <div id="verify" hidden>
-        <div class="explain">
-          <Icon name="shield" size={22} />
-          <div>
-            <strong>{zh ? '在本机校验文件' : 'Verify a local file'}</strong>
-            <p>{zh ? '选择文件或将它拖到这里，与此版本的 SHA-256 比对。文件只在浏览器内读取。' : 'Choose a file or drop it here to compare its SHA-256. The file stays in your browser.'}</p>
-          </div>
-        </div>
-        <input type="file" hidden />
-        <button type="button" class="btn">{zh ? '选择文件' : 'Choose file'}</button>
-        <output role="status" aria-live="polite" hidden></output>
-      </div>
-    </section>
+    )}
 
-    <details id="versions" class="history">
-      <summary>{zh ? '历史版本' : 'Earlier releases'}</summary>
-      <p><a class="accent-link" href={history} target="_blank" rel="noopener noreferrer">
-        {zh ? '前往 GitHub 查看旧版本与完整更新日志' : 'View older releases and full release notes on GitHub'} <Icon name="external" size={15} />
-      </a></p>
-    </details>
   </article>
 </BaseLayout>
 
@@ -184,78 +151,11 @@ const copy = zh ? '复制' : 'Copy';
     bindCopy(button, button.dataset.copy || code?.textContent?.trim() || '', code);
   }
 
-  const files = [...root.querySelectorAll<HTMLElement>('.package')].map(file => {
-    const code = file.querySelector('code')!;
-    const button = file.querySelector<HTMLButtonElement>('button')!;
-    const text = code.textContent!.trim();
-    bindCopy(button, text, code);
-    return { bytes: Number(file.dataset.bytes), name: file.dataset.filename, hash: text };
-  });
-
-  const area = document.getElementById('verify')!;
-  const picker = area.querySelector('input')!;
-  const choose = area.querySelector('button')!;
-  const result = area.querySelector('output')!;
-  function report(status: string, message: string) {
-    result.hidden = false;
-    result.dataset.status = status;
-    result.textContent = message;
-  }
-  if (window.crypto?.subtle && typeof File.prototype.arrayBuffer === 'function') area.hidden = false;
-  choose.addEventListener('click', () => picker.click());
-  picker.addEventListener('change', () => {
-    verify(picker.files?.[0]);
-    picker.value = '';
-  });
-  area.addEventListener('dragover', event => {
-    const data = event.dataTransfer;
-    if (!data?.types.includes('Files')) return;
-    event.preventDefault();
-    data.dropEffect = choose.disabled ? 'none' : 'copy';
-    area.classList.toggle('dragging', !choose.disabled);
-  });
-  area.addEventListener('dragleave', event => {
-    if (!area.contains(event.relatedTarget as Node | null)) area.classList.remove('dragging');
-  });
-  area.addEventListener('drop', event => {
-    event.preventDefault();
-    area.classList.remove('dragging');
-    const dropped = event.dataTransfer?.files;
-    if (choose.disabled || !dropped?.length) return;
-    if (dropped.length === 1) verify(dropped[0]);
-    else report('error', zh ? '请一次校验一个文件。' : 'Drop one file at a time.');
-  });
-  async function verify(file?: File) {
-    if (!file || choose.disabled) return;
-    const candidates = files.filter(f => f.bytes === file.size);
-    const prefix = file.name + ' · ';
-    if (!candidates.length) {
-      report('error', prefix + (zh ? '大小与本版发布文件不符。请检查版本和下载是否完整。' : 'Size mismatch. Check the release version and whether the download finished.'));
-      return;
-    }
-    choose.disabled = true;
-    report('busy', prefix + (zh ? '正在校验…' : 'Checking…'));
-    try {
-      const buffer = await file.arrayBuffer();
-      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', buffer));
-      const hex = Array.from(hash, n => n.toString(16).padStart(2, '0')).join('');
-      const hit = candidates.find(f => f.hash === hex);
-      if (hit) {
-        report('ok', prefix + (zh ? 'SHA-256 一致' : 'SHA-256 matches') + (hit.name !== file.name ? ' · ' + hit.name : ''));
-      } else {
-        report('error', prefix + (zh ? 'SHA-256 不一致。请勿使用，请从上方链接重新下载。' : 'SHA-256 mismatch. Do not use this file. Download a fresh copy using the link above.'));
-      }
-    } catch {
-      report('error', prefix + (zh ? '无法完成校验。请重新选择文件或手动核对 SHA-256。' : 'Unable to verify. Select the file again or compare SHA-256 manually.'));
-    } finally {
-      choose.disabled = false;
-    }
-  }
   }
 </script>
 
 <style>
-  .crumb, .identity, .links, .actions, .section-head, .digest-label, .copy, .explain, .qs-head, .agents, .cmd-label { display: flex; align-items: center; }
+  .crumb, .identity, .links, .actions, .copy, .qs-head, .agents, .cmd-label { display: flex; align-items: center; }
   .crumb { gap: 12px; margin: 21px 0 28px; font-size: .86rem; color: var(--ink-faint); }
   .crumb span { color: var(--line-strong); }
   .lead { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 5%; align-items: start; }
@@ -312,46 +212,16 @@ const copy = zh ? '复制' : 'Copy';
   .guides li { padding-left: 6px; font-size: .93rem; line-height: 1.8; color: var(--ink-muted); text-wrap: pretty; }
   .guides li + li { margin-top: 12px; }
   .guides li::marker { color: var(--accent); font-weight: 650; }
-  .section-head { justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
-  .files { background: var(--panel); border: 1px solid var(--line); border-radius: var(--round); }
-  .package { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 32px; padding: 20px 24px; align-items: center; }
-  .package + .package { border-top: 1px solid var(--line); }
-  .file { font-size: .93rem; }
-  .file .meta { display: inline-block; margin-left: 5px; }
-  .filename { overflow-wrap: anywhere; color: var(--ink-muted); margin-top: 4px; }
-  .digest-label { flex-wrap: wrap; gap: 14px; font-size: .78rem; color: var(--ink-muted); }
+  .extra-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 16px; color: var(--ink-muted); font-size: .84rem; }
+  .extra-downloads a { display: inline-flex; align-items: center; gap: 6px; }
   .copy { gap: 5px; min-height: 28px; padding-inline: 4px; font-size: .8rem; font-weight: 530; color: var(--accent); }
   .copy:hover { text-decoration: underline; }
-  .digest code { display: block; color: var(--ink-muted); overflow-wrap: anywhere; font-size: .8rem; line-height: 1.55; user-select: all; }
-  #verify { margin-top: 14px; padding: 18px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; border-radius: var(--round); background: var(--bg-subtle); }
-  .explain { gap: 15px; font-size: .92rem; }
-  .explain :global(svg) { color: var(--accent); }
-  .explain p { margin-top: 2px; font-size: .85rem; color: var(--ink-muted); }
-  #verify.dragging { background: var(--surface); outline: 2px dashed var(--accent); outline-offset: -3px; }
-  #verify .btn:disabled { cursor: progress; opacity: .55; }
-  output { font-size: .85rem; background: var(--panel); font-weight: 530; padding: 10px 14px; grid-column: 1/-1; border-radius: 8px; overflow-wrap: anywhere; }
-  output[data-status=ok] { color: #0b704a; }
-  output[data-status=error] { color: #b6251a; }
-  :global([data-theme="dark"]) output[data-status=ok] { color: #70e4b1; }
-  :global([data-theme="dark"]) output[data-status=error] { color: #ff9d93; }
-  .history { margin-top: 44px; border-block: 1px solid var(--line); }
-  .history summary { padding: 16px 0; cursor: pointer; font-size: .95rem; color: var(--ink-muted); font-weight: 550; }
-  .history summary::marker { color: var(--accent); }
-  .history p { padding-bottom: 16px; font-size: .9rem; line-height: 1.7; }
-  .history a { display: inline-flex; align-items: center; gap: 6px; }
   @media (max-width: 53.125em) {
     .lead, .guides { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .crumb { margin: 12px 0 20px; }
-    .package { padding: 16px 18px; gap: 16px; grid-template-columns: minmax(0, 1fr) auto; }
-    .digest { grid-column: 1/-1; }
-    .package .btn { grid-area: 1/2; }
-    section, .history { margin-top: 34px; }
+    section { margin-top: 34px; }
   }
   @media (max-width: 35em) {
     .quickstart { padding: 16px; }
-    .package { gap: 6px 10px; padding: 14px; }
-    .filename, .digest code { font-size: .76rem; }
-    .package .btn { min-height: 40px; padding-inline: 11px; font-size: .8rem; }
-    #verify { grid-template-columns: minmax(0, 1fr); padding: 16px; }
   }
 </style>

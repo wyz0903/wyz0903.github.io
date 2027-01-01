@@ -38,7 +38,8 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
         <p>{tool.tagline}</p>
         <div class="downloads">
           <a href={tool.primary.url} class="btn primary"><Icon name="download" /> {tool.download}</a>
-          <a href={tool.href} class="btn">{zh ? '详情与校验' : 'Details & checksums'} <Icon name="arrow" size={16}/></a>
+          <a href={tool.href} class="btn">{zh ? '查看详情' : 'Details'} <Icon name="arrow" size={16}/></a>
+          <a href={tool.href + '#agent-install'} class="sub-link"><Icon name="code" size={16}/>{zh ? 'Agent 安装' : 'Agent install'}</a>
         </div>
         <div class="release meta">
           <span class="mono">{tool.release.version}</span><span>·</span>{size(tool.primary.bytes)}
@@ -84,9 +85,10 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
           <div class="resources">
             <a class="sub-link" href={tool.repo} target="_blank" rel="noopener noreferrer">{zh ? '源码' : 'Source'} <Icon name="external" size={13}/></a>
             <a class="sub-link" href={tool.repo + '/releases'} target="_blank" rel="noopener noreferrer">{zh ? '全部版本' : 'All releases'} <Icon name="history" size={15}/></a>
+            <a class="sub-link" href={tool.href + '#agent-install'}>{zh ? 'Agent 安装' : 'Agent install'} <Icon name="code" size={15}/></a>
           </div>
           <div class="actions">
-            <a class="btn" href={tool.href} aria-label={(zh ? '查看详情与校验值 · ' : 'Details and checksums · ') + tool.title}>{zh ? '详情' : 'Details'}</a>
+            <a class="btn" href={tool.href} aria-label={(zh ? '查看详情 · ' : 'Details · ') + tool.title}>{zh ? '详情' : 'Details'}</a>
             <a class="btn primary" href={tool.primary.url} aria-label={tool.title + ' · ' + tool.download}>
               <Icon name="download" size={16}/>{zh ? '下载' : 'Download'}
             </a>
@@ -99,7 +101,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
       {zh ? '没有匹配的软件' : 'No matching apps'}
       <button type="button" class="btn">{zh ? '清除筛选' : 'Reset filters'}</button>
     </div>
-    <p class="notice"><Icon name="shield"/>{zh ? '安装包托管于 GitHub。在软件详情页可查看历史版本、复制 SHA-256 或在本机校验文件。' : 'Downloads are hosted on GitHub. Open Details to browse previous versions, copy SHA-256 or verify a download on this device.'}</p>
+    <p class="notice"><Icon name="download"/>{zh ? '可直接下载，也可以复制安装提示词交给 Agent。安装包与历史版本托管于 GitHub。' : 'Download directly or give the installation prompt to your agent. Installers and earlier releases are hosted on GitHub.'}</p>
   </section>
 
   {skills.length > 0 && (
@@ -124,10 +126,11 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
             <div class="platform">Skill<div class="meta">{size(skill.primary.bytes)}</div></div>
             <div class="resources">
               <a class="sub-link" href={skill.repo} target="_blank" rel="noopener noreferrer">{zh ? '源码' : 'Source'} <Icon name="external" size={13}/></a>
+              <a class="sub-link" href={skill.href + '#agent-install'}>{zh ? 'Agent 安装' : 'Agent install'} <Icon name="code" size={15}/></a>
               <a class="sub-link" href={skill.repo + '/releases'} target="_blank" rel="noopener noreferrer">{zh ? '全部版本' : 'All releases'} <Icon name="history" size={15}/></a>
             </div>
             <div class="actions">
-              <a class="btn" href={skill.href} aria-label={(zh ? '查看详情与校验值 · ' : 'Details and checksums · ') + skill.title}>{zh ? '详情' : 'Details'}</a>
+              <a class="btn" href={skill.href} aria-label={(zh ? '查看详情 · ' : 'Details · ') + skill.title}>{zh ? '详情' : 'Details'}</a>
               <a class="btn primary" href={skill.primary.url} aria-label={skill.title + ' · ' + skill.download}>
                 <Icon name="download" size={16}/>{zh ? '下载' : 'Download'}
               </a>
@@ -140,7 +143,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
         {zh ? '没有匹配的技能' : 'No matching skills'}
         <button type="button" class="btn">{zh ? '清除筛选' : 'Reset search'}</button>
       </div>
-      <p class="notice"><Icon name="shield"/>{zh ? '技能包托管于 GitHub。在技能详情页可查看历史版本、复制 SHA-256 或在本机校验文件。' : 'Skill archives are hosted on GitHub. Open Details to browse previous versions, copy SHA-256 or verify a download on this device.'}</p>
+      <p class="notice"><Icon name="download"/>{zh ? '技能包托管于 GitHub，也可以把安装提示词交给你的 Agent。' : 'Skill archives are hosted on GitHub. You can also give the installation prompt to your agent.'}</p>
     </section>
   )}
 </BaseLayout>
@@ -294,7 +297,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
   .summary p { margin: 5px 0 0; font-size: .88rem; color: var(--ink-muted); line-height: 1.6; text-wrap: pretty; }
   .platform { color: var(--ink); font-size: .875rem; font-weight: 520; }
   .platform .meta { font-weight: 400; margin-top: 3px; }
-  .resources { display: flex; gap: 18px; }
+  .resources { display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .resources a { gap: 4px; }
   .actions { display: flex; gap: 8px; }
   .actions .btn { min-height: 39px; padding: 8px 14px; font-size: .865rem; }

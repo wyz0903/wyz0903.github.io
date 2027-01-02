@@ -359,15 +359,18 @@ export const PROFILE_EN = {
       capabilities: [
         'Search local papers with English research questions or keywords and open the matching passages and pages.',
         'Ask your agent to collect and import selected full texts from public sources or your institutional subscriptions.',
-        'Organize Chinese and English bibliographic records and abstracts, and locate sections, figures, tables, equations and paragraphs.',
-        'Filter by year, author and venue. Export BibTeX citations, share papers and back up your library.',
+        'Locate sections, figures, tables and equations. Resume full-paper reviews across sessions and keep reading notes.',
+        'Organize records and abstracts, filter by year, author and venue, export BibTeX citations, share papers and back up your library.',
       ],
       usage: [
         'Run the Windows installer and optionally install the Codex or Claude Code skill. No separate Python installation is needed.',
-        'Direct public files download without an extension. Follow the guide to set up the browser extension when publisher sign-in is needed.',
-        'Back up before upgrading. From 1.0.0, keep the old library and follow the guide to create a new one.',
+        'Direct public full texts need no extension. For institutional access, close Edge, install or update the local browser components in School access, then install the store extension, check the connection and save.',
+        'Back up before upgrading and enable only one copy of the extension, local or store. From 1.0.0, keep the old library and follow the guide to create a new one.',
       ],
       changelog: [
+        { version: 'v1.10.2', date: '2027-01-02', notes: ['School access now opens Microsoft Edge Add-ons to install the official extension. Direct public full texts still need no extension.'] },
+        { version: 'v1.10.1', date: '2027-01-02', notes: ['Added support for the Edge Add-ons edition. Update the local browser components in School access to use either the store or local extension.'] },
+        { version: 'v1.10.0', date: '2027-01-01', notes: ['Agents can read by section, resume full-paper reviews across sessions and keep notes linked to source pages. Improved Chinese section recognition and citation exports.'] },
         { version: 'v1.9.0', date: '2027-01-01', notes: ['Install Codex and Claude Code skills with the Windows app, and download direct public full texts without a browser extension.'] },
         { version: 'v1.8.0', date: '2026-12-27', notes: ['The download queue supports IEEE Xplore, ScienceDirect, Springer Nature Link, Nature, Wiley, ACM, ACS, Taylor & Francis and SAGE. A sign-in interruption on one platform leaves independent sources available.', 'Added institution and initial platform selection, guided institutional sign-in and browser component setup. Update the browser extension and agent skill. Database schema remains at version 6.'] },
         { version: 'v1.7.1', date: '2026-12-27', notes: ['Confirm a list once in chat to download papers in the background and report each import. Edge can start on demand and exit when its queue is complete and unattended. Added combined catalog filters and scoped the agent skill to academic literature tasks.'] },

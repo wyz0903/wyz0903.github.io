@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 
 function Sync-PaperMasterSkill {
   $skillArchive = Join-Path $env:LOCALAPPDATA 'Programs\PaperMaster\resources\papermaster.skill'
-  $agentExe = Join-Path $env:LOCALAPPDATA 'Programs\PaperMaster\resources\papermaster-agent\papermaster-agent.exe'
+  $agentExe = Join-Path $env:LOCALAPPDATA 'Programs\PaperMaster\resources\papermaster-agent\papermaster.exe'
   if (-not (Test-Path $skillArchive)) {
     throw "PaperMaster skill archive not found: $skillArchive"
   }

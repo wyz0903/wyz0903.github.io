@@ -8,9 +8,10 @@ interface Props {
   version: string;
   kind: 'desktop' | 'android' | 'skill';
   hasSkill?: boolean;
+  edgeExtension?: { url: string; version: string };
 }
 
-const { lang, title, version, kind, hasSkill = false } = Astro.props;
+const { lang, title, version, kind, hasSkill = false, edgeExtension } = Astro.props;
 const zh = lang === 'zh';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const action = zh ? {
@@ -22,9 +23,12 @@ const action = zh ? {
   android: `install ${title} ${version} on a connected, authorized Android device; if none is connected, download the APK and give me installation steps`,
   skill: `install ${title} ${version} in the current agent's skills directory and check the documented dependencies`,
 }[kind];
+const browserSetup = edgeExtension ? (zh
+  ? `；公开全文直链无需扩展；如需学校访问，先关闭 Edge，在「学校访问」安装或更新本地浏览器组件，再从 ${edgeExtension.url} 安装扩展 ${edgeExtension.version}，检测连接并保存，旧版与商店版只启用一份`
+  : `; direct public full texts need no extension; for institutional access, close Edge, install or update the local browser components in School access, then install extension ${edgeExtension.version} from ${edgeExtension.url}, check the connection and save, keeping only one local or store copy enabled`) : '';
 const prompt = zh
-  ? `请按 ${pageUrl} 的官方说明，${action}；从官方 GitHub 下载，保留已有数据和个人修改，完成后确认可以正常使用。`
-  : `Follow the official instructions at ${pageUrl} to ${action}; download from the official GitHub repository, preserve existing data and personal edits, and confirm it works.`;
+  ? `请按 ${pageUrl} 的官方说明，${action}${browserSetup}；从官方 GitHub 下载，保留已有数据和个人修改，完成后确认可以正常使用。`
+  : `Follow the official instructions at ${pageUrl} to ${action}${browserSetup}; download from the official GitHub repository, preserve existing data and personal edits, and confirm it works.`;
 const hint = zh ? '复制这一行，粘贴给你的智能体。' : 'Copy this line and paste it into your agent.';
 const copy = zh ? '复制提示词' : 'Copy prompt';
 ---

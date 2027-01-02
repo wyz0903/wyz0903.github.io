@@ -1,30 +1,30 @@
 {
   "papermaster": {
     "repo": "wyz0903/PaperMaster",
-    "version": "v1.9.0",
+    "version": "v1.10.2",
     "statusZh": "正式版",
     "statusEn": "Stable",
-    "updatedAt": "2027-01-01",
+    "updatedAt": "2027-01-02",
     "downloads": [
       {
         "labelZh": "Windows 64 位安装程序 (.exe)",
         "labelEn": "Windows x64 Installer (.exe)",
         "platform": "Windows",
-        "filename": "PaperMaster-1.9.0-win-x64-setup.exe",
-        "sha256": "260626297bca5216071efaf9cda49b96a6b9239606c768a44f91693f5bc748f1",
-        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v1.9.0/PaperMaster-1.9.0-win-x64-setup.exe",
+        "filename": "PaperMaster-1.10.2-win-x64-setup.exe",
+        "sha256": "d1ade13845cf614cb4c9a86e2b245f840ea32b189f4bf2ec22c3491433b00c20",
+        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v1.10.2/PaperMaster-1.10.2-win-x64-setup.exe",
         "primary": true,
-        "bytes": 304633342
+        "bytes": 304650041
       },
       {
         "labelZh": "科研智能体技能包 (.skill)",
         "labelEn": "Research Agent Skill (.skill)",
         "platform": "Windows",
         "filename": "papermaster.skill",
-        "sha256": "06f84812107335220eeffd0eaf037ca7d15f1bd04eefc4536f86f3631d526058",
-        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v1.9.0/papermaster.skill",
+        "sha256": "f096fc04e4920064a702ab47c5ae00ccc7d103eef2384f8570331f8e334bd22d",
+        "url": "https://github.com/wyz0903/PaperMaster/releases/download/v1.10.2/papermaster.skill",
         "primary": false,
-        "bytes": 12154
+        "bytes": 13637
       }
     ]
   },

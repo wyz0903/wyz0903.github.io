@@ -11,6 +11,7 @@ interface Preview {
   shots: Shot[];
   demo?: string;
   guide?: string;
+  edgeExtension?: { url: string; version: string };
 }
 
 const previews: Record<ToolKey, Preview> = {
@@ -18,13 +19,17 @@ const previews: Record<ToolKey, Preview> = {
     shots: [
       ['question', '科研问题', 'Research questions', '用英文科研问题检索，查看匹配的原文片段和页码。图中为示例文献。', 'Search with an English research question and inspect matching passages and pages. The records shown are examples.'],
       ['first-use', '首次使用', 'First use', '在空文献库中直接导入 PDF、连接智能体或打开学校访问。', 'Import PDFs, connect an agent or open School access from an empty library.'],
-      ['access', '学校访问', 'School access', '公开全文直链可直接下载；需要出版商登录时，在此配置扩展、检测连接并前往机构登录。图中为示例设置。', 'Direct public files need no extension. Configure the extension, check its connection and sign in here when publisher access is needed. The settings shown are examples.'],
+      ['access', '学校访问', 'School access', '公开全文直链无需扩展。学校订阅需先更新本地浏览器组件，再安装 Edge 商店扩展，检测连接并保存。图中为示例设置。', 'Direct public full texts need no extension. For institutional access, update the local browser components, install the Edge Add-ons extension, check its connection and save. The settings shown are examples.'],
       ['filters', '组合筛选', 'Catalog filters', '组合发表年份、作者、出版来源和入库时间，缩小检索范围。图中为示例文献。', 'Combine publication year, author, venue and import date to narrow the catalog. The records shown are examples.'],
       ['search', '正文检索', 'Page search', '选中结果时，右侧会打开命中的 PDF 物理页并高亮原文。图中为示例文献。', 'Select a result to open the matching PDF page and highlight the passage. The records shown are examples.'],
       ['library', '摘要与题录', 'Abstracts', '查看原文摘要、题录与出处页码。图中为示例文献。', 'Inspect the source abstract, bibliographic record and original page. The records shown are examples.'],
     ],
     demo: 'papermaster find "impedance control" --limit 5\npapermaster retrieve "How does impedance control handle uncertain contact?"\npapermaster outline 0001',
-    guide: 'blob/v1.9.0/README.md',
+    guide: 'blob/v1.10.2/README.md',
+    edgeExtension: {
+      url: 'https://microsoftedge.microsoft.com/addons/detail/papermaster/imadcnobafkadobmeccflnndmbhcfann',
+      version: '1.6.0',
+    },
   },
   revisemaster: {
     shots: [
@@ -78,6 +83,7 @@ function product(tool: EnToolDetail, lang: Lang) {
     ...tool, release, repo, primary, shots,
     demo: preview.demo,
     guide: repo + '/' + (preview.guide ?? '#readme'),
+    edgeExtension: preview.edgeExtension,
     href: base + slug + '/',
     icon: `/icons/${slug}.svg`,
     format: android ? 'Android APK' : 'Windows x64',

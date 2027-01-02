@@ -73,6 +73,7 @@ const notes = tool?.changelog.find(entry => entry.version === version);
 
     <AgentInstall {lang} {title} {version}
       kind={slug === 'readingmaster' ? 'android' : 'desktop'}
+      edgeExtension={tool.edgeExtension}
       hasSkill={release.downloads.some(file => file.filename.endsWith('.skill'))} />
 
     {notes && (
@@ -100,7 +101,9 @@ const notes = tool?.changelog.find(entry => entry.version === version);
       </section>
       <section>
         <h2 class="section-title">{zh ? '安装与更新' : 'Installation and updates'}</h2>
-        <ol>{tool.usage.map(step => <li>{step}</li>)}</ol>
+        <ol>{tool.usage.map((step, i) => <li>{step}{i === 1 && tool.edgeExtension && <>
+          {' '}<a class="accent-link" href={tool.edgeExtension.url} target="_blank" rel="noopener noreferrer">{zh ? 'Microsoft Edge 商店' : 'Microsoft Edge Add-ons'} · v{tool.edgeExtension.version}<Icon name="external" size={14}/></a>
+        </>}</li>)}</ol>
       </section>
     </div>
 

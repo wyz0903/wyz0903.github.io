@@ -450,32 +450,5 @@ export const PROFILE_EN = {
         { version: 'v1.1.1', date: '2026-12-17', notes: ['First open-source release with a signed APK, checksums and manual update checks.'] },
       ],
     },
-    {
-      slug: 'codexmaster',
-      title: 'CodexMaster',
-      tagline: 'Follow Codex and Antigravity chats, check usage, get alerts and reply from your phone.',
-      category: 'PC companion',
-      platforms: ['Windows', 'Android'],
-      overview: 'Connect your Android phone directly to your Windows PC over a trusted local network. Follow Codex and Antigravity desktop chats, get an alert when a turn ends and tap it to reply in the same conversation.',
-      capabilities: [
-        'Switch between Codex and Antigravity, expand project groups, filter unread chats and search messages. Copy code blocks or switch between formatted and original text.',
-        'Choose which apps each phone can access and whether it can send messages, select chats and check remaining usage and reset times.',
-        'Codex queues follow-ups in the original chat. You can read Antigravity chats directly. Enable the local connector to send messages or start chats, and sign in to the Antigravity CLI to check usage.',
-        'Get Android alerts when a turn ends, with optional progress updates. The app catches up on retained alerts after reconnecting. Battery restrictions and force stops can delay notifications.',
-      ],
-      usage: [
-        'Sign in to your desktop apps on Windows x64 and keep the PC awake and online. Extract the entire ZIP and run CodexMaster.exe. Install the matching APK on Android 9 or later.',
-        'Connect both devices to the same trusted IPv4 subnet. Select chats, enable forwarding, scan the QR code and confirm the six digits on your PC. If scanning fails, use the pairing link. Keep the ports off the public internet.',
-        'Antigravity access is off by default. Grant it to each phone under My Devices on the PC. Enable turn notifications in the Antigravity connection settings for full end-of-turn alerts.',
-        'Update both devices together. Let tasks started on the phone finish, quit the old tray app and launch the new copy from a fresh folder. Install the APK over the existing app to keep your pairing.',
-      ],
-      changelog: [
-        { version: 'v1.6.1', date: '2026-12-29', notes: ['Added Antigravity desktop support. Browse chats by app and project and check usage on both devices. Project groups replace pinned chats. Android alerts distinguish completed, interrupted and failed turns and catch up after reconnecting. Update both the PC app and the APK.'] },
-        { version: 'v1.4.1', date: '2026-12-21', notes: ['View remaining usage and reset times above the conversation list on the PC and authorized phones. Recover a stale usage connection independently and align both windows on narrow screens.'] },
-        { version: 'v1.4.0', date: '2026-12-21', notes: ['Check remaining Codex usage and reset times in Settings. Access on a paired phone requires separate permission on the PC.'] },
-        { version: 'v1.3.0', date: '2026-12-20', notes: ['Added pinned conversations, message search and in-memory drafts. Improved startup, concurrent reads, pairing and queue confirmation while reducing repeat transfers.'] },
-        { version: 'v1.2.1', date: '2026-12-20', notes: ['First public release with a Windows tray app, signed Android client and a readable view of multiple-choice answers.'] },
-      ],
-    },
   ] as EnToolDetail[],
 };

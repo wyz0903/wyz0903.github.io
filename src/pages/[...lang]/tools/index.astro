@@ -14,23 +14,22 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const tools = await catalog(lang);
 const skills = skillCatalog(lang);
-const highlights = [...tools].sort((a, b) => Number(b.slug === 'codexmaster') - Number(a.slug === 'codexmaster'));
 const filters = ['all', 'Windows', 'Android'];
 const heading = zh ? '开源工具' : 'Open-Source Tools';
-const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具，管理文献、修订论文、整理提示词、离线读书，或在手机上跟进 Codex 和 Antigravity 会话。' :
-'Explore five open-source apps for Windows and Android. Manage papers, revise manuscripts, draft prompts, read offline or follow Codex and Antigravity chats from your phone.';
+const description = zh ? `浏览和下载 ${tools.length} 款 Windows 和 Android 开源工具，管理文献、修订论文、整理提示词或离线读书。` :
+`Explore ${tools.length} open-source apps for Windows and Android. Manage papers, revise manuscripts, draft prompts or read offline.`;
 ---
-<BaseLayout {lang} title={heading} {description} image={highlights[0].shots[0].src}>
+<BaseLayout {lang} title={heading} {description} image={tools[0].shots[0].src}>
   <h1 class="sr-only">{heading}</h1>
-  <div class="picker" role="tablist" aria-label={zh ? '选择软件预览' : 'Select an app to preview'}>
-    {highlights.map((tool, i) => (
+  <div class="picker" role="tablist" aria-label={zh ? '选择软件预览' : 'Select an app to preview'} style={`--app-count: ${tools.length}`}>
+    {tools.map((tool, i) => (
       <button type="button" role="tab" id={'tab-' + tool.slug} aria-selected={i === 0 ? 'true' : 'false'}
               title={tool.title} aria-controls={tool.slug} tabindex={i === 0 ? 0 : -1} data-product={tool.slug}>
         <img src={tool.icon} alt="" width="31" height="31"/><span class="full">{tool.title}</span><span class="short" aria-hidden="true">{tool.title.replace('Master','')}</span>
       </button>
     ))}
   </div>
-  {highlights.map((tool, i) => (
+  {tools.map((tool, i) => (
     <section class="spotlight" data-product={tool.slug} id={tool.slug} role="tabpanel" aria-labelledby={'tab-' + tool.slug} hidden={i !== 0}>
       <div class="intro">
         <div class="eyebrow">{tool.category} <span>·</span> {tool.format}</div>
@@ -43,11 +42,9 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
         </div>
         <div class="release meta">
           <span class="mono">{tool.release.version}</span><span>·</span>{size(tool.primary.bytes)}
-          {tool.slug === 'codexmaster' ? (
-            <><span>·</span><a class="accent-link" href={tool.release.downloads[1].url}>{zh ? '仅下载手机 APK' : 'Android APK only'}</a></>
-          ) : (<><span>·</span><a class="accent-link" href={tool.repo + '/releases'}>{zh ? '全部版本' : 'All releases'}</a></>)}
+          <span>·</span><a class="accent-link" href={tool.repo + '/releases'}>{zh ? '全部版本' : 'All releases'}</a>
         </div>
-        <p class="requirement">{tool.slug === 'codexmaster' ? (zh ? '完整包已含 APK。手机端需配合电脑端使用。' : 'The ZIP includes the APK. The phone app needs the PC app.') : tool.capabilities[0]}</p>
+        <p class="requirement">{tool.capabilities[0]}</p>
       </div>
       <PreviewGallery {tool} {lang} eager={i === 0}/>
     </section>
@@ -251,7 +248,7 @@ const description = zh ? '浏览和下载五款 Windows 和 Android 开源工具
 </script>
 <style>
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin: 28px 0 30px; border-bottom: 1px solid var(--line); }
+  .picker { display: grid; grid-template-columns: repeat(var(--app-count), minmax(0, 1fr)); gap: 9px; margin: 28px 0 30px; border-bottom: 1px solid var(--line); }
   .picker button {
     display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 0;
     min-height: 59px; font-size: .98rem; color: var(--ink-muted); font-weight: 590; letter-spacing: -.02em;

@@ -159,7 +159,6 @@ img {
 [data-product=revisemaster] { --accent: #2851c4; --surface: #e1e9fd; --tint: #789cf7; }
 [data-product=promptmaster] { --accent: #b43627; --surface: #fae6de; --tint: #ec8f67; }
 [data-product=readingmaster] { --accent: #794600; --surface: #fff1d5; --tint: #efab50; }
-[data-product=codexmaster] { --accent: #5a45ba; --surface: #eee8fd; --tint: #a58bea; }
 [data-product=ieee-paper-writing] { --accent: #0f6b7a; --surface: #e0f1f4; --tint: #58b0c0; }
 [data-theme=dark] .software {
   --panel: #1b1e25;

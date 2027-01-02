@@ -47,7 +47,7 @@ $release = @{
 ```
 
 - `-DryRun` 只在本地检查文件名、大小和摘要。正式发布会验证远程标签，上传安装包及 `SHA256SUMS.txt`，核对 GitHub 的文件大小和摘要后写回站点数据。
-- `-Files` 传入当前应用的全部文件。PaperMaster 和 ReviseMaster 还需提供同版的技能包。CodexMaster 需提供 ZIP 和 APK，允许用 `本地路径|发布文件名` 指定上传名称。
+- `-Files` 传入当前应用的全部文件。PaperMaster 和 ReviseMaster 还需提供同版的技能包，允许用 `本地路径|发布文件名` 指定上传名称。
 - 发布成功而站点数据写入失败时，可用同一批文件加 `-SyncOnly` 重新核对并同步，不重复创建发行版。
 - 更新两种语言的说明并运行 `npm run build`。检查中英文总览、下载、GitHub 历史版本链接和 Agent 安装提示词后，提交站点改动并推送至 `main`。
 - `scripts/sync-skills.ps1` 用于在 Windows 上从已安装的 PaperMaster 或 ReviseMaster 同步本机技能。它会写入用户技能目录，使用前先核对目标位置和自定义修改。

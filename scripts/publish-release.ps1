@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory)]
-  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster','codexmaster','ieee-paper-writing')]
+  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster','ieee-paper-writing')]
   [string]$Tool,
   [Parameter(Mandatory)]
   [ValidatePattern('^v?\d+\.\d+\.\d+$')]

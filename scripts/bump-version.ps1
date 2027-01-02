@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory)]
-  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster','codexmaster')]
+  [ValidateSet('papermaster','revisemaster','promptmaster','readingmaster')]
   [string]$Tool,
   [Parameter(Mandatory)]
   [string]$Version,
@@ -14,7 +14,7 @@ if ($cleanVer -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') {
 }
 $project = @{
   papermaster = 'PaperMaster'; revisemaster = 'ReviseMaster'; promptmaster = 'PromptMaster'
-  readingmaster = 'ReadingMaster'; codexmaster = 'CodexMaster'
+  readingmaster = 'ReadingMaster'
 }[$Tool.ToLowerInvariant()]
 $repo = Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) $project
 $pending = @{}
@@ -44,8 +44,8 @@ switch ($Tool) {
     Set-ReleaseField 'skills\revisemaster\scripts\agent.mjs' 'const appVersion\s*=\s*"([^"]+)"'
   }
 }
-if ($Tool -in 'readingmaster','codexmaster') {
-  $file = if ($Tool -eq 'readingmaster') { 'app\build.gradle' } else { 'android\AndroidManifest.xml' }
+if ($Tool -eq 'readingmaster') {
+  $file = 'app\build.gradle'
   $codePattern = [regex]'versionCode[= "]+(\d+)'
   $code = $codePattern.Match([IO.File]::ReadAllText((Join-Path $repo $file)))
   Set-ReleaseField $file 'versionName[= "''\t]+([^"''\s]+)'

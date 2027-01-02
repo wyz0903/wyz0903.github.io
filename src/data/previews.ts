@@ -55,16 +55,6 @@ const previews: Record<ToolKey, Preview> = {
       ['night', '夜读', 'Night mode', '切换夜间配色后，从当前段落继续阅读。', 'Switch to a dark page and continue from the same passage.'],
     ],
   },
-  codexmaster: {
-    shots: [
-      ['desktop', '电脑控制台', 'PC console', '选择 Codex 或 Antigravity，按项目勾选要共享的会话。图中为示例数据。', 'Choose Codex or Antigravity and select chats to share by project. The preview uses sample data.'],
-      ['phone', '手机会话', 'Inbox', '按项目展开会话，筛选未读回复，查看最新进度。', 'Expand project groups, filter unread chats and follow recent progress.'],
-      ['limits', '查看额度', 'Usage', '切换到 Antigravity，按模型组查看剩余额度和重置时间。图中为示例数据。', 'Check remaining Antigravity usage and reset times by model group. The figures are examples.'],
-      ['notifications', '后台提醒', 'Alerts', '可只在本轮结束时接收提醒，也可同时接收进度更新。', 'Get alerts when a turn ends or include progress updates as well.'],
-      ['find', '消息查找', 'Find', '在已载入的消息间切换，定位高亮文字。', 'Jump between matching messages and see the highlighted text.'],
-      ['dark', '排版与追问', 'Follow-ups', '阅读表格、代码和公式，在原会话里排队追问。', 'Read tables, code and equations, then queue a follow-up in the same conversation.'],
-    ],
-  },
 };
 
 export const size = (bytes: number) => bytes >= 1048576
@@ -83,7 +73,6 @@ function product(tool: EnToolDetail, lang: Lang) {
     label: lang === 'zh' ? zh : en,
     caption: lang === 'zh' ? desc : description,
   }));
-  const bundle = slug === 'codexmaster';
   const android = slug === 'readingmaster';
   return {
     ...tool, release, repo, primary, shots,
@@ -91,9 +80,8 @@ function product(tool: EnToolDetail, lang: Lang) {
     guide: repo + '/' + (preview.guide ?? '#readme'),
     href: base + slug + '/',
     icon: `/icons/${slug}.svg`,
-    format: android ? 'Android APK' : bundle ? 'Windows + Android' : 'Windows x64',
+    format: android ? 'Android APK' : 'Windows x64',
     download: android ? (lang === 'zh' ? '下载 APK' : 'Download APK')
-      : bundle ? (lang === 'zh' ? '下载完整包' : 'Download ZIP')
       : (lang === 'zh' ? '下载 Windows 版' : 'Download for Windows'),
   };
 }

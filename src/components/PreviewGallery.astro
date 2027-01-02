@@ -15,7 +15,6 @@ const label = zh ? '放大查看' : 'Enlarge';
       <a class="frame" hidden={i > 0} href={shot.src} data-caption={shot.caption}
          aria-label={label + ' · ' + shot.label} target="_blank" rel="noopener noreferrer">
         <img src={shot.src} alt={title + ' · ' + shot.label} loading={i === 0 && eager ? 'eager' : 'lazy'} decoding="async" />
-        {i === 0 && slug === 'codexmaster' && <img data-open="1" class="phone" src={shots[1].src} loading={eager ? 'eager' : 'lazy'} decoding="async" alt="" />}
         {i === 0 && slug === 'readingmaster' && (
           <>
             <img data-open="1" class="side left" src={shots[1].src} loading="lazy" alt=""/>
@@ -122,11 +121,9 @@ const label = zh ? '放大查看' : 'Enlarge';
     grid-area: 1/1; width: auto; max-width: 88%; max-height: 84%; min-width: 0; min-height: 0;
     border-radius: 7px; box-shadow: 0 16px 36px -10px #11152c48, 0 1px 3px #141a3521;
   }
-  [data-gallery="codexmaster"] .frame:first-child img:first-child { max-width: 79%; max-height: 81%; transform: translate(-7%,-3%); }
-  [data-gallery="codexmaster"] .frame:not(:first-child) img, .frame .phone, [data-gallery="readingmaster"] .frame img {
+  [data-gallery="readingmaster"] .frame img {
     border: 3px solid #21232c; border-radius: 16px; max-height: 88%;
   }
-  [data-gallery="codexmaster"] .frame .phone { position: absolute; bottom: 7%; right: 7%; max-height: 71%; max-width: 26%; }
   [data-gallery="readingmaster"] .frame img:first-child { z-index: 1; }
   [data-gallery="readingmaster"] .frame .side { max-height: 75%; z-index: 0; opacity: .94; }
   .left { transform: translateX(-89%) rotate(-7deg); }
@@ -162,6 +159,5 @@ const label = zh ? '放大查看' : 'Enlarge';
     .viewer-foot { font-size: .8rem; }
     .viewer-foot { gap: 8px; justify-content: space-between; }
     .expand { height: 27px; width: 27px; bottom: 6px; right: 6px; }
-    .frame .phone { border-radius: 10px; }
   }
 </style>

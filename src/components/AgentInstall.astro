@@ -6,7 +6,7 @@ interface Props {
   lang: Lang;
   title: string;
   version: string;
-  kind: 'desktop' | 'android' | 'bundle' | 'skill';
+  kind: 'desktop' | 'android' | 'skill';
   hasSkill?: boolean;
 }
 
@@ -16,12 +16,10 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const action = zh ? {
   desktop: `在当前 Windows 电脑安装 ${title} ${version}${hasSkill ? '，并为当前智能体配置随附技能' : ''}`,
   android: `将 ${title} ${version} 安装到已连接并授权的 Android 设备；设备未连接时先下载 APK 并给我安装步骤`,
-  bundle: `在当前 Windows 电脑解压部署 ${title} ${version} 并准备配套 APK，Android 设备已连接且授权时一并安装，否则给我手机端安装步骤`,
   skill: `将 ${title} ${version} 安装到当前智能体的技能目录，并按文档检查依赖`,
 }[kind] : {
   desktop: `install ${title} ${version} on this Windows PC${hasSkill ? ' and configure its bundled skill for the current agent' : ''}`,
   android: `install ${title} ${version} on a connected, authorized Android device; if none is connected, download the APK and give me installation steps`,
-  bundle: `extract and set up ${title} ${version} on this Windows PC and prepare its companion APK; install it on a connected, authorized Android device or give me the phone installation steps`,
   skill: `install ${title} ${version} in the current agent's skills directory and check the documented dependencies`,
 }[kind];
 const prompt = zh

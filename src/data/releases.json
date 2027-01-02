@@ -94,34 +94,5 @@
         "bytes": 82448
       }
     ]
-  },
-  "codexmaster": {
-    "repo": "wyz0903/CodexMaster",
-    "version": "v1.6.1",
-    "statusZh": "正式版",
-    "statusEn": "Stable",
-    "updatedAt": "2026-12-29",
-    "downloads": [
-      {
-        "labelZh": "Windows x64 便携包，含 APK (.zip)",
-        "labelEn": "Windows x64 bundle with APK (.zip)",
-        "platform": "Windows + Android",
-        "filename": "CodexMaster-1.6.1-Windows-Android.zip",
-        "sha256": "4c82ead4d8b1ecace5beca1e2f5c31f2fdc1ec99a954277612115c2e51062273",
-        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.6.1/CodexMaster-1.6.1-Windows-Android.zip",
-        "primary": true,
-        "bytes": 37310275
-      },
-      {
-        "labelZh": "Android 客户端，需电脑端配合 (.apk)",
-        "labelEn": "Android client for the PC app (.apk)",
-        "platform": "Android",
-        "filename": "CodexMaster-1.6.1-android.apk",
-        "sha256": "83e3d74f3440ab832ef90c4a84cb6e89b59f3ff1922107567e58657c6f5862df",
-        "url": "https://github.com/wyz0903/CodexMaster/releases/download/v1.6.1/CodexMaster-1.6.1-android.apk",
-        "primary": false,
-        "bytes": 603584
-      }
-    ]
   }
 }

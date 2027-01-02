@@ -72,7 +72,7 @@ const notes = tool?.changelog.find(entry => entry.version === version);
     </header>
 
     <AgentInstall {lang} {title} {version}
-      kind={slug === 'readingmaster' ? 'android' : slug === 'codexmaster' ? 'bundle' : 'desktop'}
+      kind={slug === 'readingmaster' ? 'android' : 'desktop'}
       hasSkill={release.downloads.some(file => file.filename.endsWith('.skill'))} />
 
     {notes && (
